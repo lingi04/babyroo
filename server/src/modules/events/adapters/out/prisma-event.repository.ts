@@ -1,3 +1,4 @@
+import { parseVisitPolicy } from '../../domain/visit-policy';
 import { Injectable } from '@nestjs/common';
 import { debugLog } from '../../../../common/debug-log';
 import { getPrismaClient } from '../../../../common/prisma-client';
@@ -89,6 +90,8 @@ export class PrismaEventRepository implements EventRepositoryPort {
       guardianRequired: event.guardianRequired ?? undefined,
       tags: event.tags,
       summary: event.summary ?? '',
+      visitNotes: event.visitNotes,
+      visitPolicy: parseVisitPolicy(event.visitPolicy),
       sourceUrl: event.sourceUrl,
     };
   }

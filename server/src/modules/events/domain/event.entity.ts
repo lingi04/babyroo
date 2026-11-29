@@ -1,3 +1,5 @@
+import type { VisitPolicy } from './visit-policy';
+
 export type ReservationStatus = 'unknown' | 'available' | 'limited' | 'closed';
 export type PublicationStatus = 'draft' | 'published' | 'hidden' | 'archived';
 
@@ -25,6 +27,8 @@ export type BabyrooEvent = {
   guardianRequired?: boolean;
   tags: string[];
   summary: string;
+  visitNotes?: string[];
+  visitPolicy?: VisitPolicy;
   sourceUrl: string;
   crowdingArea?: { id: string; name: string; revision: string };
 };

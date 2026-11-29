@@ -1,3 +1,4 @@
+import { evaluateVisitPolicy, parseVisitPolicy, visitCautions } from '../../events/domain/visit-policy';
 import type { BabyrooEvent } from '../../events/domain/event.entity';
 import type { Child } from '../../users/domain/user.entity';
 import type { RecommendationEngineInput } from '../application/ports/out/recommendation-engine.port';
@@ -58,7 +59,9 @@ export function rankRecommendations(input: RecommendationEngineInput): Recommend
   const shared: RecommendationOption[] = [];
   const individual = new Map(selected.map(({ label }) => [label, [] as RecommendationOption[]]));
 
-  for (const event of events) {
+  for (const sourceEvent of events) {
+    const event = { ...sourceEvent, visitPolicy: parseVisitPolicy(sourceEvent.visitPolicy) };
+    if (evaluateVisitPolicy(event.visitPolicy, []).blocked) continue;
     if (!categories.has(event.category) || event.reservationStatus === 'closed' ||
         (region && event.region !== region) ||
         (event.publicationStatus && event.publicationStatus !== 'published')) continue;
@@ -68,7 +71,8 @@ export function rankRecommendations(input: RecommendationEngineInput): Recommend
     if (start > end) continue;
 
     const closedWeekdays = listedClosedWeekdays(event);
-    const calendar = openInterval({ start, end }, closedWeekdays);
+    const closedDates = new Set(event.visitPolicy?.closedDates ?? []);
+    const calendar = openInterval({ start, end }, closedWeekdays, closedDates);
     if (!calendar) continue;
     const ranked = { event, facts: recommendationEventFacts(event, preferences), closedWeekdays };
     if (ids.length === 0) {
@@ -77,7 +81,7 @@ export function rankRecommendations(input: RecommendationEngineInput): Recommend
     }
 
     const eligible = selected.flatMap(child => {
-      const attendance = ageInterval(event, child.child.birthDate, calendar, closedWeekdays);
+      const attendance = ageInterval(event, child.child.birthDate, calendar, closedWeekdays, closedDates);
       return attendance ? [{ ranked, children: [child], attendance }] : [];
     });
     if (eligible.length === ids.length) {
@@ -115,10 +119,11 @@ export function rankRecommendations(input: RecommendationEngineInput): Recommend
 function openInterval(
   { start, end }: VisitDateRange,
   closedWeekdays: Set<number>,
+  closedDates = new Set<string>(),
 ): VisitDateRange | undefined {
   if (closedWeekdays.size === 7) return undefined;
-  while (start <= end && closedWeekdays.has(new Date(start).getUTCDay())) start = addDays(start, 1);
-  while (start <= end && closedWeekdays.has(new Date(end).getUTCDay())) end = addDays(end, -1);
+  while (start <= end && (closedDates.has(start) || closedWeekdays.has(new Date(start).getUTCDay()))) start = addDays(start, 1);
+  while (start <= end && (closedDates.has(end) || closedWeekdays.has(new Date(end).getUTCDay()))) end = addDays(end, -1);
   return start <= end ? { start, end } : undefined;
 }
 
@@ -127,8 +132,12 @@ function ageInterval(
   birthDate: string,
   calendar: VisitDateRange,
   closedWeekdays: Set<number>,
+  closedDates = new Set<string>(),
 ): Attendance | undefined {
-  const min = event.ageMinMonths;
+  const policy = evaluateVisitPolicy(event.visitPolicy, [birthDate]);
+  if (policy.blocked) return undefined;
+  if (event.visitPolicy?.admission && event.ageMaxMonths === undefined) return { ...calendar, ageLimited: false };
+  const min = event.visitPolicy?.admission ? undefined : event.ageMinMonths;
   const max = event.ageMaxMonths;
   if (min === undefined && max === undefined) return undefined;
   if ((min !== undefined && (!Number.isSafeInteger(min) || min < 0)) ||
@@ -140,7 +149,7 @@ function ageInterval(
     ? ageThresholdDate(birthDate, min) : calendar.start;
   const end = max !== undefined && completedMonths(birthDate, calendar.end) > max
     ? addDays(ageThresholdDate(birthDate, max + 1), -1) : calendar.end;
-  const open = openInterval({ start, end }, closedWeekdays);
+  const open = openInterval({ start, end }, closedWeekdays, closedDates);
   return open && { ...open, ageLimited: open.start !== calendar.start || open.end !== calendar.end };
 }
 
@@ -179,7 +188,7 @@ export function renderRecommendationResults(picks: RecommendationPick[]): Recomm
     if (reasonFact) reasons.unshift(facts.facts[reasonFact]);
     if (reasons.length === 0) reasons.push(facts.facts.published);
 
-    const cautions = [];
+    const cautions = [...(event.visitNotes ?? []), ...visitCautions(event.visitPolicy)];
     if (attendanceReasons.length === 0) cautions.push('아이의 참여 가능 연령을 확인해 주세요.');
     if (closedWeekdays.size > 0) {
       const days = [...closedWeekdays].map(day => ['일', '월', '화', '수', '목', '금', '토'][day] + '요일');
@@ -188,7 +197,7 @@ export function renderRecommendationResults(picks: RecommendationPick[]): Recomm
     if (event.reservationStatus === 'unknown' && event.reservationRequired !== false) {
       cautions.push('원문에서 예약 가능 여부를 확인해 주세요.');
     }
-    return { eventId, reasons, caution: cautions.join(' ') || undefined };
+    return { eventId, reasons, caution: [...new Set(cautions)].join(' ') || undefined };
   });
 }
 

@@ -2,7 +2,8 @@ const { readFileSync } = require('fs');
 const { resolve } = require('path');
 const { config: loadEnvFile } = require('dotenv');
 const { PrismaNeon } = require('@prisma/adapter-neon');
-const { PrismaClient } = require('../src/generated/prisma/client');
+const { PrismaClient, Prisma } = require('../src/generated/prisma/client');
+const { isValidVisitPolicy, isValidVisitNotes } = require('../src/common/visit-policy-validation');
 
 loadEnvFile({ path: '.env.development.local' });
 loadEnvFile({ path: '.env.local' });
@@ -55,7 +56,20 @@ function dateOnly(value, fieldName, eventId) {
 }
 
 function toEventData(event, csvSequence) {
+  const conditions = {};
+  if (Object.prototype.hasOwnProperty.call(event, 'visit_notes')) {
+    if (!isValidVisitNotes(event.visit_notes)) throw new Error(`Event ${event.id} has invalid visit_notes`);
+    conditions.visitNotes = event.visit_notes;
+  }
+  if (Object.prototype.hasOwnProperty.call(event, 'visit_policy')) {
+    if (event.visit_policy !== null && !isValidVisitPolicy(event.visit_policy)) {
+      throw new Error(`Event ${event.id} has invalid visit_policy`);
+    }
+    // SQL NULL clears the optional JSON column; bare null is not a Prisma JSON input.
+    conditions.visitPolicy = event.visit_policy === null ? Prisma.DbNull : event.visit_policy;
+  }
   return {
+    ...conditions,
     id: event.id,
     csvSequence,
     title: requiredText(event.title),

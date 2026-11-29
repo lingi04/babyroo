@@ -15,12 +15,31 @@ NORMALIZED_DIR = DATA_DIR / "normalized"
 SERVER_DATA_DIR = ROOT / "server" / "data"
 
 
+def reject_reviewed_conditions(events: list[dict]) -> None:
+    """Standalone normalization is not the reviewed discovery merge/publish path.
+
+    Refuse destructive regeneration rather than silently losing curated conditions
+    (and their associated reviewed age/booking facts). Use discovery for these rows.
+    """
+    for event in events:
+        if any(field in record for record in (event, event.get("payload") or {})
+               for field in ("visit_notes", "visit_policy")):
+            raise ValueError("Cannot regenerate reviewed visit conditions here; use the discovery workflow.")
+
+
+def guard_reviewed_catalog(path: Path) -> None:
+    if path.exists():
+        reject_reviewed_conditions(read_json(path).get("events", []))
+
+
 def normalize_all(raw_dir: Path = RAW_DIR, normalized_dir: Path = NORMALIZED_DIR) -> list[dict]:
+    guard_reviewed_catalog(normalized_dir / "events.json")
     normalized_events = []
     age_warnings = []
     for path in list_json_files(raw_dir):
         raw_doc = read_json(path)
         raw_events = raw_doc if isinstance(raw_doc, list) else raw_doc.get("events", [])
+        reject_reviewed_conditions(raw_events)
         for raw_event in raw_events:
             normalized = normalize_raw_event(raw_event).to_dict()
             normalized_events.append(normalized)
@@ -66,6 +85,7 @@ def publish(
     server_data_dir: Path = SERVER_DATA_DIR,
     today: str | None = None,
 ) -> dict:
+    guard_reviewed_catalog(server_data_dir / "events.json")
     normalized = read_json(normalized_dir / "events.json")
     today = today or seoul_today()
     normalized_events = normalized.get("events", [])

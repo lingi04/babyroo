@@ -37,7 +37,7 @@ export function recommendationEventFacts(event: BabyrooEvent, preferences: Recom
       ? '입장료가 무료로 안내된 실내 나들이예요.'
       : '입장료가 무료로 안내돼 있어요.';
   }
-  if (event.reservationRequired === false) {
+  if (event.reservationRequired === false && !event.visitPolicy?.booking) {
     if (preferences.reservation === 'no_reservation') practical += 15;
     facts.noReservation = '예약 없이 방문할 수 있다고 안내돼 있어요.';
   } else if (preferences.reservation === 'reservation_ok' &&
