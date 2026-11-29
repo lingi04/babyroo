@@ -169,7 +169,10 @@ def collect(
     captured_at = captured_at or today_iso()
 
     events = [make_admission_event(venue, captured_at) for venue in VENUES]
-    events.extend(parse_swr_home_events(fetch_text(SWR_URL), captured_at, fetch_detail=fetch_text))
+    programs = parse_swr_home_events(fetch_text(SWR_URL), captured_at, fetch_detail=fetch_text)
+    if not programs:
+        raise ValueError("SWR homepage returned no recognizable program cards")
+    events.extend(programs)
 
     write_json(
         output_path,

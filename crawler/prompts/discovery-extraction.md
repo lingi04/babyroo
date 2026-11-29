@@ -50,24 +50,31 @@ origin to HTTPS and fast-forwards using the same gh credential. No SSH fallback.
      --state <external-state>/queue.json --run-id <acquired-run-id> --name search
    ```
 
-   Use `search` before searches, `checkout` before cloning main, `queue` before
+   Use `checkout` before cloning main and checking native sources, `search` before
+   searches, and `queue` before
    queue preparation, `extraction` before reading official pages/model extraction,
    and `validation` before bundle finalization. Do not invent elapsed times.
    The execute wrapper starts `catalog` automatically and finishes the timing
    summary even on an ordinary command failure. Timings include model/tool waits.
-2. Search for Seoul outings suitable for young children, including dated events
-   and permanent venues. Write the actual successful acquisition time and search
-   hits to a version-1 search feeder. Do not restamp cached results after failure.
-   Search results/blogs may locate leads but cannot supply required event facts.
-   Google Trends may suggest additional keywords when accessible; report its
-   absence and continue ordinary search. Trends is not official event evidence.
-3. Make a fresh read-only main checkout in a new temporary directory, for example
+2. Make a fresh read-only main checkout in a new temporary directory, for example
    `python3 <bootstrap-checkout>/scripts/github_repo.py clone --checkout <new-main-checkout>`.
    This uses `gh repo clone` with an explicit GitHub HTTPS URL; fetch/push use
    Git with `gh auth git-credential` and the same profile token. Do not substitute
    an SSH clone or change global gh/Git configuration.
    Use scripts from that checkout once the implementation is merged into main.
    Do not reset or modify the developer's checkout.
+   Before searching or extracting, run `python3 <new-main-checkout>/scripts/verify_native_sources.py`.
+   Read the diagnostics report. If the check fails, stop and finalize the run as
+   failed using the acquired token. Report the failing source and diagnostics path.
+   Continue on a passed check, including verified empty sources. The later refresh
+   still collects fresh data and applies its normal validation.
+
+3. Search for Seoul outings suitable for young children, including dated events
+   and permanent venues. Write the actual successful acquisition time and search
+   hits to a version-1 search feeder. Do not restamp cached results after failure.
+   Search results/blogs may locate leads but cannot supply required event facts.
+   Google Trends may suggest additional keywords when accessible; report its
+   absence and continue ordinary search. Trends is not official event evidence.
 4. Build the extraction queue:
 
    ```sh

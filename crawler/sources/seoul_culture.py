@@ -10,6 +10,7 @@ from typing import Any, Callable
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from babyroo_crawler.collection import CollectedEvents
 from babyroo_crawler.io import write_json
 from babyroo_crawler.models import RawEvent, today_iso
 from babyroo_crawler.pipeline import RAW_DIR
@@ -40,16 +41,23 @@ def collect(
     end_date = (date.today() + timedelta(days=180)).isoformat()
 
     candidates: dict[str, dict[str, Any]] = {}
+    verified_categories = set()
     for category in SEARCH_CATEGORIES:
+        category_seen = False
+        category_matches = True
         for page in range(1, max_pages + 1):
             url = make_list_url(category, page, captured_at, end_date)
-            result_list = fetch_json(url).get("resultList", [])
+            result_list = read_list(fetch_json(url))
             if not result_list:
                 break
+            category_seen = True
+            category_matches &= all(item.get("subjcodeGroup") == category for item in result_list)
 
             for item in result_list:
                 if is_baby_relevant(f"{item.get('title', '')} {item.get('thumbDesc', '')}"):
                     candidates[str(item["cultcode"])] = item
+        if category_seen and category_matches:
+            verified_categories.add(category)
 
     for search_term in SEARCH_TERMS:
         for page in range(1, max_pages + 1):
@@ -60,16 +68,18 @@ def collect(
                 end_date=end_date,
                 search_term=search_term,
             )
-            result_list = fetch_json(url).get("resultList", [])
+            result_list = read_list(fetch_json(url))
             if not result_list:
                 break
             for item in result_list:
                 candidates[str(item["cultcode"])] = item
 
     events = []
+    all_details_verified = True
     for cultcode, item in candidates.items():
         detail_url = make_detail_url(cultcode)
         detail = parse_detail(fetch_text(detail_url))
+        all_details_verified &= bool(detail.get("title") and detail.get("target"))
         combined_text = " ".join(
             [
                 str(item.get("title", "")),
@@ -107,6 +117,10 @@ def collect(
         if request_delay:
             time.sleep(request_delay)
 
+    empty_reason = None
+    if not events and all_details_verified and verified_categories == set(SEARCH_CATEGORIES):
+        empty_reason = "no_eligible_events_in_verified_listings"
+    result = CollectedEvents(events, verified_empty_reason=empty_reason)
     write_json(
         output_path,
         {
@@ -114,9 +128,20 @@ def collect(
             "captured_at": captured_at,
             "source_url": BASE_URL,
             "events": events,
+            "verified_empty_reason": empty_reason,
         },
     )
-    return events
+    return result
+
+
+def read_list(response: Any) -> list[dict[str, Any]]:
+    rows = response.get("resultList") if isinstance(response, dict) else None
+    if not isinstance(rows, list) or any(
+        not isinstance(item, dict) or not item.get("cultcode") or not item.get("title")
+        for item in rows
+    ):
+        raise ValueError("invalid Seoul Culture resultList")
+    return rows
 
 
 def make_list_url(
@@ -133,7 +158,7 @@ def make_list_url(
         "edate": end_date,
     }
     if category:
-        params["field"] = category
+        params["searchCate"] = category
     if search_term:
         params["searchStr"] = search_term
     query = urlencode(params)

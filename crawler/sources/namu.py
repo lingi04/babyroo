@@ -109,7 +109,7 @@ def parse_exhibitions(html_pages: list[str], captured_at: str) -> list[dict]:
     for page in html_pages:
         title = extract_labeled_value(page, "전시명") or clean_meta(page, "og:title")
         if not title:
-            continue
+            raise ValueError("Namu exhibition page is missing its title")
 
         period = extract_labeled_value(page, "전시기간")
         starts_at, ends_at = parse_period(period)
@@ -157,6 +157,8 @@ def parse_education_calendar(
     request_delay: float = 0,
 ) -> list[dict]:
     year, month = parse_calendar_year_month(page, captured_at)
+    if not all(marker in page for marker in ("direction=left", "direction=right")):
+        raise ValueError("Namu education page is missing its calendar navigation")
     grouped: dict[tuple[str, str, str], dict[str, str]] = {}
 
     for match in re.finditer(
@@ -171,7 +173,7 @@ def parse_education_calendar(
         title = fields.get("title")
         link_id = fields.get("link")
         if not title or not link_id:
-            continue
+            raise ValueError("Namu education calendar entry is missing its link or title")
 
         event_date = date(year, month, int(day)).isoformat()
         category_label = PROGRAM_CATEGORIES.get(category, category)

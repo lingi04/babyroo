@@ -1,12 +1,14 @@
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from babyroo_crawler.io import read_json
 from sources.seoul_culture import (
     collect,
     is_institution_only,
     is_zero_to_three_relevant,
+    make_list_url,
     parse_detail,
 )
 
@@ -32,6 +34,31 @@ DETAIL_HTML = """
 
 
 class SeoulCultureCollectorTest(unittest.TestCase):
+    def test_empty_result_requires_verified_listings_and_details(self):
+        def listing(url):
+            category = parse_qs(urlsplit(url).query).get("searchCate", [None])[0]
+            return {"resultList": [{"cultcode": 123, "title": "아기 오감놀이",
+                                    "subjcodeGroup": category}] if category else []}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "raw.json"
+            older_children = DETAIL_HTML.replace("12개월 이상 영유아와 보호자", "만 5세 이상")
+            verified = collect(1, output, listing, lambda _: older_children)
+            self.assertEqual(verified, [])
+            self.assertTrue(verified.verified_empty_reason)
+            unchecked = collect(1, output, listing, lambda _: "<html></html>")
+            self.assertIsNone(unchecked.verified_empty_reason)
+            unchecked = collect(1, output, lambda _: {"resultList": []})
+            self.assertIsNone(unchecked.verified_empty_reason)
+            with self.assertRaisesRegex(ValueError, "invalid Seoul Culture resultList"):
+                collect(1, output, lambda _: {})
+
+    def test_category_uses_portal_search_parameter(self):
+        url = make_list_url("EDUEXP", 1, "2026-11-29", "2027-05-28")
+        params = parse_qs(urlsplit(url).query)
+        self.assertEqual(params["searchCate"], ["EDUEXP"])
+        self.assertNotIn("field", params)
+
     def test_zero_to_three_relevance_uses_explicit_age(self):
         self.assertTrue(is_zero_to_three_relevant("12개월 이상 영유아 대상"))
         self.assertTrue(is_zero_to_three_relevant("만 3~5세 유아 대상"))

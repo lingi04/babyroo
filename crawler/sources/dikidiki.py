@@ -76,12 +76,17 @@ def make_admission_event(captured_at: str) -> dict[str, Any]:
 
 
 def make_workshop_events(raw: dict[str, Any], captured_at: str) -> list[dict[str, Any]]:
+    items = raw.get("list") if isinstance(raw, dict) else None
+    if not isinstance(items, list):
+        raise ValueError("Dikidiki response is missing the workshop list")
     events = []
-    for item in raw.get("list", []):
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("Dikidiki workshop list contains an invalid record")
         source_event_id = str(item.get("workshopSeq") or "").strip()
         title = clean_string(item.get("workshopTitle"))
         if not source_event_id or not title:
-            continue
+            raise ValueError("Dikidiki workshop is missing its ID or title")
 
         events.append(
             RawEvent(

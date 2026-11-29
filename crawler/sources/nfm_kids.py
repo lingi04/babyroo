@@ -83,7 +83,7 @@ def parse_education_list(page: str, captured_at: str) -> list[dict]:
     for row in extract_table_rows(page):
         event_id = extract_detail_id(row)
         if not event_id:
-            continue
+            raise ValueError("NFM Kids education row is missing its program ID")
 
         category = strip_brackets(extract_cell(row, "cate"))
         subject_html = extract_cell_html(row, "subject")
@@ -93,7 +93,7 @@ def parse_education_list(page: str, captured_at: str) -> list[dict]:
         starts_at, ends_at = parse_period(extract_cell_html(row, "term"))
 
         if not title:
-            continue
+            raise ValueError(f"NFM Kids education program {event_id} is missing its title")
 
         events.append(
             RawEvent(
@@ -128,7 +128,7 @@ def parse_education_list(page: str, captured_at: str) -> list[dict]:
 def extract_table_rows(page: str) -> list[str]:
     body_match = re.search(r"<tbody>\s*(?P<body>.*?)\s*</tbody>", page, re.DOTALL)
     if not body_match:
-        return []
+        raise ValueError("NFM Kids education listing is missing its table body")
     return re.findall(r"<tr[^>]*>(.*?)</tr>", body_match.group("body"), re.DOTALL)
 
 
