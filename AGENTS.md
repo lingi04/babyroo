@@ -1,5 +1,10 @@
 # Project instructions
 
+## Choosing a workflow
+
+- For a small, clearly specified change, make the edit directly, run the relevant checks, and report the result. Skip the requirements interview, plan file, model-usage table, sub-agents, and separate approval step.
+- Use the full development workflow below for larger changes, when a material design or behavior decision needs user input, or when the user requests it.
+
 ## Communication
 
 - Always answer in English unless the user explicitly requests another language.
@@ -50,7 +55,7 @@
 
 ## Development workflow
 
-Follow this workflow for development tasks unless the user explicitly requests another approach.
+These stages apply when using the full development workflow.
 
 ### 1. Plan
 
