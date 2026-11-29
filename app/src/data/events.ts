@@ -23,6 +23,8 @@ export type BabyrooEvent = {
   guardianRequired?: boolean;
   tags: string[];
   summary: string;
+  visitNotes?: string[];
+  visitPolicy?: { version: 1; [key: string]: unknown };
   sourceUrl: string;
   crowdingArea?: { id: string; name: string; revision: string };
 };

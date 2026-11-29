@@ -3334,6 +3334,7 @@ export function EventDetail({
   onBack: () => void;
 }) {
   const [failedImageUrl, setFailedImageUrl] = useState<string>();
+  const visitNotes = (event.visitNotes ?? []).filter(note => typeof note === 'string' && note.trim());
   const crowdingArea = useFreshCrowdingArea(event);
   const { width, fontScale } = useWindowDimensions();
   const [detailWidth, setDetailWidth] = useState(width);
@@ -3459,6 +3460,19 @@ export function EventDetail({
               accessToken={accessToken}
               onSignIn={onSignIn ?? (async () => undefined)}
             />
+          ) : null}
+
+          {visitNotes.length > 0 ? (
+            <View style={styles.detailVisitNotes}>
+              <Text style={styles.sectionTitle} accessibilityRole="header">
+                방문 전 확인
+              </Text>
+              {visitNotes.map((note, index) => (
+                <Text key={`${index}:${note}`} style={styles.detailVisitNote}>
+                  {note}
+                </Text>
+              ))}
+            </View>
           ) : null}
 
           <View style={styles.detailSection}>
@@ -8191,6 +8205,20 @@ const styles = StyleSheet.create({
   },
   detailSection: {
     marginTop: spacing.xxl,
+  },
+  detailVisitNotes: {
+    marginTop: spacing.xxl,
+    padding: spacing.lg,
+    backgroundColor: colors.explorePanel,
+    borderColor: colors.explorePanelBorder,
+    borderWidth: 1,
+    borderRadius: radius.md,
+  },
+  detailVisitNote: {
+    ...typography.body,
+    color: colors.foregroundSoft,
+    lineHeight: 24,
+    marginTop: spacing.sm,
   },
   detailDescription: {
     ...typography.body,

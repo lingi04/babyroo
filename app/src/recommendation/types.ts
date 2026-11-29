@@ -203,6 +203,7 @@ export type Candidate = {
   category: string;
   tags: string[];
   summary: string;
+  visitNotes?: string[];
 };
 
 export type RecommendationLocalContext = {

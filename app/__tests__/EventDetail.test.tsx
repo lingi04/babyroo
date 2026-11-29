@@ -142,6 +142,22 @@ test('late detail responses cannot show a previous venue’s crowding area', asy
   await ReactTestRenderer.act(() => renderer.unmount());
 });
 
+test('visit notes are readable before the introduction and hidden for legacy events', async () => {
+  const note = '영유아도 인원별 온라인 예약이 필요해요.';
+  const { renderer } = await renderEvent({ visitNotes: [note] } as Partial<BabyrooEvent>);
+  try {
+    const labels = renderer.root.findAllByType(Text).map(node => node.props.children);
+    expect(labels).toContain('방문 전 확인');
+    expect(labels).toContain(note);
+    expect(labels.indexOf('방문 전 확인')).toBeLessThan(labels.indexOf('행사 소개'));
+  } finally {
+    await ReactTestRenderer.act(() => renderer.unmount());
+  }
+  const legacy = await renderEvent();
+  expect(legacy.renderer.root.findAllByProps({ children: '방문 전 확인' })).toHaveLength(0);
+  await ReactTestRenderer.act(() => legacy.renderer.unmount());
+});
+
 test('missing facts stay blank without inventing hours, age or reservation requirements', async () => {
   const { renderer } = await renderEvent({ startsAt: '', endsAt: '' });
   const labels = renderer.root
