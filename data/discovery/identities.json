@@ -101,6 +101,17 @@
       "edition": null
     },
     {
+      "identity_key": "d0a7e6aa008acd1e018bafb6",
+      "event_id": "discovery-d0a7e6aa008acd1e018bafb6",
+      "source": "external:www.museum.go.kr",
+      "source_event_id": "d0a7e6aa008acd1e018bafb6",
+      "canonical_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+      "url_aliases": [],
+      "venue_key": "어린이박물관",
+      "record_kind": "permanent_venue",
+      "edition": null
+    },
+    {
       "identity_key": "ecb08e737059b0e653dab24e",
       "event_id": "discovery-ecb08e737059b0e653dab24e",
       "source": "external:www.sejongpac.or.kr",
