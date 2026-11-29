@@ -48,6 +48,12 @@ def build_patch(baseline, manifest):
         fields = patch['fields']
         if not fields or not set(fields) <= EDITABLE:
             raise ValueError('unsupported update columns: ' + eid)
+        # Operator-reported existing DB text is mirrored only in the Git catalog.
+        # It is neither assigned nor asserted by this SQL transaction.
+        preserved = patch.get('catalog_only_preserved', {})
+        if not set(preserved) <= EDITABLE or set(preserved) & set(fields):
+            raise ValueError('conflicting catalog-only fields: ' + eid)
+        row.update(copy.deepcopy(preserved))
         identity = ' AND '.join(f'"{key}" IS NOT DISTINCT FROM {literal(expected[key])}'
                                 for key in IDENTITY)
         where = 'id = ' + literal(eid)

@@ -21,9 +21,6 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.events WHERE id = 'discovery-0a10016b02f715da5917c5ed' AND NOT ("price_type" IS NOT DISTINCT FROM 'unknown' OR "price_type" IS NOT DISTINCT FROM 'free')) THEN
     RAISE EXCEPTION 'Unexpected reviewed field: discovery-0a10016b02f715da5917c5ed:price_type';
   END IF;
-  IF EXISTS (SELECT 1 FROM public.events WHERE id = 'discovery-0a10016b02f715da5917c5ed' AND NOT ("summary" IS NOT DISTINCT FROM NULL OR "summary" IS NOT DISTINCT FROM '아기 매머드 디마의 흔적을 따라 빙하기의 환경과 생태를 살펴보는 어린이 특별전입니다. 탐험 활동지의 미션을 풀고, 상아 만져보기·매머드 뼈 연주하기·디마 엽서 꾸미기를 경험할 수 있습니다.')) THEN
-    RAISE EXCEPTION 'Unexpected reviewed field: discovery-0a10016b02f715da5917c5ed:summary';
-  END IF;
   IF EXISTS (SELECT 1 FROM public.events WHERE id = 'discovery-0a10016b02f715da5917c5ed' AND NOT ("visit_notes" IS NOT DISTINCT FROM ARRAY[]::text[] OR "visit_notes" IS NOT DISTINCT FROM ARRAY['특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.', '화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.', '장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요.']::text[])) THEN
     RAISE EXCEPTION 'Unexpected reviewed field: discovery-0a10016b02f715da5917c5ed:visit_notes';
   END IF;
@@ -137,11 +134,10 @@ SET
   "last_checked_at" = DATE '2026-11-29',
   "price_text" = '무료',
   "price_type" = 'free',
-  "summary" = '아기 매머드 디마의 흔적을 따라 빙하기의 환경과 생태를 살펴보는 어린이 특별전입니다. 탐험 활동지의 미션을 풀고, 상아 만져보기·매머드 뼈 연주하기·디마 엽서 꾸미기를 경험할 수 있습니다.',
   "visit_notes" = ARRAY['특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.', '화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.', '장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요.']::text[],
   "visit_policy" = '{"booking": "separate_admission", "version": 1}'::jsonb,
   updated_at = CURRENT_TIMESTAMP
-WHERE id = 'discovery-0a10016b02f715da5917c5ed' AND ("last_checked_at" IS DISTINCT FROM DATE '2026-11-29' OR "price_text" IS DISTINCT FROM '무료' OR "price_type" IS DISTINCT FROM 'free' OR "summary" IS DISTINCT FROM '아기 매머드 디마의 흔적을 따라 빙하기의 환경과 생태를 살펴보는 어린이 특별전입니다. 탐험 활동지의 미션을 풀고, 상아 만져보기·매머드 뼈 연주하기·디마 엽서 꾸미기를 경험할 수 있습니다.' OR "visit_notes" IS DISTINCT FROM ARRAY['특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.', '화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.', '장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요.']::text[] OR "visit_policy" IS DISTINCT FROM '{"booking": "separate_admission", "version": 1}'::jsonb);
+WHERE id = 'discovery-0a10016b02f715da5917c5ed' AND ("last_checked_at" IS DISTINCT FROM DATE '2026-11-29' OR "price_text" IS DISTINCT FROM '무료' OR "price_type" IS DISTINCT FROM 'free' OR "visit_notes" IS DISTINCT FROM ARRAY['특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.', '화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.', '장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요.']::text[] OR "visit_policy" IS DISTINCT FROM '{"booking": "separate_admission", "version": 1}'::jsonb);
 
 UPDATE public.events
 SET

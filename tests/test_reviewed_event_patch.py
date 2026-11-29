@@ -73,6 +73,18 @@ class ReviewedEventPatchTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'baseline_commit'):
             module.build_patch([old], manifest)
 
+    def test_operator_summary_is_catalog_only_and_never_an_sql_assignment_or_guard(self):
+        module = self.load_module()
+        old, manifest = self.fixture()
+        patch = manifest['updates'][0]
+        patch['fields'] = {'price_text': {'before': None, 'after': '무료'}}
+        patch['catalog_only_preserved'] = {'summary': 'Operator supplied existing summary'}
+        rows, sql = module.build_patch([old], manifest)
+        self.assertEqual(rows[0]['summary'], 'Operator supplied existing summary')
+        self.assertNotIn('"summary"', sql)
+        patch['fields']['summary'] = {'before': None, 'after': 'Do not overwrite'}
+        with self.assertRaises(ValueError): module.build_patch([old], manifest)
+
     def test_existing_draft_and_reviewed_visit_conditions_survive_native_refresh(self):
         from babyroo_crawler.discovery_workflow import merge_events
         old = {'id': 'existing', 'csv_sequence': 1, 'title': 'Existing', 'source': 'official',

@@ -26,7 +26,9 @@ async function setup() {
   await db.exec('CREATE TABLE public.events (' + keys.map(k => `"${k}" ${typeOf(k)}${k === 'id' ? ' PRIMARY KEY' : ''}`).join(',') +
     ", publication_status TEXT NOT NULL DEFAULT 'draft', image_url TEXT, admin_updated_at TIMESTAMP, UNIQUE(csv_sequence), UNIQUE(source,source_event_id));");
   for (let i = 0; i < baseline.events.length; i++) {
-    const e = baseline.events[i];
+    const original = baseline.events[i];
+    const preserved = manifest.updates.find(patch => patch.id === original.id)?.catalog_only_preserved ?? {};
+    const e = { ...original, ...preserved };
     const cols = [...Object.keys(e).filter(k => keys.includes(k)), 'publication_status'];
     const values = cols.map(k => k === 'publication_status' ? ['published','draft','hidden','archived'][i % 4] : e[k]);
     await db.query('INSERT INTO public.events (' + cols.map(k => `"${k}"`).join(',') + ') VALUES (' + values.map((_,i) => '$' + (i+1)).join(',') + ')', values);
@@ -96,7 +98,7 @@ const snapshot = async db => (await db.query('SELECT to_jsonb(e) AS row FROM pub
   checks.push('every_edited_field_conflict_rollback');
   const collisionDb = await setup();
   const collision = "$reviewed_patch$ $reviewed_patch_$ child's value";
-  const collisionRow = baseline.events.find(row => row.id === manifest.updates[0].id);
+  const collisionRow = baseline.events.find(row => row.id === manifest.updates.find(patch => !patch.catalog_only_preserved).id);
   const collisionManifest = {baseline_commit: baseCommit, updates: [{id: collisionRow.id,
     identity: Object.fromEntries(['source','source_event_id','csv_sequence'].map(key => [key, collisionRow[key]])),
     fields: {summary: {before: collisionRow.summary, after: collision},
@@ -117,7 +119,7 @@ const snapshot = async db => (await db.query('SELECT to_jsonb(e) AS row FROM pub
   for (const mode of ['admin_edit','missing_id','wrong_identity','sequence_collision','source_identity_collision','insert_id_collision']) {
     const db = await setup();
     const first = manifest.updates[0], insert = manifest.inserts[0];
-    if (mode==='admin_edit') await db.query('UPDATE public.events SET summary=$1 WHERE id=$2',['ADMIN EDIT',first.id]);
+    if (mode==='admin_edit') await db.query('UPDATE public.events SET price_text=$1 WHERE id=$2',['ADMIN EDIT',first.id]);
     if (mode==='missing_id') await db.query('DELETE FROM public.events WHERE id=$1',[first.id]);
     if (mode==='wrong_identity') await db.query('UPDATE public.events SET source_event_id=$1 WHERE id=$2',['unexpected',first.id]);
     if (mode==='sequence_collision') await db.query('UPDATE public.events SET csv_sequence=$1 WHERE id=$2',[insert.csv_sequence,first.id]);
