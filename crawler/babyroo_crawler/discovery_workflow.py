@@ -15,8 +15,9 @@ from babyroo_crawler.collection import CollectedEvents
 from babyroo_crawler.dates import seoul_today
 from babyroo_crawler.timing import timed_step
 
-REMOVED_FIELDS = {"image_url", "admin_updated_at", "publication_status"}
-IGNORED_FIELDS = REMOVED_FIELDS | {"created_at", "updated_at", "last_checked_at"}
+REMOVED_FIELDS = {"image_url", "admin_updated_at"}
+# Preserve an explicit reviewed draft in JSON fallback; collectors cannot change it.
+IGNORED_FIELDS = REMOVED_FIELDS | {"publication_status", "created_at", "updated_at", "last_checked_at"}
 SOURCES = ("seoul_culture", "seoul_childcare", "dikidiki", "namu",
            "nfm_kids", "seoul_family_venues", "seoul_kids_cafe")
 

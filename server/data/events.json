@@ -1,5 +1,5 @@
 {
-  "count": 206,
+  "count": 208,
   "events": [
     {
       "id": "nfm-kids-856f90572864",
@@ -6419,8 +6419,8 @@
       "source_event_id": "national-museum-kids-museum-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 144,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
@@ -6431,7 +6431,6 @@
       "nursing_room": null,
       "parking": null,
       "tags": [
-        "24개월이하",
         "무료",
         "보호자동반",
         "실내",
@@ -6439,9 +6438,27 @@
       ],
       "summary": "국립중앙박물관 안에서 문화유산을 어린이 눈높이에 맞춰 체험하는 용산구 실내 어린이박물관 관람.",
       "source_url": "https://www.museum.go.kr/CHILD/main/index.do",
-      "last_checked_at": "2026-11-26",
+      "last_checked_at": "2026-11-29",
       "created_at": "2026-08-16 03:19:48.76",
-      "updated_at": "2026-09-05 12:15:31.972"
+      "updated_at": "2026-09-05 12:15:31.972",
+      "visit_notes": [
+        "전시실은 5~9세를 주 대상으로 구성했지만 입장 연령 제한은 아닙니다. 5세 미만은 보호자의 각별한 주의가 필요합니다.",
+        "무료 온라인 회차 예약제입니다. 36개월 미만 유아도 예약해야 하며 현장 발권은 불가능합니다. 다자녀 가족의 비예약 동반 예외는 공식 증빙 조건을 확인해 주세요.",
+        "어린이는 성인 보호자와 함께 입장해야 합니다. 어린이를 동반하지 않은 관람객의 입장도 제한됩니다.",
+        "09:30~17:20, 하루 5회·각 80분입니다. 2026-12-07은 휴실합니다. 2026-12-15부터 미입장 예약 자동취소 기준이 회차 시작 30분 후에서 20분 후로 바뀝니다."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "targetAgeYears": {
+          "min": 5,
+          "max": 9
+        },
+        "booking": "required",
+        "guardianRequired": true,
+        "closedDates": [
+          "2026-12-07"
+        ]
+      }
     },
     {
       "id": "seoul-family-venues-27571018fdf4",
@@ -6530,29 +6547,41 @@
       "source_event_id": "seoul-water-recycling-museum-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 144,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
-      "reservation_required": true,
+      "reservation_required": null,
       "reservation_status": "unknown",
       "guardian_required": true,
       "stroller_friendly": null,
       "nursing_room": null,
       "parking": null,
       "tags": [
-        "24개월이하",
         "무료",
         "보호자동반",
-        "실내",
-        "예약필요"
+        "실내"
       ],
-      "summary": "물재생과 환경을 놀이와 전시로 배우는 강서구 실내 체험관 관람.",
-      "source_url": "https://swr.or.kr/museum/cpage.do",
-      "last_checked_at": "2026-11-26",
+      "summary": "서울시 하수처리과정을 전시로 배우는 서울물재생체험관 관람입니다.",
+      "source_url": "https://swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002",
+      "last_checked_at": "2026-11-29",
       "created_at": "2026-08-16 03:19:48.999",
-      "updated_at": "2026-09-05 12:22:45.719"
+      "updated_at": "2026-09-05 12:22:45.719",
+      "visit_notes": [
+        "일반 관람 안내입니다. 초등 5학년 이상 단체를 위한 물재생센터 현장 견학과는 별도 프로그램입니다.",
+        "무료이며 어린이는 성인 보호자와 함께 입장해야 합니다. 예약 잔여인원에 한해 현장 선착순 입장이 가능하므로 예약을 권장합니다.",
+        "화~일 10:00~12:00/12:30~14:30/15:00~17:00. 매주 월요일·법정공휴일·지정일 휴관합니다.",
+        "공식 숫자 연령 제한이나 영아 특화 여부는 확인되지 않았습니다."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "booking": "capacity_walk_in",
+        "guardianRequired": true,
+        "confirmationRequired": [
+          "아이의 전시 이용 적합성을 공식 안내에서 확인해 주세요."
+        ]
+      }
     },
     {
       "id": "seoul-family-venues-7c152da04a57",
@@ -6571,7 +6600,7 @@
       "age_min_months": 0,
       "age_max_months": 144,
       "indoor": null,
-      "price_text": "유료",
+      "price_text": "개인: 36개월 이상 어린이·성인 4,000원; 36개월 미만 어린이 무료(증빙 필요). 단체: 36개월 이상 어린이 20명 이상 1인 3,000원. 별도 무료입장 대상은 공식 안내 확인.",
       "price_type": "paid",
       "reservation_required": true,
       "reservation_status": "unknown",
@@ -6587,9 +6616,20 @@
       ],
       "summary": "어린이대공원 안에 있는 어린이 중심 복합체험놀이공간 관람.",
       "source_url": "https://www.seoulchildrensmuseum.org/",
-      "last_checked_at": "2026-11-26",
+      "last_checked_at": "2026-11-29",
       "created_at": "2026-08-16 03:19:49.08",
-      "updated_at": "2026-09-05 12:17:07.534"
+      "updated_at": "2026-09-05 12:17:07.534",
+      "visit_notes": [
+        "36개월은 요금 구분이며 입장 최저 연령이 아닙니다. 무료 대상은 증빙서류를 지참해 주세요.",
+        "개인 관람은 온라인 사전예약을 권장하며 혼잡하면 입장이 어려울 수 있습니다. 단체는 온라인 예약이 필수입니다.",
+        "36개월 미만 영유아 2명당 보호자 1명이 필요하며, 10세 이하 어린이는 보호자와 동행해야 합니다. 어린이를 동반하지 않은 성인·청소년은 관람이 제한됩니다.",
+        "10:00~18:00, 입장 마감 17:00. 매주 월요일·1월 1일·설/추석 연휴·보수 기간 휴관합니다."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "booking": "recommended",
+        "guardianRequired": true
+      }
     },
     {
       "id": "seoul-family-venues-8aca213df603",
@@ -7166,7 +7206,7 @@
     {
       "address": "서울특별시 종로구 세종대로 175",
       "age_max_months": null,
-      "age_min_months": 60,
+      "age_min_months": null,
       "category": "performance",
       "ends_at": "2026-12-27",
       "guardian_required": null,
@@ -7174,14 +7214,14 @@
       "locality": "종로구",
       "nursing_room": null,
       "parking": null,
-      "price_text": null,
+      "price_text": "R석 80,000원 / S석 60,000원",
       "price_type": "paid",
       "region": "서울",
       "reservation_required": null,
       "reservation_status": "unknown",
       "starts_at": "2026-12-02",
       "stroller_friendly": null,
-      "summary": null,
+      "summary": "크리스마스 이브에 과거·현재·미래를 마주한 스크루지가 회복과 용서, 연대의 의미를 깨닫는 이야기입니다. 찰스 디킨스의 소설을 바탕으로 한 가족뮤지컬입니다.",
       "tags": [],
       "title": "크리스마스 캐럴",
       "venue_detail": "세종M씨어터",
@@ -7193,7 +7233,18 @@
       "csv_sequence": 249,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-29",
+      "visit_notes": [
+        "2021년 포함 이전 출생자만 관람할 수 있으며 출생연도 증빙이 필요합니다. 이후 출생자는 보호자나 티켓이 있어도 입장할 수 없습니다.",
+        "공연장은 세종문화회관 세종M씨어터입니다. 대극장이나 오디션 장소와 구분해 주세요.",
+        "공연시간은 100분이며 일자별 회차가 다릅니다. 현재 잔여석은 예매처에서 확인해 주세요. 객석 2층으로 올라가는 엘리베이터는 없습니다."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "admission": {
+          "birthYearMax": 2021
+        }
+      }
     },
     {
       "address": "서울 중구 세종대로 110",
@@ -7270,14 +7321,14 @@
       "locality": "송파구",
       "nursing_room": null,
       "parking": null,
-      "price_text": null,
-      "price_type": "unknown",
+      "price_text": "무료",
+      "price_type": "free",
       "region": "서울",
       "reservation_required": null,
       "reservation_status": "unknown",
       "starts_at": "2026-11-17",
       "stroller_friendly": null,
-      "summary": null,
+      "summary": "아기 매머드 디마의 흔적을 따라 빙하기의 환경과 생태를 살펴보는 어린이 특별전입니다. 탐험 활동지의 미션을 풀고, 상아 만져보기·매머드 뼈 연주하기·디마 엽서 꾸미기를 경험할 수 있습니다.",
       "tags": [],
       "title": "DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험",
       "venue_detail": null,
@@ -7289,7 +7340,16 @@
       "csv_sequence": 253,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-29",
+      "visit_notes": [
+        "특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.",
+        "화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.",
+        "장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "booking": "separate_admission"
+      }
     },
     {
       "address": "이태원로 274",
@@ -7484,6 +7544,97 @@
       "created_at": null,
       "updated_at": null,
       "last_checked_at": "2026-11-29"
+    },
+    {
+      "venue_detail": "타임스퀘어 지하 2층",
+      "age_min_months": 12,
+      "age_max_months": null,
+      "indoor": null,
+      "reservation_required": null,
+      "guardian_required": null,
+      "stroller_friendly": null,
+      "nursing_room": null,
+      "parking": null,
+      "title": "아기상어 쿵짝쿵짝 뮤지컬 in 영등포",
+      "venue_name": "영등포아트스퀘어",
+      "address": "서울특별시 영등포구 영중로 15",
+      "locality": "영등포구",
+      "region": "서울",
+      "category": "performance",
+      "starts_at": "2026-12-02",
+      "ends_at": "2027-03-28",
+      "price_text": "전석 80,000원",
+      "price_type": "paid",
+      "source_url": "https://facility.ticketlink.co.kr/help/notice/66238",
+      "summary": "지정 좌석 없이 공연장 곳곳을 이동하며 아기상어와 비밀 공간을 탐험하는 참여형 뮤지컬입니다. 어린이와 가족의 목소리와 움직임으로 리듬과 멜로디를 완성합니다.",
+      "visit_notes": [
+        "12개월 미만은 입장할 수 없습니다. 어린이와 성인 모두 1인 1티켓이며 미취학 어린이의 보호자 동반을 권장합니다.",
+        "지정 좌석 없이 이동하는 60분 공연입니다. 어두운 구간과 특수효과가 있어 시각·청각 자극에 민감한 어린이는 유의해 주세요.",
+        "현장 구매는 잔여석이 있을 때 공연 50분 전부터 가능합니다. 원하는 회차의 예약·판매 여부를 확인해 주세요.",
+        "월·화 공연 없음. 수 11:30, 목·금·공휴일 11:30/14:30, 토·일 11:30/14:30/16:30. 12/16·23·30과 12/24·25는 추가 회차가 있어 공식 일자별 시간표를 확인해 주세요.",
+        "1차 예매 안내는 2027-01-31 공연까지이며 전체 공연은 2027-03-28까지입니다."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "booking": "capacity_walk_in"
+      },
+      "last_checked_at": "2026-11-29",
+      "id": "discovery-117f6b85d4af9732ab01d135",
+      "source": "external:facility.ticketlink.co.kr",
+      "source_event_id": "117f6b85d4af9732ab01d135",
+      "csv_sequence": 260,
+      "reservation_status": "unknown",
+      "tags": [],
+      "publication_status": "draft",
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "venue_detail": "교육동 3층 어린이박물관",
+      "age_min_months": null,
+      "age_max_months": null,
+      "indoor": null,
+      "reservation_required": true,
+      "guardian_required": true,
+      "stroller_friendly": null,
+      "nursing_room": null,
+      "parking": null,
+      "title": "《나무의 비밀》 - 소목장세미와 만나는 나무공예",
+      "venue_name": "서울공예박물관 어린이박물관",
+      "address": "서울특별시 종로구 율곡로3길 4",
+      "locality": "종로구",
+      "region": "서울",
+      "category": "exhibition",
+      "starts_at": "2026-11-03",
+      "ends_at": "2027-09-19",
+      "price_text": "무료",
+      "price_type": "free",
+      "source_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+      "summary": "소목장세미 작가의 나무공예 가구를 가족·친구와 보고 만지고 움직이며 경험하는 어린이 전시입니다. 나무마다 다른 색과 무늬, 촉감을 온몸으로 살펴봅니다.",
+      "visit_notes": [
+        "무료이며 어린이박물관 온라인 사전예약 후 교육동 1층에서 예약을 확인합니다. 보호자와 어린이 등 모든 이용자가 예약해야 합니다.",
+        "확인한 2026년 주간 회차는 보호자 동반 연나이 3~9세를 기준으로 하며, 형제자매 동반 예외가 있습니다. 연령은 고정 월령이 아니므로 방문할 회차의 출생연도 기준과 증빙을 확인해 주세요.",
+        "확인한 주간 운영은 화~일 10:00/13:10/14:50/16:30부터 80분입니다. 미래 회차의 운영·잔여석과 2027년 연령 기준은 공식 예약 화면에서 확인해 주세요.",
+        "3층은 보호자와 어린이 모두 양말을 착용해 주세요. 박물관 주차는 장애인 공간만 운영합니다."
+      ],
+      "visit_policy": {
+        "version": 1,
+        "booking": "required",
+        "guardianRequired": true,
+        "confirmationRequired": [
+          "방문 회차의 연나이·형제자매 예외를 확인해 주세요."
+        ]
+      },
+      "last_checked_at": "2026-11-29",
+      "id": "discovery-1368581bd84639764ed13139",
+      "source": "external:craftmuseum.seoul.go.kr",
+      "source_event_id": "1368581bd84639764ed13139",
+      "csv_sequence": 261,
+      "reservation_status": "unknown",
+      "tags": [],
+      "publication_status": "draft",
+      "created_at": null,
+      "updated_at": null
     }
   ],
   "generated_at": "2026-11-30"
