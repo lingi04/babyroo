@@ -18,12 +18,12 @@ class DatabaseSqlTest(unittest.TestCase):
         for removed in ("DO $", "DECLARE", "jsonb_populate_record", "RAISE EXCEPTION", "IS NOT DISTINCT FROM"):
             self.assertNotIn(removed, sql)
 
-    def test_new_records_are_published_in_one_file_without_hard_deletes(self):
+    def test_new_records_are_inserted_as_drafts_in_one_file_without_hard_deletes(self):
         row = event("new", title="제목 ' ; $babyroo$ $data$ \\ quote")
         sql = generate_sql([event("ended")], [row], [], [event("ended", ends_at="2020-01-01")])
         self.assertIn("ON CONFLICT (id) DO NOTHING", sql)
         self.assertIn("publication_status = 'archived'", sql)
-        self.assertIn("'published',\n  CURRENT_TIMESTAMP", sql)
+        self.assertIn("'draft',\n  CURRENT_TIMESTAMP", sql)
         self.assertNotIn("DELETE FROM", sql)
         self.assertIn("E'제목 '' ; $babyroo$ $data$ \\\\ quote'", sql)
         self.assertTrue(sql.rstrip().endswith("COMMIT;"))

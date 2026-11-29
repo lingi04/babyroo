@@ -51,7 +51,7 @@ def generate_sql(baseline, added, changed, expired):
     for row in added:
         fields = [key for key in FIELDS if key in row]
         columns = [f'  "{key}"' for key in fields] + ["  publication_status", "  updated_at"]
-        values = ["  " + field_value(key, row[key]) for key in fields] + ["  'published'", "  CURRENT_TIMESTAMP"]
+        values = ["  " + field_value(key, row[key]) for key in fields] + ["  'draft'", "  CURRENT_TIMESTAMP"]
         statements.append("INSERT INTO public.events (\n" + ",\n".join(columns) + ")\nVALUES (\n"
                           + ",\n".join(values) + ")\nON CONFLICT (id) DO NOTHING;")
     for row in expired:
