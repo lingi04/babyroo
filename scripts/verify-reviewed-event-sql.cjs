@@ -98,7 +98,7 @@ const snapshot = async db => (await db.query('SELECT to_jsonb(e) AS row FROM pub
   checks.push('every_edited_field_conflict_rollback');
   const collisionDb = await setup();
   const collision = "$reviewed_patch$ $reviewed_patch_$ child's value";
-  const collisionRow = baseline.events.find(row => row.id === manifest.updates.find(patch => !patch.catalog_only_preserved).id);
+  const collisionRow = baseline.events.find(row => row.id === manifest.updates.find(patch => Object.hasOwn(patch.fields, 'summary')).id);
   const collisionManifest = {baseline_commit: baseCommit, updates: [{id: collisionRow.id,
     identity: Object.fromEntries(['source','source_event_id','csv_sequence'].map(key => [key, collisionRow[key]])),
     fields: {summary: {before: collisionRow.summary, after: collision},

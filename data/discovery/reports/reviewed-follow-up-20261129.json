@@ -33,10 +33,6 @@
             "version": 1,
             "booking": "separate_admission"
           }
-        },
-        "last_checked_at": {
-          "before": "2026-11-26",
-          "after": "2026-11-29"
         }
       },
       "evidence": [
@@ -107,9 +103,10 @@
         }
       ],
       "catalog_only_preserved": {
-        "summary": "서울백제어린이박물관은 아기 매머드 '디마'와 함께 빙하기의 자연을 탐험하는 특별전시를 선보입니다.\n\n오늘날과 달리 빙하기의 땅은 춥고 건조했습니다. 거대한 자연 속에는 얼음과 진흙이 곳곳에 펼쳐져 있었고, 그 안에서 다양한 생명들이 살아갔습니다. \n\n오랜 시간이 흐른 지금, 우리는 어떻게 빙하기의 모습을 알 수 있을까요?\n\n \n\n이번 전시에서는 백제인들이 이 땅에 터를 잡기 훨씬 전, 자연과 생명이 함께 살아가던 빙하기로 거슬러 올라갑니다. \n\n땅속에 남겨진 매머드의 흔적을 따라가며 당시의 환경과 생태를 살펴보고, 매머드가 들려주는 이야기를 만나봅니다.\n\n\n이제 탐험 대원이 되어 아기 매머드 디마와 함께 빙하기로 떠나볼까요?"
+        "summary": "서울백제어린이박물관은 아기 매머드 '디마'와 함께 빙하기의 자연을 탐험하는 특별전시를 선보입니다.\n\n오늘날과 달리 빙하기의 땅은 춥고 건조했습니다. 거대한 자연 속에는 얼음과 진흙이 곳곳에 펼쳐져 있었고, 그 안에서 다양한 생명들이 살아갔습니다. \n\n오랜 시간이 흐른 지금, 우리는 어떻게 빙하기의 모습을 알 수 있을까요?\n\n \n\n이번 전시에서는 백제인들이 이 땅에 터를 잡기 훨씬 전, 자연과 생명이 함께 살아가던 빙하기로 거슬러 올라갑니다. \n\n땅속에 남겨진 매머드의 흔적을 따라가며 당시의 환경과 생태를 살펴보고, 매머드가 들려주는 이야기를 만나봅니다.\n\n\n이제 탐험 대원이 되어 아기 매머드 디마와 함께 빙하기로 떠나볼까요?",
+        "last_checked_at": "2026-11-26"
       },
-      "operator_note": "Operator supplied existing production summary in chat. Preserve any existing DB summary verbatim; this field is mirrored in Git only and is not assigned or checked by SQL."
+      "operator_note": "Operator supplied current DB projection in chat. Preserve existing summaries/title/check dates where catalog_only_preserved is declared; these values are mirrored in Git only, never assigned or asserted by SQL. All actual correction fields retain their expected-old guards."
     },
     {
       "id": "seoul-family-venues-7c152da04a57",
@@ -139,10 +136,6 @@
             "booking": "recommended",
             "guardianRequired": true
           }
-        },
-        "last_checked_at": {
-          "before": "2026-11-26",
-          "after": "2026-11-29"
         }
       },
       "evidence": [
@@ -211,7 +204,11 @@
           "quote": "가지고 오신 유아차는 1층 매표소 뒤에 자율 보관하시고, 유아차 대여는 하지 않습니다.",
           "retrieval": "official_page_live"
         }
-      ]
+      ],
+      "catalog_only_preserved": {
+        "last_checked_at": "2026-08-05"
+      },
+      "operator_note": "Operator supplied current DB projection in chat. Preserve existing summaries/title/check dates where catalog_only_preserved is declared; these values are mirrored in Git only, never assigned or asserted by SQL. All actual correction fields retain their expected-old guards."
     },
     {
       "id": "discovery-ecb08e737059b0e653dab24e",
@@ -224,10 +221,6 @@
         "price_text": {
           "before": null,
           "after": "R석 80,000원 / S석 60,000원"
-        },
-        "summary": {
-          "before": null,
-          "after": "크리스마스 이브에 과거·현재·미래를 마주한 스크루지가 회복과 용서, 연대의 의미를 깨닫는 이야기입니다. 찰스 디킨스의 소설을 바탕으로 한 가족뮤지컬입니다."
         },
         "age_min_months": {
           "before": 60,
@@ -249,10 +242,6 @@
               "birthYearMax": 2021
             }
           }
-        },
-        "last_checked_at": {
-          "before": "2026-11-26",
-          "after": "2026-11-29"
         }
       },
       "evidence": [
@@ -321,7 +310,13 @@
           "quote": "객석 2층으로 올라가는 엘리베이터가 없으니 예매 시 참고 부탁드립니다.",
           "retrieval": "official_page_live"
         }
-      ]
+      ],
+      "catalog_only_preserved": {
+        "last_checked_at": "2026-11-26",
+        "summary": "화려한 연말, 우리가 잊고 있던 진짜 크리스마스의 온기. 과거와 현재, 미래를 넘나드는 환상적인 시간 여행 속에서 자신의 일생을 마주하며 내일을 바꿔나가는 이야기.",
+        "title": "뮤지컬 크리스마스 캐럴"
+      },
+      "operator_note": "Operator supplied current DB projection in chat. Preserve existing summaries/title/check dates where catalog_only_preserved is declared; these values are mirrored in Git only, never assigned or asserted by SQL. All actual correction fields retain their expected-old guards."
     },
     {
       "id": "seoul-family-venues-8f6e028cdf48",
@@ -384,10 +379,6 @@
               "아이의 전시 이용 적합성을 공식 안내에서 확인해 주세요."
             ]
           }
-        },
-        "last_checked_at": {
-          "before": "2026-11-26",
-          "after": "2026-11-29"
         }
       },
       "evidence": [
@@ -399,7 +390,11 @@
           "url": "https://swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002",
           "quote": "어린이는 안전지도를 위해 반드시 성인 보호자와 함께 입장"
         }
-      ]
+      ],
+      "catalog_only_preserved": {
+        "last_checked_at": "2026-08-05"
+      },
+      "operator_note": "Operator supplied current DB projection in chat. Preserve existing summaries/title/check dates where catalog_only_preserved is declared; these values are mirrored in Git only, never assigned or asserted by SQL. All actual correction fields retain their expected-old guards."
     },
     {
       "id": "seoul-family-venues-0563099e15b4",
@@ -455,10 +450,6 @@
               "2026-12-07"
             ]
           }
-        },
-        "last_checked_at": {
-          "before": "2026-11-26",
-          "after": "2026-11-29"
         }
       },
       "evidence": [
@@ -478,7 +469,11 @@
           "url": "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
           "quote": "현장 발권은 불가능하며, 어린이박물관 입구에서 모바일 티켓 확인 후 입장하실 수 있습니다."
         }
-      ]
+      ],
+      "catalog_only_preserved": {
+        "last_checked_at": "2026-08-05"
+      },
+      "operator_note": "Operator supplied current DB projection in chat. Preserve existing summaries/title/check dates where catalog_only_preserved is declared; these values are mirrored in Git only, never assigned or asserted by SQL. All actual correction fields retain their expected-old guards."
     }
   ],
   "inserts": [
@@ -819,5 +814,6 @@
         "retrieval": "official_page_live"
       }
     ]
-  }
+  },
+  "operator_projection_note": "Current five-row DB projection supplied by operator after SQL guard failure. No agent database connection. Existing image URLs remain outside all SQL writes and guards."
 }

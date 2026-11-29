@@ -6438,7 +6438,7 @@
       ],
       "summary": "국립중앙박물관 안에서 문화유산을 어린이 눈높이에 맞춰 체험하는 용산구 실내 어린이박물관 관람.",
       "source_url": "https://www.museum.go.kr/CHILD/main/index.do",
-      "last_checked_at": "2026-11-29",
+      "last_checked_at": "2026-08-05",
       "created_at": "2026-08-16 03:19:48.76",
       "updated_at": "2026-09-05 12:15:31.972",
       "visit_notes": [
@@ -6565,7 +6565,7 @@
       ],
       "summary": "서울시 하수처리과정을 전시로 배우는 서울물재생체험관 관람입니다.",
       "source_url": "https://swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002",
-      "last_checked_at": "2026-11-29",
+      "last_checked_at": "2026-08-05",
       "created_at": "2026-08-16 03:19:48.999",
       "updated_at": "2026-09-05 12:22:45.719",
       "visit_notes": [
@@ -6616,7 +6616,7 @@
       ],
       "summary": "어린이대공원 안에 있는 어린이 중심 복합체험놀이공간 관람.",
       "source_url": "https://www.seoulchildrensmuseum.org/",
-      "last_checked_at": "2026-11-29",
+      "last_checked_at": "2026-08-05",
       "created_at": "2026-08-16 03:19:49.08",
       "updated_at": "2026-09-05 12:17:07.534",
       "visit_notes": [
@@ -7221,9 +7221,9 @@
       "reservation_status": "unknown",
       "starts_at": "2026-12-02",
       "stroller_friendly": null,
-      "summary": "크리스마스 이브에 과거·현재·미래를 마주한 스크루지가 회복과 용서, 연대의 의미를 깨닫는 이야기입니다. 찰스 디킨스의 소설을 바탕으로 한 가족뮤지컬입니다.",
+      "summary": "화려한 연말, 우리가 잊고 있던 진짜 크리스마스의 온기. 과거와 현재, 미래를 넘나드는 환상적인 시간 여행 속에서 자신의 일생을 마주하며 내일을 바꿔나가는 이야기.",
       "tags": [],
-      "title": "크리스마스 캐럴",
+      "title": "뮤지컬 크리스마스 캐럴",
       "venue_detail": "세종M씨어터",
       "venue_name": "세종문화회관",
       "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
@@ -7233,7 +7233,7 @@
       "csv_sequence": 249,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29",
+      "last_checked_at": "2026-11-26",
       "visit_notes": [
         "2021년 포함 이전 출생자만 관람할 수 있으며 출생연도 증빙이 필요합니다. 이후 출생자는 보호자나 티켓이 있어도 입장할 수 없습니다.",
         "공연장은 세종문화회관 세종M씨어터입니다. 대극장이나 오디션 장소와 구분해 주세요.",
@@ -7340,7 +7340,7 @@
       "csv_sequence": 253,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29",
+      "last_checked_at": "2026-11-26",
       "visit_notes": [
         "특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.",
         "화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.",

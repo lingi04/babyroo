@@ -73,6 +73,17 @@ class ReviewedEventPatchTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'baseline_commit'):
             module.build_patch([old], manifest)
 
+    def test_saved_correction_preserves_operator_summaries_and_existing_check_dates(self):
+        root = SCRIPT.parents[1]
+        import json
+        manifest = json.loads((root / 'data/discovery/reports/reviewed-follow-up-20261129.json').read_text())
+        updates = {patch['id']: patch for patch in manifest['updates']}
+        for patch in updates.values():
+            self.assertNotIn('last_checked_at', patch['fields'])
+        for eid in ('discovery-0a10016b02f715da5917c5ed', 'discovery-ecb08e737059b0e653dab24e'):
+            self.assertNotIn('summary', updates[eid]['fields'])
+            self.assertTrue(updates[eid]['catalog_only_preserved']['summary'])
+
     def test_operator_summary_is_catalog_only_and_never_an_sql_assignment_or_guard(self):
         module = self.load_module()
         old, manifest = self.fixture()
