@@ -159,6 +159,8 @@ model Event {
   parking             Boolean?
   tags                String[]  @default([])
   summary             String?
+  visitNotes          String[]  @default([]) @map("visit_notes")
+  visitPolicy         Json?     @map("visit_policy")
   sourceUrl           String    @map("source_url")
   lastCheckedAt       DateTime? @map("last_checked_at") @db.Date
   publicationStatus   String    @default("draft") @map("publication_status")

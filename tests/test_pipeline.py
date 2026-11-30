@@ -7,6 +7,33 @@ from babyroo_crawler.pipeline import normalize_all, publish
 
 
 class PublishTest(unittest.TestCase):
+    def test_normalize_refuses_to_overwrite_reviewed_catalog(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reviewed = {"events": [make_event(visit_notes=["운영자 확인"], visit_policy={"version": 1})]}
+            write_json(root / "normalized" / "events.json", reviewed)
+            with self.assertRaisesRegex(ValueError, "reviewed.*discovery"):
+                normalize_all(root / "raw", root / "normalized")
+            self.assertEqual(read_json(root / "normalized" / "events.json"), reviewed)
+
+    def test_publish_refuses_to_replace_reviewed_catalog_from_stale_normalized_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reviewed = {"events": [make_event(visit_notes=["예약 확인"], visit_policy={"version": 1})]}
+            write_json(root / "server" / "events.json", reviewed)
+            write_json(root / "normalized" / "events.json", {"events": [make_event()]})
+            with self.assertRaisesRegex(ValueError, "reviewed.*discovery"):
+                publish(root / "normalized", root / "server", today="2026-06-05")
+            self.assertEqual(read_json(root / "server" / "events.json"), reviewed)
+
+    def test_normalize_rejects_curated_raw_conditions_instead_of_dropping_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_json(root / "raw" / "sample.json", {"events": [{"visit_policy": {"version": 1}}]})
+            with self.assertRaisesRegex(ValueError, "reviewed.*discovery"):
+                normalize_all(root / "raw", root / "normalized")
+            self.assertFalse((root / "normalized" / "events.json").exists())
+
     def test_normalize_reports_unsupported_age_text_formats(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

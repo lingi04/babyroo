@@ -40,7 +40,9 @@
       "source": "external:baekjemuseum.seoul.go.kr",
       "source_event_id": "0a10016b02f715da5917c5ed",
       "canonical_url": "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
-      "url_aliases": [],
+      "url_aliases": [
+        "https://baekjemuseum.seoul.go.kr/m/module/index.jsp?boardid=a&code=DP&mmode=content&mpid=SMM0203000000&pid=23675&strsearch=&d_s_que=&cpage=1"
+      ],
       "venue_key": "서울백제어린이박물관",
       "record_kind": "dated_event",
       "edition": null
@@ -101,6 +103,17 @@
       "edition": null
     },
     {
+      "identity_key": "d0a7e6aa008acd1e018bafb6",
+      "event_id": "discovery-d0a7e6aa008acd1e018bafb6",
+      "source": "external:www.museum.go.kr",
+      "source_event_id": "d0a7e6aa008acd1e018bafb6",
+      "canonical_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+      "url_aliases": [],
+      "venue_key": "어린이박물관",
+      "record_kind": "permanent_venue",
+      "edition": null
+    },
+    {
       "identity_key": "ecb08e737059b0e653dab24e",
       "event_id": "discovery-ecb08e737059b0e653dab24e",
       "source": "external:www.sejongpac.or.kr",
@@ -108,6 +121,28 @@
       "canonical_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
       "url_aliases": [],
       "venue_key": "세종문화회관",
+      "record_kind": "dated_event",
+      "edition": null
+    },
+    {
+      "identity_key": "117f6b85d4af9732ab01d135",
+      "event_id": "discovery-117f6b85d4af9732ab01d135",
+      "source": "external:facility.ticketlink.co.kr",
+      "source_event_id": "117f6b85d4af9732ab01d135",
+      "canonical_url": "https://facility.ticketlink.co.kr/help/notice/66238",
+      "url_aliases": [],
+      "venue_key": "영등포아트스퀘어",
+      "record_kind": "dated_event",
+      "edition": null
+    },
+    {
+      "identity_key": "1368581bd84639764ed13139",
+      "event_id": "discovery-1368581bd84639764ed13139",
+      "source": "external:craftmuseum.seoul.go.kr",
+      "source_event_id": "1368581bd84639764ed13139",
+      "canonical_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+      "url_aliases": [],
+      "venue_key": "서울공예박물관어린이박물관",
       "record_kind": "dated_event",
       "edition": null
     }

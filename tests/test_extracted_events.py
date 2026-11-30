@@ -454,7 +454,11 @@ class ExtractionTest(unittest.TestCase):
             eligible = [e for e in native if e["ends_at"] >= TODAY.isoformat()]
             self.assertEqual(actual[:len(eligible)], eligible)
             self.assertEqual(len(actual), len(eligible) + 2)
-            self.assertTrue(all(len(e) == 30 for e in actual))
+            optional_reviewed = {"publication_status", "visit_notes", "visit_policy"}
+            self.assertTrue(all(len(set(e) - optional_reviewed) == 30 for e in actual))
+            for original, refreshed in zip(eligible, actual):
+                for key in optional_reviewed & original.keys():
+                    self.assertEqual(refreshed[key], original[key])
             self.assertEqual(len({e["id"] for e in actual}), len(actual))
             self.assertTrue(any(e["starts_at"] == PERMANENT_START and e["ends_at"] == PERMANENT_END for e in actual[len(eligible):]))
             before = target.read_bytes()
