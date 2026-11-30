@@ -1,4 +1,3 @@
-import { parseVisitPolicy } from '../../domain/visit-policy';
 import { Injectable } from '@nestjs/common';
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
@@ -29,8 +28,6 @@ type PublishedEvent = {
   guardian_required?: boolean | null;
   tags?: string[] | null;
   summary?: string | null;
-  visit_notes?: string[] | null;
-  visit_policy?: unknown;
   source_url?: string | null;
 };
 
@@ -81,8 +78,6 @@ export class JsonEventRepository implements EventRepositoryPort {
       guardianRequired: event.guardian_required ?? undefined,
       tags: event.tags ?? [],
       summary: event.summary ?? '',
-      visitNotes: Array.isArray(event.visit_notes) ? event.visit_notes.filter(note => typeof note === 'string' && note.trim()) : [],
-      visitPolicy: parseVisitPolicy(event.visit_policy),
       sourceUrl: event.source_url ?? '',
     };
   }

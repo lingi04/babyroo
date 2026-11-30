@@ -49,8 +49,6 @@ type BabyrooApiEvent = {
   guardianRequired?: boolean;
   tags: string[];
   summary: string;
-  visitNotes?: string[];
-  visitPolicy?: BabyrooEvent['visitPolicy'];
   sourceUrl: string;
   crowdingArea?: { id: string; name: string; revision: string };
 };

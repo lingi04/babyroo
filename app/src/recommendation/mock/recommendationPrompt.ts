@@ -48,7 +48,6 @@ export function buildRecommendationPrompt({
             category: candidate.category,
             tags: candidate.tags,
             summary: truncatePromptText(candidate.summary, 120),
-            visitNotes: candidate.visitNotes,
           }),
         )
       : ['후보 없음'];

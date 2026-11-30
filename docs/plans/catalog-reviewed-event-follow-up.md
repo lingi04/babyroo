@@ -1,5 +1,9 @@
 # Reviewed event follow-up after PR #4 SQL application
 
+## Superseding operator scope
+
+The operator requested reverting application/server runtime implementation because it belongs in another task, and explicitly selected keeping Prisma schema/migration and correction SQL. Restore all app files and server runtime/import/admin/recommendation files to `42b0cdd`, retain server/data and server/prisma, and retain crawler data-preservation safeguards. Historical feature implementation and test notes below describe work that was subsequently reverted. Notes/policy storage remains, but UI display and recommendation consumption are no longer implemented in this PR. Do not roll back the live DB.
+
 ## Authorization and boundaries
 
 The operator already applied PR #4 SQL and authorized a NEW incremental SQL file wrapped in its own BEGIN/COMMIT, committing and pushing it. Never edit/reapply the original refresh SQL, connect to a database, execute SQL, merge a PR, rerun the crawler, or automatically publish newly created rows.

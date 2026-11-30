@@ -152,8 +152,6 @@ function prepareCandidates({
 
   return events
     .filter(event => {
-      // The selectable mock has no policy evaluator. Never bypass curated conditions.
-      if (event.visitPolicy != null) return false;
       if (eventIsSeoulKidsCafe(event)) {
         return false;
       }
@@ -244,17 +242,14 @@ function candidateToMockResult(
     reasons.push('무료 행사라 비용 부담이 낮아요.');
   }
 
-  const cautions = [...(candidate.visitNotes ?? [])];
-  if (candidate.ageMinMonths == null && candidate.ageMaxMonths == null) {
-    cautions.push('입장 연령 조건은 원문에서 확인해 주세요.');
-  }
-  if (candidate.reservationStatus === 'unknown' || candidate.reservationRequired === true) {
-    cautions.push('예약 가능 여부는 원문에서 다시 확인해 주세요.');
-  }
   return {
     eventId: candidate.id,
     reasons,
-    caution: cautions.length ? cautions.join(' ') : undefined,
+    caution:
+      candidate.reservationStatus === 'unknown' ||
+      candidate.reservationRequired === true
+        ? '예약 가능 여부는 원문에서 다시 확인해 주세요.'
+        : undefined,
   };
 }
 
@@ -403,7 +398,6 @@ function eventToCandidate(event: BabyrooEvent): Candidate {
     category: event.category,
     tags: event.tags,
     summary: event.summary,
-    visitNotes: event.visitNotes,
   };
 }
 

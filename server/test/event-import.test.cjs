@@ -3,7 +3,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const dbNull = Object.freeze({ prisma: 'DbNull' });
 
 async function importFixture(events, count = events.length) {
   const calls = [];
@@ -16,8 +15,7 @@ async function importFixture(events, count = events.length) {
       if (name === 'path') return path;
       if (name === 'dotenv') return { config() {} };
       if (name === '@prisma/adapter-neon') return { PrismaNeon: class {} };
-      if (name === '../src/common/visit-policy-validation') return require(name);
-      if (name === '../src/generated/prisma/client') return { Prisma: { DbNull: dbNull }, PrismaClient: class {
+      if (name === '../src/generated/prisma/client') return { PrismaClient: class {
         event = { upsert: async query => { calls.push(query); } };
         async $disconnect() { disconnected(); }
       } };
@@ -31,40 +29,6 @@ async function importFixture(events, count = events.length) {
   await done;
   return { calls, errors };
 }
-
-test('explicit visit conditions reach create and update; omissions preserve DB values and clear is explicit', async () => {
-  const policy = { version: 1, booking: 'required', requiresReview: true };
-  for (const [input, notes, expectedPolicy] of [
-    [{ visit_notes: ['예약 확인'], visit_policy: policy }, ['예약 확인'], policy],
-    [{ visit_notes: [], visit_policy: null }, [], dbNull],
-  ]) {
-    const { calls, errors } = await importFixture([event(input)]);
-    assert.equal(errors.length, 0);
-    for (const data of [calls[0].create, calls[0].update]) {
-      assert.equal(JSON.stringify(data.visitNotes), JSON.stringify(notes));
-      if (expectedPolicy === dbNull) assert.equal(data.visitPolicy, dbNull);
-      else assert.equal(JSON.stringify(data.visitPolicy), JSON.stringify(expectedPolicy));
-    }
-  }
-  const { calls } = await importFixture([event()]);
-  for (const data of [calls[0].create, calls[0].update]) {
-    assert.equal(Object.hasOwn(data, 'visitNotes'), false);
-    assert.equal(Object.hasOwn(data, 'visitPolicy'), false);
-  }
-});
-
-test('invalid visit conditions anywhere reject import before writes', async () => {
-  for (const invalid of [
-    { visit_notes: null }, { visit_notes: 'note' }, { visit_notes: [''] }, { visit_notes: [1] },
-    { visit_policy: [] }, { visit_policy: { version: 1, booking: ['required'] } },
-    { visit_policy: { version: 1, targetAgeYears: { min: 9, max: 5 } } },
-    { visit_policy: { version: 2 } },
-  ]) {
-    const { calls, errors } = await importFixture([event(), event({ id: 'two', source_event_id: 'two', ...invalid })]);
-    assert.equal(calls.length, 0, JSON.stringify(invalid));
-    assert.equal(errors.length, 1);
-  }
-});
 
 const event = (overrides = {}) => ({
   id: 'one', title: 'One', source: 'test', source_event_id: 'one',

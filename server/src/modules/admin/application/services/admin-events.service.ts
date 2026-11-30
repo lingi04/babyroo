@@ -1,6 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { createId } from '../../../../common/id';
-import { isValidVisitPolicy, isValidVisitNotes } from '../../../../common/visit-policy-validation';
 import { debugLog } from '../../../../common/debug-log';
 import { getPrismaClient } from '../../../../common/prisma-client';
 import { Event, Prisma } from '../../../../generated/prisma/client';
@@ -50,8 +49,6 @@ export type AdminEventMutationInput = Partial<{
   parking: boolean | null;
   tags: string[] | null;
   summary: string | null;
-  visitNotes: string[];
-  visitPolicy: Prisma.JsonObject | null;
   sourceUrl: string | null;
   lastCheckedAt: string | null;
   publicationStatus: PublicationStatus;
@@ -85,8 +82,6 @@ type NormalizedAdminEventInput = Partial<{
   parking: boolean | null;
   tags: string[];
   summary: string | null;
-  visitNotes: string[];
-  visitPolicy: Prisma.JsonObject | null;
   sourceUrl: string;
   lastCheckedAt: Date | null;
   publicationStatus: PublicationStatus;
@@ -171,10 +166,7 @@ export class AdminEventsService {
   async update(adminUserId: string, id: string, input: AdminEventMutationInput) {
     const existing = await this.requireEvent(id);
     const normalized = this.normalizeInput(input);
-    const patch = this.toValidationInput(normalized);
-    const merged = { ...this.toResponse(existing),
-      ...Object.fromEntries(Object.entries(patch).filter(([key, value]) =>
-        value !== undefined || Object.prototype.hasOwnProperty.call(input, key))) };
+    const merged = { ...this.toResponse(existing), ...this.toValidationInput(normalized) };
     this.validateDraft(merged);
     this.validatePublishIfNeeded(merged);
 
@@ -273,15 +265,7 @@ export class AdminEventsService {
   }
 
   private normalizeInput(input: AdminEventMutationInput): NormalizedAdminEventInput {
-    if (input.visitNotes !== undefined && !isValidVisitNotes(input.visitNotes)) {
-      throw new BadRequestException({ message: 'Validation failed', errors: { visitNotes: '방문 안내 값이 올바르지 않습니다.' } });
-    }
-    if (input.visitPolicy !== undefined && input.visitPolicy !== null && !isValidVisitPolicy(input.visitPolicy)) {
-      throw new BadRequestException({ message: 'Validation failed', errors: { visitPolicy: '방문 조건 값이 올바르지 않습니다.' } });
-    }
     return {
-      visitNotes: input.visitNotes,
-      visitPolicy: input.visitPolicy,
       title: this.requiredTextValue(input.title),
       venueName: this.optionalTextValue(input.venueName),
       venueDetail: this.optionalTextValue(input.venueDetail),
@@ -350,8 +334,6 @@ export class AdminEventsService {
       parking: input.parking,
       tags: input.tags,
       summary: input.summary,
-      visitNotes: input.visitNotes,
-      visitPolicy: input.visitPolicy === null ? Prisma.DbNull : input.visitPolicy,
       sourceUrl: input.sourceUrl,
       lastCheckedAt: input.lastCheckedAt,
       publicationStatus: input.publicationStatus,
@@ -386,8 +368,6 @@ export class AdminEventsService {
       parking: input.parking,
       tags: input.tags,
       summary: input.summary,
-      visitNotes: input.visitNotes,
-      visitPolicy: input.visitPolicy === null ? Prisma.DbNull : input.visitPolicy,
       sourceUrl: input.sourceUrl,
       lastCheckedAt: input.lastCheckedAt,
       publicationStatus: input.publicationStatus,
@@ -527,8 +507,6 @@ export class AdminEventsService {
       parking: event.parking,
       tags: event.tags,
       summary: event.summary,
-      visitNotes: event.visitNotes,
-      visitPolicy: event.visitPolicy,
       sourceUrl: event.sourceUrl,
       lastCheckedAt: event.lastCheckedAt ? this.toDateOnly(event.lastCheckedAt) : null,
       publicationStatus: event.publicationStatus as PublicationStatus,

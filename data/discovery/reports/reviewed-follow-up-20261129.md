@@ -1,12 +1,16 @@
 # PR #4 follow-up: reviewed corrections and visit conditions
 
+## Current scope — application/server runtime reverted
+
+At the operator’s request, app UI and server API/recommendation/admin/import implementation changes have been reverted to pre-feature commit `42b0cdd`. Prisma schema/migration, reviewed data, incremental SQL and crawler data-preservation safeguards remain. The stored notes/policy are **not displayed or evaluated by the app/server code in this PR**; consuming them belongs to a separate application/server task. No live DB rollback or column removal is performed. Feature implementation/verification notes below are historical evidence, not current functionality.
+
 ## Application order — operator only
 
 The original `refresh-d1f117f14b9141c9ab4f8b75f6a9aa32.sql` has already been applied. **Do not run it again.** It is unchanged by this follow-up.
 
 1. Deploy the additive Prisma migration `server/prisma/migrations/20261129160000_event_visit_conditions/migration.sql` through the normal migration workflow. It adds `visit_notes TEXT[] NOT NULL DEFAULT '{}'` and nullable `visit_policy JSONB`. This must precede the API version that reads these columns.
 2. Review and manually execute **only** `data/discovery/reports/reviewed-follow-up-20261129.sql`. This is a new `BEGIN … COMMIT` transaction: **5 existing-row updates and 2 new draft inserts**, no archiving or deletion. The new data relies on the migration above.
-3. Deploy/release the API and app updates through the normal workflow. Existing installed apps do not display the new notes until updated. No automatic deployment, merge, live DB connection or live SQL execution was performed by this work.
+3. App/server feature deployment is out of scope and reverted. A separate implementation must consume the stored notes/policy before users see them or recommendations evaluate them. No automatic deployment, merge, live DB connection or live SQL execution was performed by this work.
 
 ### Operator projection reconciliation
 
@@ -40,7 +44,7 @@ Full field-by-field before/after and source quotes: `reviewed-follow-up-20261129
 
 **Excluded:** Family Life workshop, Gongyemaeul general facility and all other previously deferred events. Original expired rows are not restored or archived again. No live seat availability was asserted.
 
-## Visit-condition feature contract
+## Historical visit-condition feature contract — implementation reverted
 
 - `visit_notes` is curated display text. App detail displays a clearly titled **방문 전 확인** section above the introduction; absent/empty notes render no empty panel. Uses existing token colors/spacing and readable wrapping, not icon-only warnings.
 - `visit_policy` is a validated, versioned JSON object. V1 supports explicit `admission.birthYearMax`, separately stored `targetAgeYears`, booking modes, adult accompaniment, exact `closedDates` and confirmation prompts. It does not attempt school-grade, sibling-count, guardian-count or calendar-year exception matching from free text.
