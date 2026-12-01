@@ -48,6 +48,28 @@
       "edition": null
     },
     {
+      "identity_key": "117f6b85d4af9732ab01d135",
+      "event_id": "discovery-117f6b85d4af9732ab01d135",
+      "source": "external:facility.ticketlink.co.kr",
+      "source_event_id": "117f6b85d4af9732ab01d135",
+      "canonical_url": "https://facility.ticketlink.co.kr/help/notice/66238",
+      "url_aliases": [],
+      "venue_key": "영등포아트스퀘어",
+      "record_kind": "dated_event",
+      "edition": null
+    },
+    {
+      "identity_key": "1368581bd84639764ed13139",
+      "event_id": "discovery-1368581bd84639764ed13139",
+      "source": "external:craftmuseum.seoul.go.kr",
+      "source_event_id": "1368581bd84639764ed13139",
+      "canonical_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+      "url_aliases": [],
+      "venue_key": "서울공예박물관어린이박물관",
+      "record_kind": "dated_event",
+      "edition": null
+    },
+    {
       "identity_key": "2a3cd4f02234d757bfaa55ca",
       "event_id": "discovery-2a3cd4f02234d757bfaa55ca",
       "source": "external:www.seoulchildrensmuseum.org",
@@ -67,6 +89,17 @@
       "url_aliases": [],
       "venue_key": "nationalchildrenssciencecenter",
       "record_kind": "permanent_venue",
+      "edition": null
+    },
+    {
+      "identity_key": "5b58d241759c1c355477f9a5",
+      "event_id": "discovery-5b58d241759c1c355477f9a5",
+      "source": "external:baekjemuseum.seoul.go.kr",
+      "source_event_id": "5b58d241759c1c355477f9a5",
+      "canonical_url": "https://baekjemuseum.seoul.go.kr/m/module/index.jsp?boardid=a&code=ED&mmode=content&mpid=SMM0401000000&pid=23713&strsearch=&d_s_que=&cpage=1",
+      "url_aliases": [],
+      "venue_key": "한성백제박물관",
+      "record_kind": "dated_event",
       "edition": null
     },
     {
@@ -121,28 +154,6 @@
       "canonical_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
       "url_aliases": [],
       "venue_key": "세종문화회관",
-      "record_kind": "dated_event",
-      "edition": null
-    },
-    {
-      "identity_key": "117f6b85d4af9732ab01d135",
-      "event_id": "discovery-117f6b85d4af9732ab01d135",
-      "source": "external:facility.ticketlink.co.kr",
-      "source_event_id": "117f6b85d4af9732ab01d135",
-      "canonical_url": "https://facility.ticketlink.co.kr/help/notice/66238",
-      "url_aliases": [],
-      "venue_key": "영등포아트스퀘어",
-      "record_kind": "dated_event",
-      "edition": null
-    },
-    {
-      "identity_key": "1368581bd84639764ed13139",
-      "event_id": "discovery-1368581bd84639764ed13139",
-      "source": "external:craftmuseum.seoul.go.kr",
-      "source_event_id": "1368581bd84639764ed13139",
-      "canonical_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
-      "url_aliases": [],
-      "venue_key": "서울공예박물관어린이박물관",
       "record_kind": "dated_event",
       "edition": null
     }
