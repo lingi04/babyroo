@@ -74,6 +74,73 @@ class ExtractionTest(unittest.TestCase):
         return adapt_extractions(self.bundle(data), baseline or [event()], native or [],
                                  registry or {"schema_version": 1, "entries": []}, set(SOURCES))
 
+    def test_shared_url_editions_survive_in_durable_review(self):
+        target = self.root / "server/data/events.json"
+        target.parent.mkdir(parents=True)
+        target.write_text(json.dumps({"events": [event()], "count": 1}))
+        url = "https://example.com/annual"
+        feeder = {"candidates": [{"discovery_url": url, "edition": year} for year in ("2026", "2027")],
+                  "fetched_at": TODAY.isoformat()}
+        with patch("crawler.discovery.google_alerts.sample", return_value=feeder):
+            refresh(self.root, self.root / "input.json", today=TODAY.isoformat(),
+                    native_collector=lambda _: ([event()], {"test"}))
+        review = json.loads((self.root / "data/discovery/review.json").read_text())
+        self.assertEqual([row["edition"] for row in review["candidates"]], ["2026", "2027"])
+
+    def test_only_the_queue_edition_can_change_a_shared_url_record(self):
+        one = fixture(self.root, "dated_event", edition="2026", source_id="festival-26")
+        old, _, registry, _ = self.adapt(one)
+        old[0]["needs_recheck"] = False
+        two = fixture(self.root, "dated_event", edition="2027", source_id="festival-27",
+                      fields={"starts_at": "2027-12-01", "ends_at": "2027-12-31"})
+        queue_path = self.root / "queue.json"
+        queue = json.loads(queue_path.read_text())
+        queue["selected"][0]["edition"] = "2028"
+        queue_path.write_text(json.dumps(queue))
+        two["queue_sha256"] = hashlib.sha256(queue_path.read_bytes()).hexdigest()
+        records, outcomes, _, _ = self.adapt(two, old, registry=registry)
+        self.assertEqual(records, [])
+        self.assertIn("unconfirmed_discovery_identity", outcomes[0]["reasons"])
+        queue["selected"][0]["edition"] = "2027"
+        queue_path.write_text(json.dumps(queue))
+        two["queue_sha256"] = hashlib.sha256(queue_path.read_bytes()).hexdigest()
+        records, outcomes, _, _ = self.adapt(two, old, registry=registry)
+        self.assertNotEqual(records[0]["id"], old[0]["id"])
+        self.assertTrue(records[0].get("needs_recheck", True))
+        self.assertTrue(outcomes[0]["missing_visit_information"])
+        self.assertIs(old[0]["needs_recheck"], False)
+
+    def test_walk_in_completion_updates_only_flag_and_skips_next_fetch(self):
+        from babyroo_crawler.db_sql import generate_sql
+        from babyroo_crawler.discovery_workflow import merge_events
+
+        data = fixture(self.root, source_id="official-1")
+        proposal = data["proposals"][0]
+        activity = "아이들이 직접 그림자를 만들어 보는 체험입니다."
+        fields = {"address": "서울 중구", "price_type": "free", "reservation_required": False,
+                  "summary": activity}
+        quotes = {"address": "서울 중구", "price_type": "무료", "reservation_required": "예약 불필요",
+                  "summary": activity, "activity_description": activity, "visit_times": "운영시간 10:00~17:00"}
+        proposal["fields"].update(fields)
+        doc = self.root / "documents/doc-1.txt"
+        text = doc.read_text() + "\n".join(dict.fromkeys(quotes.values())) + "\n"
+        doc.write_text(text)
+        data["source_documents"][0]["text_sha256"] = hashlib.sha256(text.encode()).hexdigest()
+        for key, quote in quotes.items():
+            proposal["evidence_by_field"][key] = {"document_id": "doc-1", "quote": quote}
+        records, _, registry, _ = self.adapt(data)
+        row = records[0]
+        self.assertIs(row["needs_recheck"], False)
+        reopened = {**row, "needs_recheck": True}
+        queue, _ = build_queue({"events": [reopened]}, {}, registry, [])
+        self.assertEqual(len(queue["selected"]), 1)
+        records, _, _, _ = self.adapt(data, [reopened], registry=registry)
+        merged, added, changed, _ = merge_events([reopened], records, set())
+        self.assertEqual(set(changed[0]["fields"]), {"needs_recheck"})
+        self.assertIn('"needs_recheck" = FALSE', generate_sql([reopened], added, changed, []))
+        queue, _ = build_queue({"events": merged}, {}, registry, [{"discovery_url": row["source_url"]}])
+        self.assertEqual(queue["selected"], [])
+
     def test_permanent_dates_full_30_field_record_false_zero_and_unknowns(self):
         data = fixture(self.root)
         incoming, outcomes, registry, observations = self.adapt(data)
@@ -467,6 +534,38 @@ class ExtractionTest(unittest.TestCase):
 
 
 class QueueTest(unittest.TestCase):
+    def test_completed_hits_release_budget_and_edition_survives_replay(self):
+        catalog = {"events": [event(str(i), source_url=f"https://example.com/{i}", needs_recheck=False)
+                              for i in range(10)]}
+        repeats = [{"discovery_url": e["source_url"]} for e in catalog["events"]]
+        new = [{"discovery_url": f"https://new.example/{i}"} for i in range(20)]
+        queue, state = build_queue(catalog, {}, {}, repeats + new)
+        self.assertEqual({r["discovery_url"] for r in queue["selected"]}, {r["discovery_url"] for r in new})
+        edition = {**repeats[0], "edition": "2027"}
+        queue, state = build_queue(catalog, {}, {}, [edition, *new], budget=1)
+        pending = next(r for r in queue["selected"] + queue["deferred"] if r.get("edition"))
+        self.assertIn(edition, state["backlog"])
+        queue, _ = build_queue(catalog, {}, {}, [], state, budget=20)
+        replay = next(r for r in queue["selected"] + queue["deferred"] if r.get("edition"))
+        self.assertEqual(replay, pending)
+
+    def test_resolved_url_allows_distinct_edition_and_pending_alias_respects_flag(self):
+        url = "https://example.com/festival"
+        alias = "https://example.com/festival/info"
+        event_row = event(source_url=url, needs_recheck=False)
+        catalog = {"events": [event_row]}
+        registry = {"entries": [{"event_id": event_row["id"], "canonical_url": url,
+                                 "source_event_id": "abcd", "url_aliases": [alias], "edition": "2026"}]}
+        review = {"candidates": [{"discovery_url": url, "decision": "resolved"},
+                                 {"discovery_url": alias}]}
+        queue, state = build_queue(catalog, review, registry,
+                                   [{"discovery_url": url, "edition": "2027"}, {"discovery_url": alias}])
+        self.assertEqual([r.get("edition") for r in queue["selected"]], ["2027"])
+        retry, _ = build_queue(catalog, review, registry, [], state)
+        self.assertEqual(queue, retry)
+        with self.assertRaisesRegex(BundleError, "boolean"):
+            build_queue({"events": [{**event_row, "needs_recheck": 0}]}, review, registry, [])
+
     def test_known_urls_and_absent_pending_items_are_revisited_and_rotate(self):
         catalog = {"events": [event(str(i), source="external:venue.example", sequence=i + 1,
                                    source_url=f"https://venue.example/event/{i}") for i in range(25)]}

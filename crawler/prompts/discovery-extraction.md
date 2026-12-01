@@ -266,3 +266,18 @@ put `[CRON_FAILURE]` alone on the first line of the final response, followed by
 the failed stage, error and recovery paths. A finalized extraction bundle alone
 is not a successful catalog dry run. Do not use this failure marker for a normal
 no-change, `skipped-open-pr`, or acquisition `skipped-already-running` outcome.
+
+
+## Known event rechecks
+
+Use the prepared queue before requesting event details or poster images. In search
+hits, include optional string `source_event_id` or `edition` only when the listing
+explicitly identifies it. Preserve these hints for deferred leads. Confirm the
+edition on the official detail page before proposing facts. Flag ambiguous matches.
+
+Python determines completion. In `evidence_by_field`, include `all_ages` for an
+explicit unrestricted-age statement, `visit_times` for the applicable session
+times or venue hours, and `activity_description` for a substantive exact excerpt
+describing what visitors experience. Include that excerpt in the verified summary.
+Use the ordinary evidence reference shape. Report missing visit information from
+the refresh outcome. A confirmed no-reservation policy satisfies booking status.

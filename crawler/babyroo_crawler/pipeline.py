@@ -85,11 +85,19 @@ def publish(
     server_data_dir: Path = SERVER_DATA_DIR,
     today: str | None = None,
 ) -> dict:
-    guard_reviewed_catalog(server_data_dir / "events.json")
+    catalog_path = server_data_dir / "events.json"
+    prior = read_json(catalog_path).get("events", []) if catalog_path.exists() else []
+    reject_reviewed_conditions(prior)
+    flags = {row["id"]: row["needs_recheck"] for row in prior if "needs_recheck" in row}
+    if any(type(value) is not bool for value in flags.values()):
+        raise ValueError("needs_recheck must be boolean")
     normalized = read_json(normalized_dir / "events.json")
     today = today or seoul_today()
     normalized_events = normalized.get("events", [])
     events = [event for event in normalized_events if is_public_event(event, today)]
+    for event in events:
+        if event["id"] in flags:
+            event["needs_recheck"] = flags[event["id"]]
     payload = {
         "generated_at": today,
         "count": len(events),

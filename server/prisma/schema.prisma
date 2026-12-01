@@ -163,6 +163,7 @@ model Event {
   visitPolicy         Json?     @map("visit_policy")
   sourceUrl           String    @map("source_url")
   lastCheckedAt       DateTime? @map("last_checked_at") @db.Date
+  needsRecheck        Boolean   @default(true) @map("needs_recheck")
   publicationStatus   String    @default("draft") @map("publication_status")
   adminUpdatedAt      DateTime? @map("admin_updated_at")
   createdAt           DateTime  @default(now()) @map("created_at")

@@ -236,7 +236,7 @@ def validate_bundle(data, root, max_age_days=8, today=None, limits=Limits()):
             raise BundleError("missing or foreign proposal documents")
         if not isinstance(proposal["fields"], dict) or set(proposal["fields"]) - FACT_FIELDS:
             raise BundleError("unknown or ownership-controlled extracted field")
-        if not isinstance(proposal["evidence_by_field"], dict) or set(proposal["evidence_by_field"]) - (FACT_FIELDS | {"source_event_id", "edition"}):
+        if not isinstance(proposal["evidence_by_field"], dict) or set(proposal["evidence_by_field"]) - (FACT_FIELDS | {"source_event_id", "edition", "all_ages", "visit_times", "activity_description"}):
             raise BundleError("invalid evidence field map")
         evidence = list(proposal["evidence_by_field"].values()) + [proposal["classification_evidence"]]
         exact_keys(proposal["authority"], {"publisher_name", "role", "evidence"}, {"publisher_name", "role", "evidence"})
@@ -253,7 +253,7 @@ def validate_bundle(data, root, max_age_days=8, today=None, limits=Limits()):
                 raise BundleError("invalid extraction method")
     return {"schema_version": 2, "fetched_at": data["generated_at"], "checked_date": acquired,
             "batch_id": data["batch_id"], "candidates_by_id": candidates,
-            "documents": loaded, "proposals": proposals, "payload": copy.deepcopy(data)}
+            "selected": selected, "documents": loaded, "proposals": proposals, "payload": copy.deepcopy(data)}
 
 
 def resolve_quote(ref, bundle):

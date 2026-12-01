@@ -60,7 +60,11 @@ def sample(input_path: Path, max_age_days: int = 8, today: date | None = None, l
             if hit.get("status") not in (None, "new_candidate"):
                 continue
             url = hit["url"]
-            candidates.setdefault(url, {
+            signal = {key: hit[key] for key in ("source_event_id", "edition") if key in hit}
+            if any(not isinstance(v, str) or not v.strip() for v in signal.values()):
+                raise ValueError("invalid edition or source event ID")
+            candidates.setdefault((url, hit.get("source_event_id"), hit.get("edition")), {
+                **signal,
                 "discovery_url": url,
                 "venue_name": hit.get("venue_name") or hit.get("title") or "(untitled)",
                 "locality": hit.get("locality") or "",

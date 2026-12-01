@@ -49,6 +49,29 @@ def supported_boolean(key, value, quote):
     return (yes and not no) if value else (no and not yes)
 
 
+def missing_visit_information(record, evidence):
+    """Completion requires positive evidence from this accepted proposal."""
+    age = "age_min_months" in evidence or "age_max_months" in evidence or "all_ages" in evidence
+    booking = "reservation_required" in evidence and (
+        record["reservation_required"] is False or "reservation_status" in evidence)
+    summary = text_key(record.get("summary"))
+    description = evidence.get("activity_description", {}).get("quote")
+    metadata = text_key(" ".join(str(record.get(k) or "") for k in
+                                 ("title", "venue_name", "address", "starts_at", "ends_at")))
+    activity = text_key(description)
+    checks = {
+        "age": age,
+        "price": "price_type" in evidence and (
+            record["price_type"] == "free" or "price_text" in evidence),
+        "reservation": booking,
+        "venue": "venue_name" in evidence and "address" in evidence,
+        "schedule": "visit_times" in evidence,
+        "description": bool(activity and activity in summary and activity not in metadata
+                            and activity not in {"기타", "무료", "전시", "체험", "행사", "공연"}),
+    }
+    return [key for key, verified in checks.items() if not verified]
+
+
 def validate_proposal(proposal, bundle):
     fields = proposal["fields"]
     reasons, evidence = [], {}
@@ -134,6 +157,18 @@ def validate_proposal(proposal, bundle):
             quote = evidence[key]["quote"]
             if not re.search(r"\d+\s*(?:개월|세|학년)", quote) or parser(quote) != defaults[key]:
                 reasons.append("unsupported_age_derivation:" + key)
+    for key in ("all_ages", "visit_times", "activity_description"):
+        ref = proposal["evidence_by_field"].get(key)
+        if ref:
+            resolved = resolve_quote(ref, bundle)
+            if resolved and resolved["kind"] == "official_detail":
+                quote = resolved["quote"]
+                if key == "all_ages" and not re.fullmatch(
+                        r"(?:전\s*연령|모든\s*연령|연령\s*제한\s*없음|all ages)", quote.strip(), re.I):
+                    continue
+                if key == "visit_times" and not re.search(r"\d{1,2}\s*(?::\d{2}|시)|24시간|24 hours", quote, re.I):
+                    continue
+                evidence[key] = resolved
     classification = resolve_quote(proposal["classification_evidence"], bundle)
     if not classification or classification["kind"] != "official_detail":
         reasons.append("missing_classification_evidence")
@@ -252,7 +287,9 @@ def adapt_extractions(bundle, baseline, native, registry, native_sources, decisi
     dismissed_proposals = {(r.get("candidate_id"), r["proposal_id"]) for r in decisions
                            if r.get("proposal_id") is not None and r.get("decision") == "dismissed"}
     for cid, candidate in sorted(bundle["candidates_by_id"].items()):
-        if cid in dismissed_ids or canonical_url(candidate["discovery_url"]) in dismissed_urls:
+        selected = bundle.get("selected", {}).get(cid, {})
+        edition_lead = any(selected.get(key) for key in ("edition", "source_event_id"))
+        if cid in dismissed_ids or (not edition_lead and canonical_url(candidate["discovery_url"]) in dismissed_urls):
             outcomes.append({"candidate_id": cid, "proposal_id": None, "discovery_url": candidate["discovery_url"],
                              "status": "rejected", "reasons": ["operator_dismissed"]})
             continue
@@ -267,6 +304,9 @@ def adapt_extractions(bundle, baseline, native, registry, native_sources, decisi
                 continue
             proposal = bundle["proposals"][pid]
             record, reasons, evidence = validate_proposal(proposal, bundle)
+            hint = bundle.get("selected", {}).get(cid, {})
+            if any(key in hint and hint[key] != proposal.get(key) for key in ("source_event_id", "edition")):
+                reasons.append("unconfirmed_discovery_identity")
             result = {"candidate_id": cid, "proposal_id": pid, "discovery_url": candidate["discovery_url"],
                       "source_url": record["source_url"], "status": "needs_review", "reasons": reasons}
             observation = {**result, "record_kind": proposal["record_kind"], "evidence": evidence,
@@ -281,7 +321,9 @@ def adapt_extractions(bundle, baseline, native, registry, native_sources, decisi
                                        and e["edition"] != edition for e in registry["entries"]):
                     reasons.append("official_id_reused_for_edition")
                 entries = [e for e in registry["entries"] if e["record_kind"] == kind and e["edition"] == edition
-                           and (url in [e["canonical_url"], *e["url_aliases"]]
+                           and ((url in [e["canonical_url"], *e["url_aliases"]]
+                                 and (not supplied_id or e["source_event_id"] == supplied_id
+                                      or e["source_event_id"] == e["identity_key"]))
                                 or (supplied_id and e["source"] == source and e["source_event_id"] == supplied_id))]
                 old = baseline_by_id.get(entries[0]["event_id"]) if len(entries) == 1 else None
                 if not entries and supplied_id and not reasons:
@@ -300,7 +342,10 @@ def adapt_extractions(bundle, baseline, native, registry, native_sources, decisi
                     reasons.append("reused_detail_url_ambiguous")
                 else:
                     other_editions = {e["event_id"] for e in registry["entries"]
-                                      if edition and e["edition"] and e["edition"] != edition}
+                                      if (edition and e["edition"] and e["edition"] != edition)
+                                      or (supplied_id and e["source"] == source
+                                          and url in [e["canonical_url"], *e["url_aliases"]]
+                                          and e["source_event_id"] not in {supplied_id, e["identity_key"]})}
                     matches = [e for e in universe.values() if canonical_url(e["source_url"]) == url
                                and e["id"] not in other_editions]
                     if old:
@@ -317,6 +362,13 @@ def adapt_extractions(bundle, baseline, native, registry, native_sources, decisi
                         if fuzzy:
                             reasons.append("possible_duplicate")
                             result["matching_event_ids"] = sorted(e["id"] for e in fuzzy)
+                if not reasons and old and old.get("needs_recheck") is False:
+                    prior = next((r for r in decisions if r.get("candidate_id") == cid
+                                  and r.get("proposal_id") == pid and r.get("event_id") == old["id"]
+                                  and r.get("status") == "ready_for_pr"), None)
+                    outcomes.append(prior or {**result, "status": "excluded", "event_id": old["id"],
+                                              "reasons": ["recheck_already_complete"]})
+                    continue
                 if not reasons:
                     if old:
                         if entries:
@@ -340,6 +392,15 @@ def adapt_extractions(bundle, baseline, native, registry, native_sources, decisi
                     if record["id"] in {e["id"] for e in records}:
                         reasons.append("duplicate_proposal_identity")
                     else:
+                        missing = missing_visit_information(record, evidence)
+                        if missing:
+                            result["missing_visit_information"] = missing
+                        else:
+                            record["needs_recheck"] = False
+                        if old:
+                            for field in ("price_type", "reservation_status", "tags"):
+                                if field not in evidence:
+                                    record.pop(field, None)
                         records.append(record)
                         universe[record["id"]] = record
                         result.update(status="ready_for_pr", event_id=record["id"])

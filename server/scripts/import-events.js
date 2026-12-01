@@ -87,6 +87,7 @@ function toEventData(event, csvSequence) {
     tags: Array.isArray(event.tags) ? event.tags : [],
     summary: requiredText(event.summary),
     sourceUrl: requiredText(event.source_url),
+    ...(Object.hasOwn(event, 'needs_recheck') ? { needsRecheck: event.needs_recheck } : {}),
     lastCheckedAt: event.last_checked_at
       ? dateOnly(event.last_checked_at, 'last_checked_at', event.id)
       : null,
@@ -113,6 +114,9 @@ async function main() {
       ? index + 1 : event.csv_sequence;
     if (!Number.isInteger(sequence) || sequence < 1) {
       throw new Error('csv_sequence must be a positive integer.');
+    }
+    if (Object.hasOwn(event, 'needs_recheck') && typeof event.needs_recheck !== 'boolean') {
+      throw new Error('needs_recheck must be boolean');
     }
     const data = toEventData(event, sequence);
     const identity = data.sourceEventId ? JSON.stringify([data.source, data.sourceEventId]) : null;

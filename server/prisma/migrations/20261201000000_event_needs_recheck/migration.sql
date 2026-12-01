@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD COLUMN "needs_recheck" BOOLEAN NOT NULL DEFAULT true;

@@ -95,6 +95,15 @@ class PublishTest(unittest.TestCase):
                 },
             )
 
+    def test_publish_preserves_catalog_recheck_decision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            row = make_event(id="kept")
+            write_json(root / "normalized/events.json", {"events": [row]})
+            write_json(root / "server/events.json", {"events": [{**row, "needs_recheck": False}]})
+            result = publish(root / "normalized", root / "server", today="2026-06-05")
+            self.assertIs(result["events"][0]["needs_recheck"], False)
+
     def test_publish_filters_events_that_should_not_be_public(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

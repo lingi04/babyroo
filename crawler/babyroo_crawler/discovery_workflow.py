@@ -62,6 +62,8 @@ def validate_events(events: list[dict]) -> None:
     for event in events:
         if not isinstance(event, dict):
             raise ValueError("invalid event object")
+        if type(event.get("needs_recheck", True)) is not bool:
+            raise ValueError("needs_recheck must be boolean")
         for key in ("id", "title", "source", "source_url"):
             if not isinstance(event.get(key), str) or not event[key].strip():
                 raise ValueError(f"missing event {key}")
@@ -234,9 +236,13 @@ def refresh(root: Path, feeder=None, max_age_days=8, native_collector=None, toda
                 outcome["status"] = "excluded"
                 outcome["reasons"] = sorted(set([*outcome.get("reasons", []), "event_ended"]))
     # Durable review state is not the latest search snapshot. Preserve pending leads and human notes.
-    candidates = {c["discovery_url"]: c for c in old_review.get("candidates", [])}
-    candidates.update({c["discovery_url"]: {**candidates.get(c["discovery_url"], {}), **c}
-                       for c in [*incomplete, *discovery["candidates"]]})
+    def lead_key(row):
+        return (row["discovery_url"], row.get("source_event_id") or "", row.get("edition") or "")
+
+    candidates = {lead_key(c): c for c in old_review.get("candidates", [])}
+    for lead in [*incomplete, *discovery["candidates"]]:
+        key = lead_key(lead)
+        candidates[key] = {**candidates.get(key, {}), **lead}
     review = {**old_review, "missing": missing, "candidates": [candidates[k] for k in sorted(candidates)]}
     if expired or "expired" in old_review:
         history = {e["id"]: e for e in old_review.get("expired", [])}
