@@ -390,6 +390,30 @@ tbody tr:hover {
   padding: 20px;
 }
 
+.event-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.event-recheck-status {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.event-recheck-status dt {
+  font-weight: 600;
+}
+
+.event-recheck-status dd {
+  margin: 0;
+}
+
 .form-grid {
   display: grid;
   gap: 14px;

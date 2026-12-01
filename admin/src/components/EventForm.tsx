@@ -21,7 +21,15 @@ export function EventForm({
   return (
     <form className="event-form" onSubmit={submitNothing}>
       <section className="form-section">
-        <h3>기본 정보</h3>
+        <div className="event-section-heading">
+          <h3>기본 정보</h3>
+          {'id' in event && typeof event.needsRecheck === 'boolean' && (
+            <dl className="event-recheck-status">
+              <dt>정보 재확인</dt>
+              <dd>{event.needsRecheck ? '필요' : '불필요'}</dd>
+            </dl>
+          )}
+        </div>
         <div className="form-grid two">
           <TextField label="제목" value={event.title} error={errors.title} onChange={value => setField('title', value)} />
           <SelectField label="공개상태" value={event.publicationStatus ?? 'draft'} onChange={value => setField('publicationStatus', value as EventMutationInput['publicationStatus'])}>

@@ -59,6 +59,7 @@ export type AdminEvent = {
   summary: string | null;
   sourceUrl: string;
   lastCheckedAt: string | null;
+  readonly needsRecheck: boolean;
   publicationStatus: PublicationStatus;
   adminUpdatedAt: string | null;
   createdAt: string;
@@ -89,7 +90,7 @@ export type EventListResponse = {
 };
 
 export type EventMutationInput = Partial<
-  Omit<AdminEvent, 'id' | 'csvSequence' | 'adminUpdatedAt' | 'createdAt' | 'updatedAt'>
+  Omit<AdminEvent, 'id' | 'csvSequence' | 'needsRecheck' | 'adminUpdatedAt' | 'createdAt' | 'updatedAt'>
 >;
 
 export type ApiValidationError = {

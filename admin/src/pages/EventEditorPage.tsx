@@ -79,15 +79,16 @@ export function EventEditorPage({
     }
   }
 
-  async function save(nextEvent: EventMutationInput): Promise<AdminEvent | null> {
+  async function save(nextEvent: EventMutationInput & Partial<Pick<AdminEvent, 'needsRecheck'>>): Promise<AdminEvent | null> {
     setSaving(true);
     setError('');
     setFieldErrors({});
     try {
+      const { needsRecheck: _needsRecheck, ...mutation } = nextEvent;
       const saved =
         mode === 'new'
-          ? await createAdminEvent(accessToken, nextEvent)
-          : await updateAdminEvent(accessToken, eventId!, nextEvent);
+          ? await createAdminEvent(accessToken, mutation)
+          : await updateAdminEvent(accessToken, eventId!, mutation);
       setEvent(saved);
       if (mode === 'new') {
         window.location.hash = `#/events/${saved.id}/edit`;

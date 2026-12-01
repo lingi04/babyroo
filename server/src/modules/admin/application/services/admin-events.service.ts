@@ -509,6 +509,7 @@ export class AdminEventsService {
       summary: event.summary,
       sourceUrl: event.sourceUrl,
       lastCheckedAt: event.lastCheckedAt ? this.toDateOnly(event.lastCheckedAt) : null,
+      needsRecheck: event.needsRecheck,
       publicationStatus: event.publicationStatus as PublicationStatus,
       adminUpdatedAt: event.adminUpdatedAt?.toISOString() ?? null,
       createdAt: event.createdAt.toISOString(),
