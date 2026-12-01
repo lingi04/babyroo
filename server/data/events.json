@@ -217,7 +217,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GN260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:33.796",
-      "updated_at": "2026-08-16 03:19:33.796"
+      "updated_at": "2026-08-16 03:19:33.796",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-65289f9381e5",
@@ -253,7 +254,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:33.876",
-      "updated_at": "2026-08-16 03:19:33.876"
+      "updated_at": "2026-08-16 03:19:33.876",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-0ac372aba060",
@@ -289,7 +291,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GB250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:33.955",
-      "updated_at": "2026-08-16 03:19:33.955"
+      "updated_at": "2026-08-16 03:19:33.955",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-12cc2f7bb77c",
@@ -325,7 +328,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.081",
-      "updated_at": "2026-08-16 03:19:34.081"
+      "updated_at": "2026-08-16 03:19:34.081",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-271d184a4b27",
@@ -361,7 +365,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS260302&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.16",
-      "updated_at": "2026-08-16 03:19:34.16"
+      "updated_at": "2026-08-16 03:19:34.16",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6d415bafa9e2",
@@ -397,7 +402,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.239",
-      "updated_at": "2026-08-16 03:19:34.239"
+      "updated_at": "2026-08-16 03:19:34.239",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-bd0eac3761bc",
@@ -433,7 +439,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.318",
-      "updated_at": "2026-08-16 03:19:34.318"
+      "updated_at": "2026-08-16 03:19:34.318",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d96335b098dc",
@@ -469,7 +476,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ260302&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.397",
-      "updated_at": "2026-08-16 03:19:34.397"
+      "updated_at": "2026-08-16 03:19:34.397",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-0edd3dcd7b46",
@@ -505,7 +513,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ250901&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.477",
-      "updated_at": "2026-08-16 03:19:34.477"
+      "updated_at": "2026-08-16 03:19:34.477",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-71f343b7d43d",
@@ -541,7 +550,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GR260301&q_fcltyStle=2002",
       "last_checked_at": "2026-08-03",
       "created_at": "2026-08-16 03:19:34.603",
-      "updated_at": "2026-08-16 03:19:34.603"
+      "updated_at": "2026-08-16 03:19:34.603",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e779d7a625e3",
@@ -577,7 +587,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=KC250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.681",
-      "updated_at": "2026-08-16 03:19:34.681"
+      "updated_at": "2026-08-16 03:19:34.681",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-0483313f51ba",
@@ -613,7 +624,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=NW260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.76",
-      "updated_at": "2026-08-16 03:19:34.76"
+      "updated_at": "2026-08-16 03:19:34.76",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-aa3480859419",
@@ -649,7 +661,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.839",
-      "updated_at": "2026-08-16 03:19:34.839"
+      "updated_at": "2026-08-16 03:19:34.839",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-041e1408eadd",
@@ -685,7 +698,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:34.92",
-      "updated_at": "2026-08-16 03:19:34.92"
+      "updated_at": "2026-08-16 03:19:34.92",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-58a2cea86f52",
@@ -721,7 +735,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM250801&q_fcltyStle=2002",
       "last_checked_at": "2026-08-03",
       "created_at": "2026-08-16 03:19:35.006",
-      "updated_at": "2026-08-16 03:19:35.006"
+      "updated_at": "2026-08-16 03:19:35.006",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-92a69e6c6244",
@@ -757,7 +772,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.129",
-      "updated_at": "2026-08-16 03:19:35.129"
+      "updated_at": "2026-08-16 03:19:35.129",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-1408ae3ccfe0",
@@ -793,7 +809,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.212",
-      "updated_at": "2026-08-16 03:19:35.212"
+      "updated_at": "2026-08-16 03:19:35.212",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-cd5fea50488e",
@@ -829,7 +846,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM250801&q_fcltyStle=2002",
       "last_checked_at": "2026-08-03",
       "created_at": "2026-08-16 03:19:35.291",
-      "updated_at": "2026-08-16 03:19:35.291"
+      "updated_at": "2026-08-16 03:19:35.291",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ab5eb41e9230",
@@ -866,7 +884,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GN251201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.374",
-      "updated_at": "2026-08-16 03:19:35.374"
+      "updated_at": "2026-08-16 03:19:35.374",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-8bfd7517a228",
@@ -903,7 +922,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GN240902&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.452",
-      "updated_at": "2026-08-16 03:19:35.452"
+      "updated_at": "2026-08-16 03:19:35.452",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-bcec1edcad25",
@@ -940,7 +960,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD230201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.529",
-      "updated_at": "2026-08-16 03:19:35.529"
+      "updated_at": "2026-08-16 03:19:35.529",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-712829061bac",
@@ -977,7 +998,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD250101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.652",
-      "updated_at": "2026-08-16 03:19:35.652"
+      "updated_at": "2026-08-16 03:19:35.652",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-2195a8c1534f",
@@ -1014,7 +1036,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD231201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.733",
-      "updated_at": "2026-08-16 03:19:35.733"
+      "updated_at": "2026-08-16 03:19:35.733",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b6659526433f",
@@ -1051,7 +1074,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD240101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.811",
-      "updated_at": "2026-08-16 03:19:35.811"
+      "updated_at": "2026-08-16 03:19:35.811",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-68f910c8b3f8",
@@ -1088,7 +1112,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD250601&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.892",
-      "updated_at": "2026-08-16 03:19:35.892"
+      "updated_at": "2026-08-16 03:19:35.892",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-2072df1c6743",
@@ -1125,7 +1150,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GD230202&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:35.973",
-      "updated_at": "2026-08-16 03:19:35.973"
+      "updated_at": "2026-08-16 03:19:35.973",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e9bc401ad71b",
@@ -1161,7 +1187,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GB230601&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.054",
-      "updated_at": "2026-08-16 03:19:36.054"
+      "updated_at": "2026-08-16 03:19:36.054",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d6036ba8124c",
@@ -1197,7 +1224,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GB251001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.182",
-      "updated_at": "2026-08-16 03:19:36.182"
+      "updated_at": "2026-08-16 03:19:36.182",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-5fa1cfb09f09",
@@ -1234,7 +1262,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS230801&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.26",
-      "updated_at": "2026-08-16 03:19:36.26"
+      "updated_at": "2026-08-16 03:19:36.26",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-cea6bcaab99e",
@@ -1270,7 +1299,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS240802&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.339",
-      "updated_at": "2026-08-16 03:19:36.339"
+      "updated_at": "2026-08-16 03:19:36.339",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d5b7ba1187e9",
@@ -1306,7 +1336,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS241201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.415",
-      "updated_at": "2026-08-16 03:19:36.415"
+      "updated_at": "2026-08-16 03:19:36.415",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-c22ccdc727c5",
@@ -1343,7 +1374,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GA240101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.495",
-      "updated_at": "2026-08-16 03:19:36.495"
+      "updated_at": "2026-08-16 03:19:36.495",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d885dba08013",
@@ -1380,7 +1412,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GA241201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.573",
-      "updated_at": "2026-08-16 03:19:36.573"
+      "updated_at": "2026-08-16 03:19:36.573",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e9323b218820",
@@ -1417,7 +1450,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GA241203&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.701",
-      "updated_at": "2026-08-16 03:19:36.701"
+      "updated_at": "2026-08-16 03:19:36.701",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b724e1a7d1d5",
@@ -1454,7 +1488,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GA251101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.779",
-      "updated_at": "2026-08-16 03:19:36.779"
+      "updated_at": "2026-08-16 03:19:36.779",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-02905e905a53",
@@ -1491,7 +1526,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GA250401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.858",
-      "updated_at": "2026-08-16 03:19:36.858"
+      "updated_at": "2026-08-16 03:19:36.858",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-708d6f1cd449",
@@ -1527,7 +1563,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GA250301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:36.936",
-      "updated_at": "2026-08-16 03:19:36.936"
+      "updated_at": "2026-08-16 03:19:36.936",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-f3044aa31aea",
@@ -1564,7 +1601,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ230202&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.015",
-      "updated_at": "2026-08-16 03:19:37.015"
+      "updated_at": "2026-08-16 03:19:37.015",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a8f0a0b0d177",
@@ -1600,7 +1638,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GR241001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.096",
-      "updated_at": "2026-08-16 03:19:37.096"
+      "updated_at": "2026-08-16 03:19:37.096",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-cc3e09147197",
@@ -1637,7 +1676,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GR250201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.225",
-      "updated_at": "2026-08-16 03:19:37.225"
+      "updated_at": "2026-08-16 03:19:37.225",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-005d88219af2",
@@ -1673,7 +1713,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GR250505&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.304",
-      "updated_at": "2026-08-16 03:19:37.304"
+      "updated_at": "2026-08-16 03:19:37.304",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-5dfe70b48241",
@@ -1710,7 +1751,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=KC240902&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.387",
-      "updated_at": "2026-08-16 03:19:37.387"
+      "updated_at": "2026-08-16 03:19:37.387",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-2580bc5b85a2",
@@ -1746,7 +1788,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=KC260501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.467",
-      "updated_at": "2026-08-16 03:19:37.467"
+      "updated_at": "2026-08-16 03:19:37.467",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-96f38db4f694",
@@ -1783,7 +1826,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=KC240901&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.547",
-      "updated_at": "2026-08-16 03:19:37.547"
+      "updated_at": "2026-08-16 03:19:37.547",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-04d5c8f117d5",
@@ -1820,7 +1864,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=NW260302&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.627",
-      "updated_at": "2026-08-16 03:19:37.627"
+      "updated_at": "2026-08-16 03:19:37.627",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7af9dbc79479",
@@ -1856,7 +1901,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=NW240701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.751",
-      "updated_at": "2026-08-16 03:19:37.751"
+      "updated_at": "2026-08-16 03:19:37.751",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-66b80c7727f0",
@@ -1893,7 +1939,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB231001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.833",
-      "updated_at": "2026-08-16 03:19:37.833"
+      "updated_at": "2026-08-16 03:19:37.833",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a74d5292f168",
@@ -1929,7 +1976,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB241102&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.912",
-      "updated_at": "2026-08-16 03:19:37.912"
+      "updated_at": "2026-08-16 03:19:37.912",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-341beb120212",
@@ -1966,7 +2014,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB250401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:37.99",
-      "updated_at": "2026-08-16 03:19:37.99"
+      "updated_at": "2026-08-16 03:19:37.99",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-37288d4dfaa0",
@@ -2003,7 +2052,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB231201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.07",
-      "updated_at": "2026-08-16 03:19:38.07"
+      "updated_at": "2026-08-16 03:19:38.07",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a2b907bea3f6",
@@ -2040,7 +2090,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB241103&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.148",
-      "updated_at": "2026-08-16 03:19:38.148"
+      "updated_at": "2026-08-16 03:19:38.148",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7adcdcabf66d",
@@ -2077,7 +2128,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB231202&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.274",
-      "updated_at": "2026-08-16 03:19:38.274"
+      "updated_at": "2026-08-16 03:19:38.274",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-9fc9140260fd",
@@ -2114,7 +2166,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DB241101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.355",
-      "updated_at": "2026-08-16 03:19:38.355"
+      "updated_at": "2026-08-16 03:19:38.355",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a74465599166",
@@ -2151,7 +2204,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM250103&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.435",
-      "updated_at": "2026-08-16 03:19:38.435"
+      "updated_at": "2026-08-16 03:19:38.435",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-2eb79f8914e7",
@@ -2187,7 +2241,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM250901&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.514",
-      "updated_at": "2026-08-16 03:19:38.514"
+      "updated_at": "2026-08-16 03:19:38.514",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-5c61b5681fa4",
@@ -2224,7 +2279,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM250102&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.596",
-      "updated_at": "2026-08-16 03:19:38.596"
+      "updated_at": "2026-08-16 03:19:38.596",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b6ae6513af0c",
@@ -2261,7 +2317,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ260401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.674",
-      "updated_at": "2026-08-16 03:19:38.674"
+      "updated_at": "2026-08-16 03:19:38.674",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-4be588b5a5e1",
@@ -2298,7 +2355,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ230701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.799",
-      "updated_at": "2026-08-16 03:19:38.799"
+      "updated_at": "2026-08-16 03:19:38.799",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e283909d3761",
@@ -2335,7 +2393,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ260201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.879",
-      "updated_at": "2026-08-16 03:19:38.879"
+      "updated_at": "2026-08-16 03:19:38.879",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-4c288957ec0e",
@@ -2372,7 +2431,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ251003&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:38.96",
-      "updated_at": "2026-08-16 03:19:38.96"
+      "updated_at": "2026-08-16 03:19:38.96",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-f24f553915ef",
@@ -2409,7 +2469,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241203&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.037",
-      "updated_at": "2026-08-16 03:19:39.037"
+      "updated_at": "2026-08-16 03:19:39.037",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-32f14fcaeaf3",
@@ -2446,7 +2507,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.116",
-      "updated_at": "2026-08-16 03:19:39.116"
+      "updated_at": "2026-08-16 03:19:39.116",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d3ac4c3d06ba",
@@ -2483,7 +2545,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241204&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.194",
-      "updated_at": "2026-08-16 03:19:39.194"
+      "updated_at": "2026-08-16 03:19:39.194",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a6e101a80d52",
@@ -2520,7 +2583,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241202&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.321",
-      "updated_at": "2026-08-16 03:19:39.321"
+      "updated_at": "2026-08-16 03:19:39.321",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7df4a6c0ffba",
@@ -2557,7 +2621,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ221102&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.401",
-      "updated_at": "2026-08-16 03:19:39.401"
+      "updated_at": "2026-08-16 03:19:39.401",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6cebdb3a5fe7",
@@ -2594,7 +2659,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ240701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.481",
-      "updated_at": "2026-08-16 03:19:39.481"
+      "updated_at": "2026-08-16 03:19:39.481",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-1e4675e5223a",
@@ -2631,7 +2697,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241004&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.561",
-      "updated_at": "2026-08-16 03:19:39.561"
+      "updated_at": "2026-08-16 03:19:39.561",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ec710ec210b6",
@@ -2668,7 +2735,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241008&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.641",
-      "updated_at": "2026-08-16 03:19:39.641"
+      "updated_at": "2026-08-16 03:19:39.641",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-642390f2515d",
@@ -2705,7 +2773,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ260205&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.719",
-      "updated_at": "2026-08-16 03:19:39.719"
+      "updated_at": "2026-08-16 03:19:39.719",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d4ea55eab8b9",
@@ -2742,7 +2811,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ241006&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.848",
-      "updated_at": "2026-08-16 03:19:39.848"
+      "updated_at": "2026-08-16 03:19:39.848",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-c7a0b13077e2",
@@ -2779,7 +2849,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP230802&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:39.927",
-      "updated_at": "2026-08-16 03:19:39.927"
+      "updated_at": "2026-08-16 03:19:39.927",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-5738893c206a",
@@ -2815,7 +2886,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP251201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.007",
-      "updated_at": "2026-08-16 03:19:40.007"
+      "updated_at": "2026-08-16 03:19:40.007",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-adeda1f9825b",
@@ -2851,7 +2923,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP260201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.085",
-      "updated_at": "2026-08-16 03:19:40.085"
+      "updated_at": "2026-08-16 03:19:40.085",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-089cb88c0be3",
@@ -2888,7 +2961,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM251101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.165",
-      "updated_at": "2026-08-16 03:19:40.165"
+      "updated_at": "2026-08-16 03:19:40.165",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-83ba7900d615",
@@ -2925,7 +2999,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM241101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.243",
-      "updated_at": "2026-08-16 03:19:40.243"
+      "updated_at": "2026-08-16 03:19:40.243",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-530c2e4e708f",
@@ -2961,7 +3036,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM240501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.37",
-      "updated_at": "2026-08-16 03:19:40.37"
+      "updated_at": "2026-08-16 03:19:40.37",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-dc4b1b5d64c1",
@@ -2997,7 +3073,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM250102&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.448",
-      "updated_at": "2026-08-16 03:19:40.448"
+      "updated_at": "2026-08-16 03:19:40.448",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6c34d4b56b45",
@@ -3034,7 +3111,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM260101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.526",
-      "updated_at": "2026-08-16 03:19:40.526"
+      "updated_at": "2026-08-16 03:19:40.526",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-585ff37fb76d",
@@ -3071,7 +3149,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SM250101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.604",
-      "updated_at": "2026-08-16 03:19:40.604"
+      "updated_at": "2026-08-16 03:19:40.604",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-9a96c5594a94",
@@ -3107,7 +3186,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SC231001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.682",
-      "updated_at": "2026-08-16 03:19:40.682"
+      "updated_at": "2026-08-16 03:19:40.682",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-871335171944",
@@ -3144,7 +3224,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SC240404&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.762",
-      "updated_at": "2026-08-16 03:19:40.762"
+      "updated_at": "2026-08-16 03:19:40.762",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-9934205f2059",
@@ -3181,7 +3262,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SC240801&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.897",
-      "updated_at": "2026-08-16 03:19:40.897"
+      "updated_at": "2026-08-16 03:19:40.897",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-3eaca29a4c8d",
@@ -3218,7 +3300,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SC251201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:40.975",
-      "updated_at": "2026-08-16 03:19:40.975"
+      "updated_at": "2026-08-16 03:19:40.975",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-14f5608380f7",
@@ -3255,7 +3338,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SC231201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.054",
-      "updated_at": "2026-08-16 03:19:41.054"
+      "updated_at": "2026-08-16 03:19:41.054",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a56c7a994e69",
@@ -3292,7 +3376,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SD221201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.133",
-      "updated_at": "2026-08-16 03:19:41.133"
+      "updated_at": "2026-08-16 03:19:41.133",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-5c6b98804d6a",
@@ -3329,7 +3414,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SD240701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.216",
-      "updated_at": "2026-08-16 03:19:41.216"
+      "updated_at": "2026-08-16 03:19:41.216",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-eb7fef269626",
@@ -3365,7 +3451,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB240201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.3",
-      "updated_at": "2026-08-16 03:19:41.3"
+      "updated_at": "2026-08-16 03:19:41.3",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-8baef3c2e321",
@@ -3402,7 +3489,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB251201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.42",
-      "updated_at": "2026-08-16 03:19:41.42"
+      "updated_at": "2026-08-16 03:19:41.42",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-2fb9a1f1b28e",
@@ -3438,7 +3526,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB240902&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.498",
-      "updated_at": "2026-08-16 03:19:41.498"
+      "updated_at": "2026-08-16 03:19:41.498",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7001fbbd8657",
@@ -3475,7 +3564,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB260302&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.575",
-      "updated_at": "2026-08-16 03:19:41.575"
+      "updated_at": "2026-08-16 03:19:41.575",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-f5c48bdeed6c",
@@ -3512,7 +3602,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB240702&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.655",
-      "updated_at": "2026-08-16 03:19:41.655"
+      "updated_at": "2026-08-16 03:19:41.655",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-fe9b1525d1f1",
@@ -3549,7 +3640,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB240903&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.733",
-      "updated_at": "2026-08-16 03:19:41.733"
+      "updated_at": "2026-08-16 03:19:41.733",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-d5ce459d67d8",
@@ -3586,7 +3678,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB240801&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.813",
-      "updated_at": "2026-08-16 03:19:41.813"
+      "updated_at": "2026-08-16 03:19:41.813",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-f93131621d77",
@@ -3623,7 +3716,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP250402&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:41.944",
-      "updated_at": "2026-08-16 03:19:41.944"
+      "updated_at": "2026-08-16 03:19:41.944",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a64acfe72fd0",
@@ -3660,7 +3754,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP260102&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.025",
-      "updated_at": "2026-08-16 03:19:42.025"
+      "updated_at": "2026-08-16 03:19:42.025",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-88fb564225f6",
@@ -3697,7 +3792,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP250301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.103",
-      "updated_at": "2026-08-16 03:19:42.103"
+      "updated_at": "2026-08-16 03:19:42.103",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-bbc514ee8b4a",
@@ -3733,7 +3829,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP250401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.181",
-      "updated_at": "2026-08-16 03:19:42.181"
+      "updated_at": "2026-08-16 03:19:42.181",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-60a9895b813b",
@@ -3769,7 +3866,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP240401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.259",
-      "updated_at": "2026-08-16 03:19:42.259"
+      "updated_at": "2026-08-16 03:19:42.259",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-76f7b1d67f2e",
@@ -3806,7 +3904,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP251101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.338",
-      "updated_at": "2026-08-16 03:19:42.338"
+      "updated_at": "2026-08-16 03:19:42.338",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-812244bd9cbe",
@@ -3842,7 +3941,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ230901&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.468",
-      "updated_at": "2026-08-16 03:19:42.468"
+      "updated_at": "2026-08-16 03:19:42.468",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-95df7ca046a3",
@@ -3879,7 +3979,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN251201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.546",
-      "updated_at": "2026-08-16 03:19:42.546"
+      "updated_at": "2026-08-16 03:19:42.546",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-5ef74b92c86d",
@@ -3915,7 +4016,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP260701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.628",
-      "updated_at": "2026-08-16 03:19:42.628"
+      "updated_at": "2026-08-16 03:19:42.628",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6f2432f0369e",
@@ -3952,7 +4054,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ240401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.708",
-      "updated_at": "2026-08-16 03:19:42.708"
+      "updated_at": "2026-08-16 03:19:42.708",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b2875da2ec99",
@@ -3988,7 +4091,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC231201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.787",
-      "updated_at": "2026-08-16 03:19:42.787"
+      "updated_at": "2026-08-16 03:19:42.787",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-0b4d4dc811a0",
@@ -4024,7 +4128,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ250901&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.868",
-      "updated_at": "2026-08-16 03:19:42.868"
+      "updated_at": "2026-08-16 03:19:42.868",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7bcb1a6bb198",
@@ -4060,7 +4165,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DJ260602&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:42.993",
-      "updated_at": "2026-08-16 03:19:42.993"
+      "updated_at": "2026-08-16 03:19:42.993",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6d22a0fd42f3",
@@ -4097,7 +4203,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ251101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.072",
-      "updated_at": "2026-08-16 03:19:43.072"
+      "updated_at": "2026-08-16 03:19:43.072",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-0f7d6a4316e7",
@@ -4134,7 +4241,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SD260401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.149",
-      "updated_at": "2026-08-16 03:19:43.149"
+      "updated_at": "2026-08-16 03:19:43.149",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-955820d75526",
@@ -4170,7 +4278,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS260401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.228",
-      "updated_at": "2026-08-16 03:19:43.228"
+      "updated_at": "2026-08-16 03:19:43.228",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-04a98ad47461",
@@ -4207,7 +4316,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ260101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.306",
-      "updated_at": "2026-08-16 03:19:43.306"
+      "updated_at": "2026-08-16 03:19:43.306",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-eecd3d64ca08",
@@ -4243,7 +4353,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS241101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.385",
-      "updated_at": "2026-08-16 03:19:43.385"
+      "updated_at": "2026-08-16 03:19:43.385",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-9dff97ca28dd",
@@ -4280,7 +4391,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC260201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.517",
-      "updated_at": "2026-08-16 03:19:43.517"
+      "updated_at": "2026-08-16 03:19:43.517",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-03ff0a87fdf0",
@@ -4317,7 +4429,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC250201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.607",
-      "updated_at": "2026-08-16 03:19:43.607"
+      "updated_at": "2026-08-16 03:19:43.607",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a65f43f52be8",
@@ -4353,7 +4466,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC250202&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.687",
-      "updated_at": "2026-08-16 03:19:43.687"
+      "updated_at": "2026-08-16 03:19:43.687",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b3e58bdee4e9",
@@ -4390,7 +4504,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC251204&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.765",
-      "updated_at": "2026-08-16 03:19:43.765"
+      "updated_at": "2026-08-16 03:19:43.765",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-8b70787cd8c2",
@@ -4427,7 +4542,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC260601&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.846",
-      "updated_at": "2026-08-16 03:19:43.846"
+      "updated_at": "2026-08-16 03:19:43.846",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b5b1aad346d0",
@@ -4464,7 +4580,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC250501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:43.925",
-      "updated_at": "2026-08-16 03:19:43.925"
+      "updated_at": "2026-08-16 03:19:43.925",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6657449972ef",
@@ -4501,7 +4618,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC251003&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.042",
-      "updated_at": "2026-08-16 03:19:44.042"
+      "updated_at": "2026-08-16 03:19:44.042",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-268343d772ed",
@@ -4537,7 +4655,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC221101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.119",
-      "updated_at": "2026-08-16 03:19:44.119"
+      "updated_at": "2026-08-16 03:19:44.119",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e2f0dd2e0796",
@@ -4574,7 +4693,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC250603&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.196",
-      "updated_at": "2026-08-16 03:19:44.196"
+      "updated_at": "2026-08-16 03:19:44.196",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-05887d82ae7c",
@@ -4610,7 +4730,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC231206&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.275",
-      "updated_at": "2026-08-16 03:19:44.275"
+      "updated_at": "2026-08-16 03:19:44.275",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-12734688cec7",
@@ -4647,7 +4768,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YF260101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.354",
-      "updated_at": "2026-08-16 03:19:44.354"
+      "updated_at": "2026-08-16 03:19:44.354",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-64b7da780536",
@@ -4684,7 +4806,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YF231001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.438",
-      "updated_at": "2026-08-16 03:19:44.438"
+      "updated_at": "2026-08-16 03:19:44.438",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-c121702ff59f",
@@ -4721,7 +4844,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YF241001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.567",
-      "updated_at": "2026-08-16 03:19:44.567"
+      "updated_at": "2026-08-16 03:19:44.567",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e75efa5f034d",
@@ -4757,7 +4881,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YS260401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.643",
-      "updated_at": "2026-08-16 03:19:44.643"
+      "updated_at": "2026-08-16 03:19:44.643",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-858bfb5b3530",
@@ -4794,7 +4919,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YS241201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.721",
-      "updated_at": "2026-08-16 03:19:44.721"
+      "updated_at": "2026-08-16 03:19:44.721",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ee8b5c899233",
@@ -4830,7 +4956,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP260302&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.799",
-      "updated_at": "2026-08-16 03:19:44.799"
+      "updated_at": "2026-08-16 03:19:44.799",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-be53fc5fd24d",
@@ -4867,7 +4994,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP250601&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.876",
-      "updated_at": "2026-08-16 03:19:44.876"
+      "updated_at": "2026-08-16 03:19:44.876",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7ba11ebdd614",
@@ -4904,7 +5032,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP250301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:44.953",
-      "updated_at": "2026-08-16 03:19:44.953"
+      "updated_at": "2026-08-16 03:19:44.953",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-beb6686fa8d8",
@@ -4941,7 +5070,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP260501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.09",
-      "updated_at": "2026-08-16 03:19:45.09"
+      "updated_at": "2026-08-16 03:19:45.09",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-50361d0ae4a7",
@@ -4977,7 +5107,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP260502&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.168",
-      "updated_at": "2026-08-16 03:19:45.168"
+      "updated_at": "2026-08-16 03:19:45.168",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-424fa961ed72",
@@ -5013,7 +5144,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP260503&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.247",
-      "updated_at": "2026-08-16 03:19:45.247"
+      "updated_at": "2026-08-16 03:19:45.247",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-1962702a27c7",
@@ -5049,7 +5181,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP250501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.326",
-      "updated_at": "2026-08-16 03:19:45.326"
+      "updated_at": "2026-08-16 03:19:45.326",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-79c1fb42bb1f",
@@ -5086,7 +5219,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ240902&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.406",
-      "updated_at": "2026-08-16 03:19:45.406"
+      "updated_at": "2026-08-16 03:19:45.406",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-8b3f8bdeea78",
@@ -5123,7 +5257,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ240903&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.485",
-      "updated_at": "2026-08-16 03:19:45.485"
+      "updated_at": "2026-08-16 03:19:45.485",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-460e949287aa",
@@ -5160,7 +5295,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN260701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.614",
-      "updated_at": "2026-08-16 03:19:45.614"
+      "updated_at": "2026-08-16 03:19:45.614",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-197c53def4eb",
@@ -5196,7 +5332,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN220501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.695",
-      "updated_at": "2026-08-16 03:19:45.695"
+      "updated_at": "2026-08-16 03:19:45.695",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-849e1a667865",
@@ -5233,7 +5370,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JG250301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.775",
-      "updated_at": "2026-08-16 03:19:45.775"
+      "updated_at": "2026-08-16 03:19:45.775",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-8b60cc546999",
@@ -5270,7 +5408,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JG251201&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.854",
-      "updated_at": "2026-08-16 03:19:45.854"
+      "updated_at": "2026-08-16 03:19:45.854",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-760a71349dfc",
@@ -5307,7 +5446,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JG250701&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:45.932",
-      "updated_at": "2026-08-16 03:19:45.932"
+      "updated_at": "2026-08-16 03:19:45.932",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-93cee2236fe2",
@@ -5344,7 +5484,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JG240301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.01",
-      "updated_at": "2026-08-16 03:19:46.01"
+      "updated_at": "2026-08-16 03:19:46.01",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ce0c8ae95b8c",
@@ -5381,7 +5522,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR250401&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.139",
-      "updated_at": "2026-08-16 03:19:46.139"
+      "updated_at": "2026-08-16 03:19:46.139",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ebf5504a70c0",
@@ -5418,7 +5560,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR251101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.217",
-      "updated_at": "2026-08-16 03:19:46.217"
+      "updated_at": "2026-08-16 03:19:46.217",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e44d21a9bbc3",
@@ -5455,7 +5598,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR240501&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.297",
-      "updated_at": "2026-08-16 03:19:46.297"
+      "updated_at": "2026-08-16 03:19:46.297",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-477a60300456",
@@ -5492,7 +5636,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR220801&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.377",
-      "updated_at": "2026-08-16 03:19:46.377"
+      "updated_at": "2026-08-16 03:19:46.377",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-0d7e01a80897",
@@ -5529,7 +5674,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR251102&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.455",
-      "updated_at": "2026-08-16 03:19:46.455"
+      "updated_at": "2026-08-16 03:19:46.455",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-4c94b61c217e",
@@ -5565,7 +5711,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR250504&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.534",
-      "updated_at": "2026-08-16 03:19:46.534"
+      "updated_at": "2026-08-16 03:19:46.534",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6ae076bdefc4",
@@ -5602,7 +5749,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR260301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.663",
-      "updated_at": "2026-08-16 03:19:46.663"
+      "updated_at": "2026-08-16 03:19:46.663",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-a7bfccbca252",
@@ -5638,7 +5786,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GS260601&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.743",
-      "updated_at": "2026-08-16 03:19:46.743"
+      "updated_at": "2026-08-16 03:19:46.743",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-f01ee91ec66c",
@@ -5675,7 +5824,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM250304&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.831",
-      "updated_at": "2026-08-16 03:19:46.831"
+      "updated_at": "2026-08-16 03:19:46.831",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b6116fab26ed",
@@ -5712,7 +5862,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=DM250301&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.911",
-      "updated_at": "2026-08-16 03:19:46.911"
+      "updated_at": "2026-08-16 03:19:46.911",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-dd27dad4c7a1",
@@ -5749,7 +5900,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP260705&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:46.988",
-      "updated_at": "2026-08-16 03:19:46.988"
+      "updated_at": "2026-08-16 03:19:46.988",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-f5d886231700",
@@ -5786,7 +5938,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=MP260706&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.065",
-      "updated_at": "2026-08-16 03:19:47.065"
+      "updated_at": "2026-08-16 03:19:47.065",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-84678dfafd1c",
@@ -5823,7 +5976,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=NW240901&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.189",
-      "updated_at": "2026-08-16 03:19:47.189"
+      "updated_at": "2026-08-16 03:19:47.189",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-c90a4ed761bf",
@@ -5860,7 +6014,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=GJ241001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.266",
-      "updated_at": "2026-08-16 03:19:47.266"
+      "updated_at": "2026-08-16 03:19:47.266",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-e66b9c09efd3",
@@ -5897,7 +6052,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP260101&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.344",
-      "updated_at": "2026-08-16 03:19:47.344"
+      "updated_at": "2026-08-16 03:19:47.344",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-69389f1c3ff3",
@@ -5933,7 +6089,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YS231001&q_fcltyStle=2001",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.422",
-      "updated_at": "2026-08-16 03:19:47.422"
+      "updated_at": "2026-08-16 03:19:47.422",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-703c8c4bb889",
@@ -5969,7 +6126,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SC260301&q_fcltyStle=2002",
       "last_checked_at": "2026-08-03",
       "created_at": "2026-08-16 03:19:47.504",
-      "updated_at": "2026-08-16 03:19:47.504"
+      "updated_at": "2026-08-16 03:19:47.504",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ef75112c51a3",
@@ -6005,7 +6163,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SD250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.585",
-      "updated_at": "2026-08-16 03:19:47.585"
+      "updated_at": "2026-08-16 03:19:47.585",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-1bc89dc40bcf",
@@ -6041,7 +6200,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SB260301&q_fcltyStle=2002",
       "last_checked_at": "2026-08-03",
       "created_at": "2026-08-16 03:19:47.709",
-      "updated_at": "2026-08-16 03:19:47.709"
+      "updated_at": "2026-08-16 03:19:47.709",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-aa8fe15fc225",
@@ -6077,7 +6237,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.788",
-      "updated_at": "2026-08-16 03:19:47.788"
+      "updated_at": "2026-08-16 03:19:47.788",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-b2f3680dd539",
@@ -6113,7 +6274,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC260302&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.866",
-      "updated_at": "2026-08-16 03:19:47.866"
+      "updated_at": "2026-08-16 03:19:47.866",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-6d03b7d53bdd",
@@ -6149,7 +6311,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YC260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.946",
-      "updated_at": "2026-08-16 03:19:47.946"
+      "updated_at": "2026-08-16 03:19:47.946",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-63999719e6a9",
@@ -6185,7 +6348,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YF260302&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.027",
-      "updated_at": "2026-08-16 03:19:48.027"
+      "updated_at": "2026-08-16 03:19:48.027",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-74ff4739b20d",
@@ -6221,7 +6385,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YF260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.106",
-      "updated_at": "2026-08-16 03:19:48.106"
+      "updated_at": "2026-08-16 03:19:48.106",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-1735349b9690",
@@ -6257,7 +6422,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=YS260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.234",
-      "updated_at": "2026-08-16 03:19:48.234"
+      "updated_at": "2026-08-16 03:19:48.234",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-7fc9e2741a31",
@@ -6293,7 +6459,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP260301&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.312",
-      "updated_at": "2026-08-16 03:19:48.312"
+      "updated_at": "2026-08-16 03:19:48.312",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-9eb91931fc7c",
@@ -6329,7 +6496,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=EP250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.389",
-      "updated_at": "2026-08-16 03:19:48.389"
+      "updated_at": "2026-08-16 03:19:48.389",
+      "needs_recheck": false
     },
     {
       "id": "seoul-kids-cafe-ecc143dd54ee",
@@ -6365,7 +6533,8 @@
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JR250801&q_fcltyStle=2002",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.467",
-      "updated_at": "2026-08-16 03:19:48.467"
+      "updated_at": "2026-08-16 03:19:48.467",
+      "needs_recheck": false
     },
     {
       "id": "seoul-family-venues-692deed7e533",
@@ -6843,7 +7012,8 @@
       "csv_sequence": 238,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "서울형 키즈카페 구로구 천왕근린공원점 이용",
@@ -6879,7 +7049,8 @@
       "csv_sequence": 239,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "서울형 키즈카페 도봉구 둘리쌍문근린공원점(호이호이 비밀의 숲) 이용",
@@ -6915,7 +7086,8 @@
       "csv_sequence": 240,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "서울형 키즈카페 동작구 노량진1동점(동작키즈카페) 이용",
@@ -6952,7 +7124,8 @@
       "csv_sequence": 241,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "서울형 키즈카페 서초구 방배2동2호점(서리풀노리학교 방배2동2호점) 이용",
@@ -6989,7 +7162,8 @@
       "csv_sequence": 242,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "강북구 솔밭근린공원 이용",
@@ -7025,7 +7199,8 @@
       "csv_sequence": 243,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "구로구 오류역광장 이용",
@@ -7061,7 +7236,8 @@
       "csv_sequence": 244,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "서대문 홍제동 문화공원 이용",
@@ -7097,7 +7273,8 @@
       "csv_sequence": 245,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "성북구 길빛근린공원 이용",
@@ -7133,7 +7310,8 @@
       "csv_sequence": 246,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "title": "용산구 노들섬 수변부 이용",
@@ -7169,7 +7347,8 @@
       "csv_sequence": 247,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "address": "서울특별시 종로구 창경궁로 215",
