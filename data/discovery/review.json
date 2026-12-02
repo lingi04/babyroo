@@ -55,7 +55,7 @@
       "keyword": "native:seoul_family_venues",
       "locality": "강서구",
       "address": "서울특별시 강서구 양천로 201 서남물재생센터 내",
-      "snippet": "전시해설",
+      "snippet": "전시해설/견학",
       "official_url": null
     },
     {
@@ -68,7 +68,20 @@
       "keyword": "native:seoul_family_venues",
       "locality": "강서구",
       "address": "서울특별시 강서구 양천로 201 서남물재생센터 내",
-      "snippet": "견학",
+      "snippet": "전시해설/견학",
+      "official_url": null
+    },
+    {
+      "discovery_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201095850339042&locale=ko",
+      "venue_name": "서울물재생체험관",
+      "title": "2026 물재생 즐겨찾기",
+      "source": "seoul_family_venues",
+      "source_event_id": "swr-f198778047af",
+      "reason": "missing_event_dates",
+      "keyword": "native:seoul_family_venues",
+      "locality": "강서구",
+      "address": "서울특별시 강서구 양천로 201 서남물재생센터 내",
+      "snippet": "행사",
       "official_url": null
     }
   ],
@@ -1950,16 +1963,20 @@
       "discovery_url": "https://mediahub.seoul.go.kr/archives/2017950",
       "status": "needs_review",
       "reasons": [
-        "permanence_not_confirmed"
+        "multi_venue_editorial_roundup"
       ]
     },
     {
       "candidate_id": "candidate-03f7fe92fd836fcdba0a00b2",
-      "proposal_id": null,
+      "proposal_id": "national-central-childrens-museum",
       "discovery_url": "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do?schM=",
+      "source_url": "https://www.museum.go.kr/CHILD/main/index.do",
       "status": "needs_review",
       "reasons": [
-        "permanence_not_confirmed"
+        "native_precedence"
+      ],
+      "matching_event_ids": [
+        "seoul-family-venues-0563099e15b4"
       ]
     },
     {
@@ -1977,20 +1994,32 @@
     },
     {
       "candidate_id": "candidate-15821802ef44751406a4eda9",
-      "proposal_id": "baekje-dima-23675",
+      "proposal_id": "dima-ice-age-exhibition",
       "discovery_url": "https://mediahub.seoul.go.kr/archives/2020125",
-      "source_url": "https://baekjemuseum.seoul.go.kr/m/module/index.jsp?boardid=a&code=DP&mmode=content&mpid=SMM0203000000&pid=23675&strsearch=&d_s_que=&cpage=1",
+      "source_url": "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
+      "status": "ready_for_pr",
+      "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "price",
+        "reservation",
+        "schedule"
+      ],
+      "event_id": "discovery-0a10016b02f715da5917c5ed"
+    },
+    {
+      "candidate_id": "candidate-1ab249562fcf044a87e2c9b8",
+      "proposal_id": "swr-water-careers",
+      "discovery_url": "https://swr.or.kr/museum/cpage/board/edu_museum_press/view.do?board_seq=326&board_gb=edu_museum_press&menu_cd=C0015&currRow=1",
+      "source_url": "https://swr.or.kr/museum/cpage/board/edu_museum_press/view.do?board_seq=326&board_gb=edu_museum_press&menu_cd=C0015&currRow=1",
       "status": "needs_review",
       "reasons": [
-        "possible_duplicate"
-      ],
-      "matching_event_ids": [
-        "discovery-0a10016b02f715da5917c5ed"
+        "uncertain_record_kind"
       ]
     },
     {
       "candidate_id": "candidate-1de0d0f2db28a1d352f4b6a0",
-      "proposal_id": "seoul-kids-cafe-jn251201",
+      "proposal_id": "craft-village-city-kids-cafe",
       "discovery_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN251201",
       "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN251201",
       "status": "needs_review",
@@ -2002,12 +2031,29 @@
       ]
     },
     {
+      "candidate_id": "candidate-1fba19abcfe76652dd446759",
+      "proposal_id": "nmok-aha-observe",
+      "discovery_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+      "source_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+      "status": "ready_for_pr",
+      "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "reservation"
+      ],
+      "event_id": "discovery-d0a7e6aa008acd1e018bafb6"
+    },
+    {
       "candidate_id": "candidate-22149c3446df1557758d4010",
-      "proposal_id": "sejong-songnyeon-gajok-36794",
+      "proposal_id": "sejong-year-end-family-concert",
       "discovery_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
       "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
       "status": "ready_for_pr",
       "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "reservation"
+      ],
       "event_id": "discovery-05fc74a3d5c243dbc0718be7"
     },
     {
@@ -2124,6 +2170,25 @@
       ]
     },
     {
+      "candidate_id": "candidate-6f5ba7c320cb569830da4135",
+      "proposal_id": null,
+      "discovery_url": "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do",
+      "status": "needs_review",
+      "reasons": [
+        "same_general_admission_as_row_15"
+      ]
+    },
+    {
+      "candidate_id": "candidate-70506c4a5b090282883b9960",
+      "proposal_id": "semoca-childrens-museum-general-admission",
+      "discovery_url": "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+      "source_url": "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+      "status": "needs_review",
+      "reasons": [
+        "unsupported_boolean_derivation:reservation_required"
+      ]
+    },
+    {
       "candidate_id": "candidate-70d116d45f510649d73e264f",
       "proposal_id": "seoul-yongsan-christmas-989",
       "discovery_url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=989",
@@ -2133,6 +2198,25 @@
       "event_id": "discovery-06574c2afa42d6e9073a9bd1"
     },
     {
+      "candidate_id": "candidate-714e0a948eea482e3b44e404",
+      "proposal_id": "seoul-baekje-syungsyung-permanent-admission",
+      "discovery_url": "https://baekjemuseum.seoul.go.kr/dreamvillage",
+      "source_url": "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23095&pg=1&cpage=1",
+      "status": "needs_review",
+      "reasons": [
+        "unsupported_cross_publisher_evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate-71fbb7a6c53806ca821efcad",
+      "proposal_id": null,
+      "discovery_url": "https://blog.naver.com/tldktlsgk/224399697045",
+      "status": "needs_review",
+      "reasons": [
+        "secondary_roundup_multiple_venues"
+      ]
+    },
+    {
       "candidate_id": "candidate-761e82a4ea02b1c760503e2f",
       "proposal_id": "swr-personal-exhibition-guide",
       "discovery_url": "https://swr.or.kr/museum/cpage/contents/C0016.do?menu_cd=C0016",
@@ -2140,6 +2224,76 @@
       "status": "needs_review",
       "reasons": [
         "uncertain_record_kind"
+      ]
+    },
+    {
+      "candidate_id": "candidate-773a6a687b4e80c538a16671",
+      "proposal_id": "national-museum-korea-childrens-museum-admission",
+      "discovery_url": "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+      "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+      "status": "needs_review",
+      "reasons": [
+        "possible_duplicate"
+      ],
+      "matching_event_ids": [
+        "seoul-family-venues-0563099e15b4"
+      ]
+    },
+    {
+      "candidate_id": "candidate-7b7de3559ad6e7a30413ffae",
+      "proposal_id": "d-seoul-childrens-museum-permanent",
+      "discovery_url": "https://www.seoulchildrensmuseum.org/display/displayAlways.do",
+      "source_url": "https://www.seoulchildrensmuseum.org/display/displayAlways.do",
+      "status": "needs_review",
+      "reasons": [
+        "possible_duplicate"
+      ],
+      "matching_event_ids": [
+        "seoul-family-venues-7c152da04a57"
+      ]
+    },
+    {
+      "candidate_id": "candidate-8cd4e2654c501163f6f7fed6",
+      "proposal_id": "d-baekje-family-records-calendar",
+      "discovery_url": "https://baekjemuseum.seoul.go.kr/m/module/index.jsp?boardid=a&code=ED&mmode=content&mpid=SMM0401000000&pid=23713&strsearch=&d_s_que=&cpage=1",
+      "source_url": "https://baekjemuseum.seoul.go.kr/m/module/index.jsp?boardid=a&code=ED&mmode=content&mpid=SMM0401000000&pid=23713&strsearch=&d_s_que=&cpage=1",
+      "status": "ready_for_pr",
+      "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "reservation"
+      ],
+      "event_id": "discovery-5b58d241759c1c355477f9a5"
+    },
+    {
+      "candidate_id": "candidate-8f3192c1ac5d4100a7710b7c",
+      "proposal_id": null,
+      "discovery_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?exT=alway&schM=more&schExiId=24",
+      "status": "needs_review",
+      "reasons": [
+        "shared_museum_admission"
+      ]
+    },
+    {
+      "candidate_id": "candidate-8fd2cc14214f4e712a48f0d4",
+      "proposal_id": null,
+      "discovery_url": "https://www.newsis.com/view/NISX20261124_0003881774",
+      "status": "needs_review",
+      "reasons": [
+        "multi_site_schedule_unresolved"
+      ]
+    },
+    {
+      "candidate_id": "candidate-9200391ffd9585a1a3ab318e",
+      "proposal_id": "d-jct-santa-finding",
+      "discovery_url": "https://www.jfac.or.kr/site/child/childProgram/view?pgCatCode=&pgIdx=372",
+      "source_url": "https://www.jfac.or.kr/site/child/childProgram/view?pgCatCode=&pgIdx=372",
+      "status": "needs_review",
+      "reasons": [
+        "possible_duplicate"
+      ],
+      "matching_event_ids": [
+        "discovery-83f1620860592cbe1c4cdeb5"
       ]
     },
     {
@@ -2305,21 +2459,30 @@
     },
     {
       "candidate_id": "candidate-fa2ea0697f09032a84e623c5",
-      "proposal_id": "sejong-universal-nutcracker-2026",
+      "proposal_id": "nutcracker-sejong-2026",
       "discovery_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
       "source_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
       "status": "ready_for_pr",
       "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "reservation"
+      ],
       "event_id": "discovery-74eb611ab04986b6f376f9cc"
     },
     {
       "candidate_id": "candidate-fcc4feef2faa9220f848ccb5",
-      "proposal_id": null,
+      "proposal_id": "christmas-carol-sejong-36793",
       "discovery_url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76651",
-      "status": "needs_review",
-      "reasons": [
-        "duplicate_lead"
-      ]
+      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
+      "status": "ready_for_pr",
+      "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "reservation",
+        "description"
+      ],
+      "event_id": "discovery-ecb08e737059b0e653dab24e"
     }
   ]
 }
