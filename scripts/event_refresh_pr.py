@@ -24,6 +24,8 @@ from crawler.babyroo_crawler.timing import timed_step
 from crawler.discovery.github_auth import github_env, github_repository, github_url
 
 BRANCH_PREFIX = "automation/event-refresh/"
+RECHECK_PREFIX = "automation/event-recheck/"
+DEFAULT_STATE = Path.home() / ".cache/babyroo-refresh"
 CATALOG = "server/data/events.json"
 REVIEW = "data/discovery/review.json"
 
@@ -78,7 +80,7 @@ def allowed(path: str) -> bool:
     return path in (CATALOG, REVIEW, "data/discovery/identities.json") or (
         path.startswith("data/discovery/reports/refresh-") and path.endswith(".md")
         and "/" not in path[len("data/discovery/reports/"):]) or (
-        path.startswith("data/discovery/reports/extraction-") and path.endswith(".json")
+        path.startswith(("data/discovery/reports/extraction-", "data/discovery/reports/refresh-recheck-")) and path.endswith(".json")
         and "/" not in path[len("data/discovery/reports/"):]) or (
         path.startswith("data/discovery/reports/refresh-") and path.endswith(".sql")
         and "/" not in path[len("data/discovery/reports/"):])
@@ -110,6 +112,16 @@ def clone_repository(repository, checkout):
              "--", "--depth", "1", "--single-branch", "--branch", "main"])
 
 
+def open_refresh_pr(repo):
+    prs = json.loads(run(["gh", "api", "--paginate", "--slurp",
+                          f"repos/{github_repository(repo)}/pulls?state=open&base=main&per_page=100"]))
+    for page in prs:
+        for pr in page:
+            if pr["head"]["ref"].startswith((BRANCH_PREFIX, RECHECK_PREFIX)):
+                return {"status": "skipped-open-pr", "url": pr["html_url"]}
+    return {"status": "ready"}
+
+
 def execute(args) -> dict:
     if not shutil.which("git"):
         raise RuntimeError("git is required on PATH")
@@ -120,74 +132,98 @@ def execute(args) -> dict:
         raise ValueError("--github-repo OWNER/REPO is required for --submit")
     if remote and args.submit and github_repository(args.repository) != github_repository(args.github_repo):
         raise ValueError("clone repository and PR repository must match")
-    feeder = args.discovery_input.expanduser().resolve()
+    recheck = getattr(args, "recheck_input", None) is not None
+    feeder = (args.recheck_input if recheck else args.discovery_input).expanduser().resolve()
     # Validate feeder before cloning or any GitHub mutations.
     project = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(project))
     from crawler.discovery.google_alerts import sample
-    sample(feeder, args.discovery_max_age_days)
-    with lock(args.state_dir):
+    if not recheck:
+        sample(feeder, args.discovery_max_age_days)
+    with lock(DEFAULT_STATE if args.submit else args.state_dir):
+        args.state_dir.mkdir(parents=True, exist_ok=True)
         if args.submit or remote:
             run(["gh", "auth", "status"])
         if args.submit:
-            prs = json.loads(run(["gh", "pr", "list", "--repo", args.github_repo,
-                                  "--state", "open", "--json", "number,headRefName,url"]))
-            for pr in prs:
-                if pr["headRefName"].startswith(BRANCH_PREFIX):
-                    return {"status": "skipped-open-pr", "url": pr["url"]}
+            status = open_refresh_pr(args.github_repo)
+            if status["status"] != "ready":
+                return status
         directory = Path(tempfile.mkdtemp(prefix="run-", dir=args.state_dir))
         checkout = directory / "repo"
         clone_repository(args.repository, checkout)
         baseline_sha = run(["git", "rev-parse", "HEAD"], cwd=checkout)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        branch = BRANCH_PREFIX + stamp + "-" + uuid.uuid4().hex[:8]
+        branch = (RECHECK_PREFIX if recheck else BRANCH_PREFIX) + stamp + "-" + uuid.uuid4().hex[:8]
         run(["git", "checkout", "-b", branch], cwd=checkout)
         print(f"Isolated checkout: {checkout}; baseline main: {baseline_sha}")
         # Invoke code from the checked-out main, not from a developer's dirty tree.
-        output = run([sys.executable, checkout / "refresh_places.py", "--discovery-input", feeder,
-                      "--discovery-max-age-days", args.discovery_max_age_days], cwd=checkout)
+        if recheck:
+            output = run([sys.executable, checkout / "scripts/event_recheck.py", "apply", feeder],
+                         cwd=checkout)
+        else:
+            output = run([sys.executable, checkout / "refresh_places.py", "--discovery-input", feeder,
+                          "--discovery-max-age-days", args.discovery_max_age_days], cwd=checkout)
         paths = changed_files(checkout)
+        if recheck and set(paths) - {CATALOG, f"data/discovery/reports/refresh-recheck-{baseline_sha[:12]}.json",
+                                       f"data/discovery/reports/refresh-recheck-{baseline_sha[:12]}.sql"}:
+            raise RuntimeError("unexpected recheck output paths")
         if not paths:
-            return {"status": "no-changes", "checkout": str(checkout), "baseline": baseline_sha}
+            return {"status": "no-changes", "checkout": str(checkout), "baseline": baseline_sha, "refresh": output}
         run(["git", "diff", "--check"], cwd=checkout)
         if not args.submit:
             return {"status": "dry-run", "checkout": str(checkout), "branch": branch,
                     "baseline": baseline_sha, "paths": paths, "refresh": output}
         ensure_main_unchanged(checkout, baseline_sha)
+        status = open_refresh_pr(args.github_repo)
+        if status["status"] != "ready":
+            return status
+        title = "Recheck flagged event source pages" if recheck else "Refresh event catalog and discovery review"
         run(["git", "add", "--", *paths], cwd=checkout)
         run(["git", "-c", "user.name=Babyroo Refresh", "-c",
              "user.email=babyroo-refresh@users.noreply.github.com", "commit", "-m",
-             "data: refresh event catalog and discovery review"], cwd=checkout)
+             "data: " + title], cwd=checkout)
         run(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], cwd=checkout)
         ensure_main_unchanged(checkout, baseline_sha)
         body = directory / "pr-body.md"
         reports = [p for p in paths if p.startswith("data/discovery/reports/")]
+        if recheck:
+            summary = ("Review the catalog corrections, flag changes and cited evidence. "
+                       "Apply the reviewed SQL manually after merge.")
+        else:
+            summary = ("Review the event diff and discovery report before merging. "
+                       "Non-expired missing events were retained; ended events were excluded "
+                       "from the catalog and preserved in review history.")
         body.write_text(
-            f"Refresh against main `{baseline_sha}`.\n\n"
-            "Review the event diff and discovery report before merging. Non-expired missing events were retained; "
-            "ended events were excluded from the catalog and preserved in review history.\n\n"
-            + "\n".join(f"- {p}" for p in reports)
+            f"{title} against main `{baseline_sha}`.\n\n"
+            + summary + "\n\n"
+            + "\n".join(f"- {path}" for path in reports)
             + "\n\nRevalidate against main if it advances before merge.\n"
-            "DB import is a separate manual step after merge; this job does not import or merge.\n",
-            encoding="utf-8")
+            "DB import is a separate manual step after merge.\n",
+            encoding="utf-8",
+        )
         url = run(["gh", "pr", "create", "--repo", args.github_repo, "--base", "main",
-                   "--head", branch, "--title", "Refresh event catalog and discovery review",
+                   "--head", branch, "--title", title,
                    "--body-file", body], cwd=checkout)
-        return {"status": "pr-created", "url": url, "checkout": str(checkout), "baseline": baseline_sha}
+        return {"status": "pr-created", "url": url, "checkout": str(checkout),
+                "baseline": baseline_sha, "refresh": output}
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default="lingi04/babyroo")
     parser.add_argument("--github-repo", help="OWNER/REPO for GitHub CLI")
-    parser.add_argument("--discovery-input", required=True, type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--discovery-input", type=Path)
+    mode.add_argument("--recheck-input", type=Path)
+    mode.add_argument("--check-open-pr", action="store_true")
     parser.add_argument("--discovery-max-age-days", type=int, default=8)
     parser.add_argument("--state-dir", type=Path, default=Path.home() / ".cache/babyroo-refresh")
     parser.add_argument("--submit", action="store_true")
     args = parser.parse_args(argv)
     args.state_dir = args.state_dir.expanduser().resolve()
     try:
-        print(json.dumps(execute(args), ensure_ascii=False))
+        result = open_refresh_pr(args.github_repo or args.repository) if args.check_open_pr else execute(args)
+        print(json.dumps(result, ensure_ascii=False))
         return 0
     except Exception as exc:
         print(f"[FAILED] {exc}", file=sys.stderr)

@@ -1,0 +1,75 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from event_recheck import build_recheck, generate_sql, selected
+
+
+class EventRecheckTest(unittest.TestCase):
+    def setUp(self):
+        self.event = {"id": "one", "source": "native", "title": "Workshop",
+                      "source_url": "https://example.org/workshop",
+                      "starts_at": "2026-12-06", "ends_at": "2026-12-06",
+                      "needs_recheck": True}
+        self.catalog = {"events": [self.event, {**self.event, "id": "two", "needs_recheck": False},
+                                   {k: v for k, v in {**self.event, "id": "three"}.items()
+                                    if k != "needs_recheck"}]}
+        self.result = {"id": "one", "source_url": self.event["source_url"], "status": "matched",
+                       "page_text": "Workshop. Admission costs 5000 won. Drop in anytime.",
+                       "identity_quote": "Workshop", "fields": {}, "completion": {}}
+        self.manifest = {"baseline": "baseline", "results": [self.result]}
+
+    def build(self):
+        return build_recheck(self.catalog, "baseline", self.manifest)
+
+    def test_select_explicit_true(self):
+        self.assertEqual(selected(self.catalog["events"]), [self.event])
+
+    def test_partial_correction_preserves_flag_and_other_rows(self):
+        self.result["fields"]["price_type"] = {"value": "paid", "quote": "5000 won"}
+        self.result["fields"]["summary"] = {"value": "Unsupported", "quote": "Absent quote"}
+        updated, changed, outcomes = self.build()
+        self.assertEqual(outcomes[0]["rejected"], ["summary"])
+        self.assertIs(updated["events"][0]["needs_recheck"], True)
+        self.assertEqual(updated["events"][1:], self.catalog["events"][1:])
+        self.assertEqual(set(changed[0]["fields"]), {"price_type"})
+
+    def test_invalid_dates_do_not_discard_supported_price(self):
+        for value in ("December 6", "2026-12-07"):
+            with self.subTest(value=value):
+                self.result["fields"] = {
+                    "price_type": {"value": "paid", "quote": "5000 won"},
+                    "starts_at": {"value": value, "quote": "Workshop"},
+                }
+                updated, changed, outcomes = self.build()
+                self.assertIs(updated["events"][0]["needs_recheck"], True)
+                self.assertEqual(set(changed[0]["fields"]), {"price_type"})
+                self.assertEqual(outcomes[0]["rejected"], ["starts_at"])
+
+    def test_complete_flag_only_generates_sql(self):
+        self.result["completion"] = {
+            "age": "Children and adults welcome", "price": "Admission costs 5000 won",
+            "booking": "Drop in anytime", "venue": "Studio A, 15 Main Street",
+            "schedule": "10 AM to noon on December 6", "description": "Build a paper lantern",
+        }
+        self.result["page_text"] = "Workshop. " + ". ".join(self.result["completion"].values())
+        updated, changed, _ = self.build()
+        self.assertIs(updated["events"][0]["needs_recheck"], False)
+        self.assertEqual(set(changed[0]["fields"]), {"needs_recheck"})
+        self.assertIn('"needs_recheck" = FALSE', generate_sql(self.catalog["events"], [], changed, []))
+
+    def test_unavailable_or_ambiguous_keeps_record(self):
+        for status in ("unavailable", "ambiguous"):
+            with self.subTest(status=status):
+                self.result["status"] = status
+                updated, changed, _ = self.build()
+                self.assertEqual(updated, self.catalog)
+                self.assertEqual(changed, [])
+
+    def test_rejects_stale_baseline_and_unmatched_evidence(self):
+        with self.assertRaisesRegex(ValueError, "main commit"):
+            build_recheck(self.catalog, "other", self.manifest)
+        self.result["identity_quote"] = "Different workshop"
+        with self.assertRaisesRegex(ValueError, "captured page"):
+            self.build()

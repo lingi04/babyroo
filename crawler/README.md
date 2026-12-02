@@ -662,3 +662,25 @@ PYTHONPATH=crawler python3 -m babyroo_crawler.cli publish
 추가 서울 가족 방문지는 `crawler/sources/seoul_family_venues.py`에서 롯데월드 아쿠아리움, 씨라이프 코엑스 아쿠아리움, 서울물재생체험관, 서울상상나라, 아리수나라 관람을 `venue_admission`으로 저장합니다. 서울물재생체험관 홈페이지에 노출된 프로그램·행사 카드는 별도 `program` 이벤트로 함께 저장합니다.
 
 서울형 키즈카페는 `crawler/sources/seoul_kids_cafe.py`에서 우리동네키움포털의 서울형 키즈카페 예약 목록을 페이지별로 수집하고, 각 지점을 `venue_admission`으로 저장합니다.
+
+## Daily Hermes source URL recheck
+
+Deploy the code to main and update the Hermes bootstrap checkout using the GitHub
+helper above. On the existing Hermes Docker profile, register the job using the
+same GitHub credential bridge as discovery. Confirm the job name is absent in
+`cron list` before registering it:
+
+```sh
+hermes -p babyroo-md cron create "0 10 * * *" \
+  'Read crawler/prompts/source-url-recheck.md and follow its full workflow. PR submission is authorized.' \
+  --name babyroo-source-url-recheck --timezone Asia/Seoul --workdir /opt/data/babyroo
+hermes -p babyroo-md cron list
+```
+
+If deployment uses a different profile or bootstrap checkout, use the existing
+profile name and checkout path. Run both jobs under the same OS user and tool HOME
+so submissions use the same lock. The job visits only saved URLs for explicit
+`needs_recheck: true` records. Both jobs check for an open refresh PR as their
+first operation.
+
+See the [Hermes per-job timezone documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron#per-job-timezone).

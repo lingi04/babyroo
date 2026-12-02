@@ -10,6 +10,11 @@ filesystem sandbox; use the operator's configured permissions without widening t
 
 ## Run setup and discovery
 
+As the first terminal operation, run
+`python3 scripts/event_refresh_pr.py --check-open-pr --github-repo lingi04/babyroo`
+from the bootstrap checkout. Stop on `skipped-open-pr` and report its URL. Stop
+on command failure. Continue with setup only on `ready`.
+
 Before acquiring ownership or starting discovery (including dry runs),
 run `python3 <bootstrap-checkout>/scripts/check_github_auth.py --repo lingi04/babyroo`
 in this job's terminal environment. This checks `gh` using the same credential

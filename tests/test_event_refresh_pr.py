@@ -32,6 +32,9 @@ class RunnerTest(unittest.TestCase):
             'p.write_text(json.dumps(d,indent=2)+"\\n")\n')
         self.git("add", ".")
         self.git("commit", "-m", "fixture")
+        state = patch.object(runner, "DEFAULT_STATE", self.root / "publish")
+        state.start()
+        self.addCleanup(state.stop)
         self.feeder = self.root / "feeder.json"
         self.feeder.write_text(json.dumps({"generated_at": date.today().isoformat(), "keywords": {"kids": []}}))
         self.args = argparse.Namespace(repository=str(self.repo), github_repo="owner/repo",
@@ -62,11 +65,23 @@ class RunnerTest(unittest.TestCase):
         def fake_run(args, cwd=None):
             if args[:3] == ["gh", "auth", "status"]:
                 return "authenticated"
-            if args[:3] == ["gh", "pr", "list"]:
-                return json.dumps([{"headRefName": runner.BRANCH_PREFIX + "old", "url": "https://example.com/pr/1"}])
+            if args[:2] == ["gh", "api"]:
+                return json.dumps([[{"head": {"ref": runner.RECHECK_PREFIX + "old"}, "html_url": "https://example.com/pr/1"}]])
             self.fail("No Git operation expected when PR is already open")
         with patch.object(runner.shutil, "which", return_value="/mock/executable"), patch.object(runner, "run", side_effect=fake_run):
             self.assertEqual(runner.execute(self.args)["status"], "skipped-open-pr")
+
+    def test_startup_query_skips_either_refresh_prefix(self):
+        unrelated = {"head": {"ref": "feature/unrelated"}, "html_url": "https://example.com/unrelated"}
+        for prefix in (runner.BRANCH_PREFIX, runner.RECHECK_PREFIX):
+            with self.subTest(prefix=prefix):
+                match = {"head": {"ref": prefix + "old"}, "html_url": "https://example.com/refresh"}
+                with patch.object(runner, "run", return_value=json.dumps([[unrelated], [match]])) as run:
+                    self.assertEqual(runner.open_refresh_pr("owner/repo"),
+                                     {"status": "skipped-open-pr", "url": match["html_url"]})
+                    self.assertIn("state=open&base=main", run.call_args.args[0][-1])
+        with patch.object(runner, "run", return_value=json.dumps([[unrelated]])):
+            self.assertEqual(runner.open_refresh_pr("owner/repo"), {"status": "ready"})
 
     def test_submit_pushes_only_allowlisted_diff_and_uses_body_file(self):
         self.args.submit = True
@@ -75,7 +90,7 @@ class RunnerTest(unittest.TestCase):
         def routed(args, cwd=None):
             calls.append(args)
             if args[0] == "gh":
-                if args[1:3] == ["pr", "list"]:
+                if args[1] == "api":
                     return "[]"
                 if args[1:3] == ["pr", "create"]:
                     body = Path(args[args.index("--body-file") + 1]).read_text()
@@ -96,7 +111,7 @@ class RunnerTest(unittest.TestCase):
         real_run = runner.run
         def routed(args, cwd=None):
             if args[0] == "gh":
-                return "[]" if args[1:3] == ["pr", "list"] else "authenticated"
+                return "[]" if args[1] == "api" else "authenticated"
             output = real_run(args, cwd)
             if str(args[0]) == str(runner.sys.executable):
                 (self.repo / "advance.txt").write_text("new main")
@@ -147,7 +162,7 @@ class RunnerTest(unittest.TestCase):
             def routed(args, cwd=None):
                 calls.append(args)
                 if args[0] == "gh":
-                    if args[1:3] == ["pr", "list"]:
+                    if args[1] == "api":
                         return "[]"
                     if args[1:3] == ["pr", "create"]:
                         raise RuntimeError("mock pr-create failure")

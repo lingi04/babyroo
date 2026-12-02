@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Select explicitly flagged events and apply evidence-backed recheck results."""
+import argparse
+import json
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from event_refresh_pr import CATALOG, run
+from crawler.babyroo_crawler.dates import PERMANENT_END, PERMANENT_START
+from crawler.babyroo_crawler.db_sql import generate_sql
+from crawler.discovery.extraction_schema import (
+    BOOLEAN_FIELDS, CATEGORIES, FACT_FIELDS, INTEGER_FIELDS, TEXT_FIELDS,
+)
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawler"))
+from babyroo_crawler.discovery_workflow import validate_events
+
+DATE_FIELDS = {"starts_at", "ends_at"}
+COMPLETION = {"age", "price", "booking", "venue", "schedule", "description"}
+ENUMS = {"category": CATEGORIES, "price_type": {"free", "paid"},
+         "reservation_status": {"available", "limited", "closed"}}
+
+
+def dump(value):
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+
+
+def selected(rows):
+    return [row for row in rows if row.get("needs_recheck") is True]
+
+
+def check_quote(quote, page):
+    if not isinstance(quote, str) or not quote.strip() or len(quote) > 1000 or quote not in page:
+        raise ValueError("evidence quote must occur in the captured page and be at most 1000 characters")
+
+
+def valid_value(field, value):
+    if field in ENUMS:
+        return isinstance(value, str) and value in ENUMS[field]
+    if field in DATE_FIELDS:
+        try:
+            return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+        except ValueError:
+            return False
+    if field in TEXT_FIELDS:
+        return isinstance(value, str) and bool(value.strip()) and len(value) <= 4000
+    if field in INTEGER_FIELDS:
+        return type(value) is int and value >= 0
+    if field in BOOLEAN_FIELDS:
+        return type(value) is bool
+    return field == "tags" and isinstance(value, list) and all(
+        isinstance(tag, str) and 0 < len(tag) <= 100 for tag in value
+    )
+
+
+def build_recheck(catalog, baseline, manifest):
+    rows = catalog["events"]
+    targets = {row["id"]: row for row in selected(rows)}
+    results = manifest["results"]
+    ids = [result["id"] for result in results]
+    if manifest["baseline"] != baseline or set(ids) != set(targets) or len(ids) != len(targets):
+        raise ValueError("results must cover exactly the flagged IDs at this main commit")
+    changed, outcomes, replacements = [], [], {}
+    for result in results:
+        event_id = result["id"]
+        old = targets[event_id]
+        url = old.get("source_url")
+        if result["source_url"] != url:
+            raise ValueError("saved URL mismatch for " + event_id)
+        status = result["status"]
+        if status in {"unavailable", "ambiguous", "incomplete"}:
+            outcomes.append({"id": event_id, "source_url": url, "status": status})
+            continue
+        if status != "matched" or not url or urlsplit(url).scheme not in {"http", "https"} or not urlsplit(url).hostname:
+            raise ValueError("invalid matched result for " + event_id)
+        page = result["page_text"]
+        if not isinstance(page, str) or len(page.encode()) > 100 * 1024:
+            raise ValueError("invalid captured page")
+        check_quote(result["identity_quote"], page)
+        completion = result["completion"]
+        if not isinstance(completion, dict) or not set(completion) <= COMPLETION:
+            raise ValueError("invalid completion categories")
+        verified = {}
+        rejected = []
+        for category, quote in completion.items():
+            try:
+                check_quote(quote, page)
+            except ValueError:
+                rejected.append(category)
+            else:
+                verified[category] = quote
+        evidence = result["fields"]
+        if not isinstance(evidence, dict) or not set(evidence) <= FACT_FIELDS:
+            raise ValueError("unsupported recheck fields")
+        updates = {}
+        for field, observation in evidence.items():
+            value = observation["value"]
+            try:
+                check_quote(observation["quote"], page)
+            except ValueError:
+                rejected.append(field)
+                continue
+            if not valid_value(field, value):
+                rejected.append(field)
+                continue
+            previous = old.get(field)
+            if (field in DATE_FIELDS
+                    and (old["starts_at"], old["ends_at"]) == (PERMANENT_START, PERMANENT_END)
+                    and value != previous):
+                rejected.append(field)
+                continue
+            if not (isinstance(previous, str) and isinstance(value, str)
+                    and previous.split() == value.split()):
+                updates[field] = value
+        if updates.get("starts_at", old["starts_at"]) > updates.get("ends_at", old["ends_at"]):
+            for field in sorted(DATE_FIELDS & updates.keys()):
+                del updates[field]
+                rejected.append(field)
+        if COMPLETION == set(verified) and not rejected:
+            updates["needs_recheck"] = False
+        fields = {field: {"before": old.get(field), "after": value}
+                  for field, value in updates.items() if old.get(field) != value}
+        if fields:
+            replacements[event_id] = {**old, **updates}
+            changed.append({"id": event_id, "fields": fields})
+        outcomes.append({"id": event_id, "source_url": url, "status": status,
+                         "identity_quote": result["identity_quote"], "completion": verified,
+                         "missing": sorted(COMPLETION - set(verified)), "rejected": rejected,
+                         "fields": {field: observation for field, observation in evidence.items()
+                                    if field not in rejected}})
+    updated = [replacements.get(row["id"], row) for row in rows]
+    if changed:
+        # Legacy rows can have missing URLs. Validate each patched record and
+        # leave untouched records as read from the baseline.
+        validate_events(list(replacements.values()))
+    return {**catalog, "events": updated}, changed, outcomes
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("select", "apply"))
+    parser.add_argument("manifest", nargs="?", type=Path)
+    args = parser.parse_args()
+    baseline = run(["git", "rev-parse", "HEAD"])
+    catalog_path = Path(CATALOG)
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    if args.action == "select":
+        print(dump({"baseline": baseline, "events": selected(catalog["events"])}), end="")
+        return
+    updated, changed, outcomes = build_recheck(
+        catalog, baseline, json.loads(args.manifest.read_text(encoding="utf-8"))
+    )
+    if changed:
+        directory = Path("data/discovery/reports")
+        directory.mkdir(parents=True, exist_ok=True)
+        name = "refresh-recheck-" + baseline[:12]
+        sql = generate_sql(catalog["events"], [], changed, [])
+        (directory / (name + ".sql")).write_text(sql, encoding="utf-8")
+        (directory / (name + ".json")).write_text(
+            dump({"baseline": baseline, "changes": changed, "outcomes": outcomes}), encoding="utf-8"
+        )
+        catalog_path.write_text(dump(updated), encoding="utf-8")
+    print(dump({"changed": len(changed), "outcomes": outcomes}), end="")
+
+
+if __name__ == "__main__":
+    main()
