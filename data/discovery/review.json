@@ -1968,7 +1968,7 @@
     },
     {
       "candidate_id": "candidate-03f7fe92fd836fcdba0a00b2",
-      "proposal_id": "national-central-childrens-museum",
+      "proposal_id": "a-nmk-childrens-museum-admission",
       "discovery_url": "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do?schM=",
       "source_url": "https://www.museum.go.kr/CHILD/main/index.do",
       "status": "needs_review",
@@ -1981,7 +1981,7 @@
     },
     {
       "candidate_id": "candidate-05abc0c23c3221486c28b5ec",
-      "proposal_id": "national-folk-childrens-museum",
+      "proposal_id": "a-nfm-childrens-museum-admission",
       "discovery_url": "https://www.nfm.go.kr/kids",
       "source_url": "https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000003",
       "status": "needs_review",
@@ -2009,22 +2009,21 @@
     },
     {
       "candidate_id": "candidate-1ab249562fcf044a87e2c9b8",
-      "proposal_id": "swr-water-careers",
+      "proposal_id": null,
       "discovery_url": "https://swr.or.kr/museum/cpage/board/edu_museum_press/view.do?board_seq=326&board_gb=edu_museum_press&menu_cd=C0015&currRow=1",
-      "source_url": "https://swr.or.kr/museum/cpage/board/edu_museum_press/view.do?board_seq=326&board_gb=edu_museum_press&menu_cd=C0015&currRow=1",
       "status": "needs_review",
       "reasons": [
-        "uncertain_record_kind"
+        "imprecise_dates_youth_class_groups_only"
       ]
     },
     {
       "candidate_id": "candidate-1de0d0f2db28a1d352f4b6a0",
-      "proposal_id": "craft-village-city-kids-cafe",
+      "proposal_id": "a-seoul-craft-village-admission",
       "discovery_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN251201",
-      "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN251201",
+      "source_url": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=JN251201&q_fcltyStle=2001",
       "status": "needs_review",
       "reasons": [
-        "possible_duplicate"
+        "native_precedence"
       ],
       "matching_event_ids": [
         "seoul-kids-cafe-95df7ca046a3"
@@ -2032,7 +2031,7 @@
     },
     {
       "candidate_id": "candidate-1fba19abcfe76652dd446759",
-      "proposal_id": "nmok-aha-observe",
+      "proposal_id": "nmk-childrens-museum-see-anew",
       "discovery_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
       "source_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
       "status": "ready_for_pr",
@@ -2045,14 +2044,15 @@
     },
     {
       "candidate_id": "candidate-22149c3446df1557758d4010",
-      "proposal_id": "sejong-year-end-family-concert",
+      "proposal_id": "sejong-songnyeon-gajok-36794",
       "discovery_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
       "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
       "status": "ready_for_pr",
       "reasons": [],
       "missing_visit_information": [
         "age",
-        "reservation"
+        "reservation",
+        "description"
       ],
       "event_id": "discovery-05fc74a3d5c243dbc0718be7"
     },
@@ -2060,24 +2060,20 @@
       "candidate_id": "candidate-23e7a4062d182a39ec0f05b9",
       "proposal_id": "sulm-family-life-workshop-miniature-room",
       "discovery_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260922092502144070",
-      "source_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260922092502144070",
+      "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=467320&srchCtgry=466",
       "status": "needs_review",
       "reasons": [
-        "unsupported_boolean_derivation:reservation_required",
-        "unsupported_date:ends_at"
+        "unsupported_date:ends_at",
+        "unsupported_date:starts_at"
       ]
     },
     {
       "candidate_id": "candidate-243d92696f1969ac4bed1e13",
-      "proposal_id": "national-museum-of-korea-childrens-museum",
+      "proposal_id": null,
       "discovery_url": "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
-      "source_url": "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
       "status": "needs_review",
       "reasons": [
-        "possible_duplicate"
-      ],
-      "matching_event_ids": [
-        "seoul-family-venues-0563099e15b4"
+        "duplicate_official_detail"
       ]
     },
     {
@@ -2315,6 +2311,24 @@
       "event_id": "discovery-57644efdf34470f6dd53ccf7"
     },
     {
+      "candidate_id": "candidate-affc174f992a91dc6774a0a1",
+      "proposal_id": null,
+      "discovery_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251118144705678859",
+      "status": "needs_review",
+      "reasons": [
+        "native_listing_requires_fee_and_booking_correction"
+      ]
+    },
+    {
+      "candidate_id": "candidate-b5c8ac1ec381d172c76fdf14",
+      "proposal_id": null,
+      "discovery_url": "https://mediahub.seoul.go.kr/archives/2012667",
+      "status": "needs_review",
+      "reasons": [
+        "duplicate_official_detail"
+      ]
+    },
+    {
       "candidate_id": "candidate-b6b9e61be9e3c44c54b07127",
       "proposal_id": "pinkfong-babyshark-yeongdeungpo",
       "discovery_url": "https://haengsamaru.com/theme/kid",
@@ -2331,6 +2345,11 @@
       "source_url": "https://www.sciencecenter.go.kr/csc/reserve/personal",
       "status": "ready_for_pr",
       "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "price",
+        "reservation"
+      ],
       "event_id": "discovery-57644efdf34470f6dd53ccf7"
     },
     {
@@ -2347,6 +2366,20 @@
       ]
     },
     {
+      "candidate_id": "candidate-c23718a3cc0669c9f6e9ef73",
+      "proposal_id": "lotte-vivaldi-to-disney-2026",
+      "discovery_url": "https://chukjemoa.co.kr/seoul/2026-12",
+      "source_url": "https://www.lotteconcerthall.com/product/performance/261232",
+      "status": "ready_for_pr",
+      "reasons": [],
+      "missing_visit_information": [
+        "age",
+        "price",
+        "reservation"
+      ],
+      "event_id": "discovery-ce93e6934557878ee2cc4438"
+    },
+    {
       "candidate_id": "candidate-c2d6a210e96649abb10754b2",
       "proposal_id": "sejong-christmas-carol-36793",
       "discovery_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
@@ -2358,14 +2391,12 @@
     },
     {
       "candidate_id": "candidate-c2e372dc9291889e0439bbca",
-      "proposal_id": "nmok-discovery-empathy-2021",
+      "proposal_id": null,
       "discovery_url": "https://mcst.go.kr/usr/child/enter/culture/cultureView.jsp?pSeq=37765&pRo=-1",
-      "source_url": "https://www.mcst.go.kr/usr/child/enter/culture/cultureView.jsp?pSeq=37765&pRo=-1",
-      "status": "excluded",
+      "status": "needs_review",
       "reasons": [
-        "event_ended"
-      ],
-      "event_id": "discovery-05e7776596dc6fa0546eff8d"
+        "historical_listing_current_sections_have_separate_identity"
+      ]
     },
     {
       "candidate_id": "candidate-c5e6e27d30a7dfcd8c5af514",
@@ -2375,6 +2406,20 @@
       "status": "ready_for_pr",
       "reasons": [],
       "event_id": "discovery-c407d73d3456faf50075cc29"
+    },
+    {
+      "candidate_id": "candidate-c6f109baf8d4a2070a6f6407",
+      "proposal_id": "jfac-santa-372",
+      "discovery_url": "https://www.jfac.or.kr/site/child/childProgram/list",
+      "source_url": "https://www.jfac.or.kr/site/child/childProgram/view?pgIdx=372",
+      "status": "ready_for_pr",
+      "reasons": [],
+      "missing_visit_information": [
+        "price",
+        "reservation",
+        "description"
+      ],
+      "event_id": "discovery-83f1620860592cbe1c4cdeb5"
     },
     {
       "candidate_id": "candidate-c8228f03549544adfc5ba28c",
@@ -2387,12 +2432,26 @@
     },
     {
       "candidate_id": "candidate-c874a7756ee82c2d6376c33d",
-      "proposal_id": "sejong-family-concert-2026",
+      "proposal_id": "sejong-nutcracker-2026",
       "discovery_url": "https://blog.naver.com/namoo_lms/224477469117",
-      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+      "source_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
       "status": "ready_for_pr",
       "reasons": [],
-      "event_id": "discovery-05fc74a3d5c243dbc0718be7"
+      "missing_visit_information": [
+        "age",
+        "reservation"
+      ],
+      "event_id": "discovery-74eb611ab04986b6f376f9cc"
+    },
+    {
+      "candidate_id": "candidate-cc5813b6fb4cb52f46d9eac7",
+      "proposal_id": "seoul-botanic-workbook-159718",
+      "discovery_url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159718&menuNo=200110",
+      "source_url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159718&menuNo=200110",
+      "status": "needs_review",
+      "reasons": [
+        "unsupported_cross_publisher_evidence"
+      ]
     },
     {
       "candidate_id": "candidate-ccb698ac01da1cd4b817ff2b",
@@ -2404,12 +2463,31 @@
       "event_id": "discovery-0a10016b02f715da5917c5ed"
     },
     {
+      "candidate_id": "candidate-d568b845b29b15a0060f30ed",
+      "proposal_id": "mmca-202603300002070",
+      "discovery_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhId=202603300002070",
+      "source_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhId=202603300002070",
+      "status": "needs_review",
+      "reasons": [
+        "unsupported_cross_publisher_evidence"
+      ]
+    },
+    {
       "candidate_id": "candidate-d89155782d6664ec635e92d0",
       "proposal_id": null,
       "discovery_url": "https://www.seoulchildrensmuseum.org/",
       "status": "needs_review",
       "reasons": [
         "duplicate_lead"
+      ]
+    },
+    {
+      "candidate_id": "candidate-d9b6c6d6f7f61137532cb923",
+      "proposal_id": null,
+      "discovery_url": "https://www.lotteconcerthall.com/product/ko/performance/year",
+      "status": "needs_review",
+      "reasons": [
+        "duplicate_official_detail"
       ]
     },
     {

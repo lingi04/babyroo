@@ -136,6 +136,17 @@
       "edition": null
     },
     {
+      "identity_key": "ce93e6934557878ee2cc4438",
+      "event_id": "discovery-ce93e6934557878ee2cc4438",
+      "source": "external:www.lotteconcerthall.com",
+      "source_event_id": "ce93e6934557878ee2cc4438",
+      "canonical_url": "https://www.lotteconcerthall.com/product/performance/261232",
+      "url_aliases": [],
+      "venue_key": "롯데콘서트홀",
+      "record_kind": "dated_event",
+      "edition": null
+    },
+    {
       "identity_key": "d0a7e6aa008acd1e018bafb6",
       "event_id": "discovery-d0a7e6aa008acd1e018bafb6",
       "source": "external:www.museum.go.kr",

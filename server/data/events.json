@@ -1,5 +1,5 @@
 {
-  "count": 227,
+  "count": 228,
   "events": [
     {
       "id": "nfm-kids-856f90572864",
@@ -50,7 +50,7 @@
       "source": "nfm_kids",
       "source_event_id": "education-13911",
       "starts_at": "2026-03-05",
-      "ends_at": "2026-12-31",
+      "ends_at": "2026-12-04",
       "age_min_months": 72,
       "age_max_months": null,
       "indoor": null,
@@ -69,7 +69,7 @@
       ],
       "summary": "전시연계교육 교육 프로그램",
       "source_url": "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13911",
-      "last_checked_at": "2026-07-27",
+      "last_checked_at": "2026-12-02",
       "created_at": "2026-08-16 03:19:32.845",
       "updated_at": "2026-08-16 03:19:32.845"
     },
@@ -7371,7 +7371,7 @@
       "reservation_status": "unknown",
       "starts_at": "1970-01-01",
       "stroller_friendly": null,
-      "summary": "1층 감각놀이터에서는 오감을 쓰고, 2층 상상놀이터와 창작놀이터에서는 관찰·탐구와 만들기 활동을 해요.",
+      "summary": "오감활용 체험 공간 감각놀이터(1층)\n\n관찰, 탐구 공간 상상놀이터(2층)\n\n제작, 활동 공간 창작놀이터(2층)",
       "tags": [],
       "title": "국립어린이과학관",
       "venue_detail": "상설전시관",
@@ -7383,7 +7383,7 @@
       "csv_sequence": 248,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-12-02"
     },
     {
       "address": "서울특별시 종로구 세종대로 175 (세종로)",
@@ -7461,7 +7461,7 @@
       "last_checked_at": "2026-11-26"
     },
     {
-      "address": "서울특별시 종로구 세종대로 175",
+      "address": "서울특별시 종로구 세종대로 175 (세종로)",
       "age_max_months": null,
       "age_min_months": 84,
       "category": "performance",
@@ -7471,7 +7471,7 @@
       "locality": "종로구",
       "nursing_room": null,
       "parking": null,
-      "price_text": "R석 50,000원 S석 40,000원 A석 30,000원",
+      "price_text": "R석\n50,000원\nS석\n40,000원\nA석\n30,000원",
       "price_type": "paid",
       "region": "서울",
       "reservation_required": null,
@@ -7490,7 +7490,7 @@
       "csv_sequence": 252,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     {
       "address": "서울특별시 송파구 올림픽로 424",
@@ -7598,7 +7598,7 @@
       "last_checked_at": "2026-11-26"
     },
     {
-      "address": "서울시 종로구 성균관로 91",
+      "address": "서울특별시 종로구 성균관로 91 올림픽기념 국민생활관 신관 (혜화동 1-21)",
       "age_max_months": null,
       "age_min_months": 36,
       "category": "performance",
@@ -7627,7 +7627,7 @@
       "csv_sequence": 256,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-12-02"
     },
     {
       "address": "서울특별시 종로구 세종대로 175 (세종로)",
@@ -7647,7 +7647,7 @@
       "reservation_status": "unknown",
       "starts_at": "2026-12-17",
       "stroller_friendly": null,
-      "summary": "왕자가 된 호두까기인형과 클라라는 눈송이 요정들의 축복 속에 사슴 썰매를 타고 환상의 나라로 여행을 떠난다. 초콜릿, 사탕 등 과자를 의인화한 세계 각국의 개성있는 민속춤이 펼쳐진다.",
+      "summary": "왕자가 된 호두까기인형과 클라라는 눈송이 요정들의 축복 속에 사슴 썰매를 타고 환상의 나라로 여행을 떠난다.",
       "tags": [],
       "title": "유니버설발레단 <호두까기인형>",
       "venue_detail": "대극장",
@@ -7659,7 +7659,7 @@
       "csv_sequence": 257,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     {
       "title": "[중랑문화재단] 2026 찾아가는 유랑극단 [고래바위에서 기다려]",
@@ -7696,7 +7696,7 @@
       "last_checked_at": "2026-11-29"
     },
     {
-      "address": "서울특별시 용산구 서빙고로 137",
+      "address": "서울특별시 용산구 서빙고로 137(용산동6가 168-6)",
       "age_max_months": null,
       "age_min_months": null,
       "category": "exhibition",
@@ -7706,16 +7706,16 @@
       "locality": "용산구",
       "nursing_room": null,
       "parking": null,
-      "price_text": "무료",
+      "price_text": "무료 관람입니다.",
       "price_type": "free",
       "region": "서울",
       "reservation_required": true,
       "reservation_status": "unknown",
       "starts_at": "1970-01-01",
       "stroller_friendly": null,
-      "summary": "망원경이나 돋보기, 특별한 빛을 이용해 익숙한 사물을 새로운 방식으로 살펴봐요. 망원경이나 돋보기처럼 렌즈를 이용할 수도 있고, 특별한 빛을 이용할 수도 있어요. 별자리 영상과 해시계, 문화유산 확대 퍼즐과 X선 체험으로 관찰 도구의 쓰임을 살펴봅니다.",
+      "summary": "매일 보는 것처럼 익숙한 것을 새롭게 보려면 어떻게 해야 할까요? 망원경이나 돋보기처럼 렌즈를 이용할 수도 있고, 특별한 빛을 이용할 수도 있어요.",
       "tags": [],
-      "title": "아하! 발견과 공감: 새롭게 관찰해요",
+      "title": "새롭게 관찰해요",
       "venue_detail": null,
       "venue_name": "어린이박물관",
       "source_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
@@ -7725,7 +7725,7 @@
       "csv_sequence": 259,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-02"
     },
     {
       "venue_detail": "타임스퀘어 지하 2층",
@@ -8479,7 +8479,39 @@
       "created_at": null,
       "updated_at": null,
       "last_checked_at": "2026-12-01"
+    },
+    {
+      "address": "서울특별시 송파구 올림픽로 300",
+      "age_max_months": null,
+      "age_min_months": null,
+      "category": "performance",
+      "ends_at": "2026-12-05",
+      "guardian_required": null,
+      "indoor": null,
+      "locality": "송파구",
+      "nursing_room": null,
+      "parking": null,
+      "price_text": "전석 3만5천원",
+      "price_type": "unknown",
+      "region": "서울",
+      "reservation_required": null,
+      "reservation_status": "unknown",
+      "starts_at": "2026-12-05",
+      "stroller_friendly": null,
+      "summary": "아이와 함께 듣는 겨울의 클래식 동화 <비발디에서 디즈니까지>\n예술감독ㅣ해설  오혜승\n협연ㅣ바이올린 양정윤. 소프라노 윤정빈\n연주ㅣ디아트원",
+      "tags": [],
+      "title": "아이와 함께 듣는 겨울의 클래식 동화 <비발디에서 디즈니까지>",
+      "venue_detail": "롯데월드몰 8층",
+      "venue_name": "롯데콘서트홀",
+      "source_url": "https://www.lotteconcerthall.com/product/performance/261232",
+      "source": "external:www.lotteconcerthall.com",
+      "source_event_id": "ce93e6934557878ee2cc4438",
+      "id": "discovery-ce93e6934557878ee2cc4438",
+      "csv_sequence": 281,
+      "created_at": null,
+      "updated_at": null,
+      "last_checked_at": "2026-12-02"
     }
   ],
-  "generated_at": "2026-12-01"
+  "generated_at": "2026-12-02"
 }
