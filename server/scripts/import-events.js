@@ -54,6 +54,28 @@ function dateOnly(value, fieldName, eventId) {
   return parsed;
 }
 
+function structuredEligibility(event) {
+  const eligibility = {};
+  for (const [sourceMin, sourceMax, targetMin, targetMax, lower, upper] of [
+    ['age_year_min', 'age_year_max', 'ageYearMin', 'ageYearMax', 0, 2147483647],
+    ['elem_grade_min', 'elem_grade_max', 'elemGradeMin', 'elemGradeMax', 1, 6],
+  ]) {
+    for (const [source, target] of [[sourceMin, targetMin], [sourceMax, targetMax]]) {
+      if (!Object.hasOwn(event, source)) continue;
+      const value = event[source];
+      if (value !== null && (!Number.isInteger(value) || value < lower || value > upper)) {
+        throw new Error(`Event ${event.id} has invalid eligibility field: ${source}`);
+      }
+      eligibility[target] = value;
+    }
+    if (eligibility[targetMin] != null && eligibility[targetMax] != null &&
+        eligibility[targetMin] > eligibility[targetMax]) {
+      throw new Error(`Event ${event.id} has reversed eligibility bounds: ${sourceMin}, ${sourceMax}`);
+    }
+  }
+  return eligibility;
+}
+
 function toEventData(event, csvSequence) {
   return {
     id: event.id,
@@ -75,6 +97,7 @@ function toEventData(event, csvSequence) {
     endsAt: dateOnly(event.ends_at, 'ends_at', event.id),
     ageMinMonths: optionalNumber(event.age_min_months),
     ageMaxMonths: optionalNumber(event.age_max_months),
+    ...structuredEligibility(event),
     indoor: optionalBoolean(event.indoor),
     priceText: nullable(event.price_text),
     priceType: requiredText(event.price_type, 'unknown'),

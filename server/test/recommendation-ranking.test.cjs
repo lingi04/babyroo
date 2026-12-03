@@ -295,3 +295,25 @@ function mockProvider(t, choices, maxCandidates = 20) {
     apiKey: 'test', model: 'test', maxCandidates, maxResults: 3,
   }) };
 }
+
+test('explicit year bounds include the full year and respect birthday transitions', async () => {
+  const almostThirteen = child('almost-thirteen', '2013-11-29');
+  const output = await ruleBased.recommend(input([
+    event('year-range', { ageYearMax: 12 }),
+    event('month-range', { ageMaxMonths: 144 }),
+  ], [almostThirteen]));
+  assert.deepEqual(output.map(result => result.eventId), ['year-range']);
+  assert.match(output[0].reasons.join(' '), /가능한 날짜는 11월 28일/);
+});
+
+test('grade-only events remain browseable with an age filter but are not top personalized picks', async () => {
+  const gradeOnly = event('grade-only', { elemGradeMin: 1, elemGradeMax: 3 });
+  const combined = event('combined', { elemGradeMin: 1, elemGradeMax: 3, ageYearMin: 2 });
+  const index = new EventsQueryService({ list: async () => [gradeOnly, combined] });
+  const { events: listed } = await index.list({ childAgeMonths: '24' });
+  assert.deepEqual(listed.map(row => row.id), ['grade-only', 'combined']);
+  const output = await ruleBased.recommend(input([gradeOnly, combined], [senior]));
+  assert.deepEqual(output.map(result => result.eventId), ['combined']);
+  assert.match(output[0].caution, /초등학교 1~3학년/);
+  assert.doesNotMatch(output[0].reasons.join(' '), /연령 조건을 충족/);
+});

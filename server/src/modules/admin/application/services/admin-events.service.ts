@@ -38,6 +38,10 @@ export type AdminEventMutationInput = Partial<{
   endsAt: string | null;
   ageMinMonths: number | null;
   ageMaxMonths: number | null;
+  ageYearMin: number | null;
+  ageYearMax: number | null;
+  elemGradeMin: number | null;
+  elemGradeMax: number | null;
   indoor: boolean | null;
   priceText: string | null;
   priceType: 'free' | 'paid' | 'unknown';
@@ -71,6 +75,10 @@ type NormalizedAdminEventInput = Partial<{
   endsAt: Date | null;
   ageMinMonths: number | null;
   ageMaxMonths: number | null;
+  ageYearMin: number | null;
+  ageYearMax: number | null;
+  elemGradeMin: number | null;
+  elemGradeMax: number | null;
   indoor: boolean | null;
   priceText: string | null;
   priceType: 'free' | 'paid' | 'unknown';
@@ -166,7 +174,10 @@ export class AdminEventsService {
   async update(adminUserId: string, id: string, input: AdminEventMutationInput) {
     const existing = await this.requireEvent(id);
     const normalized = this.normalizeInput(input);
-    const merged = { ...this.toResponse(existing), ...this.toValidationInput(normalized) };
+    const supplied = Object.fromEntries(
+      Object.entries(this.toValidationInput(normalized)).filter(([, value]) => value !== undefined),
+    );
+    const merged = { ...this.toResponse(existing), ...supplied };
     this.validateDraft(merged);
     this.validatePublishIfNeeded(merged);
 
@@ -280,6 +291,10 @@ export class AdminEventsService {
       endsAt: this.optionalDateValue(input.endsAt),
       ageMinMonths: this.optionalNumberValue(input.ageMinMonths),
       ageMaxMonths: this.optionalNumberValue(input.ageMaxMonths),
+      ageYearMin: input.ageYearMin,
+      ageYearMax: input.ageYearMax,
+      elemGradeMin: input.elemGradeMin,
+      elemGradeMax: input.elemGradeMax,
       indoor: this.optionalBooleanValue(input.indoor),
       priceText: this.optionalTextValue(input.priceText),
       priceType: input.priceType ?? 'unknown',
@@ -323,6 +338,10 @@ export class AdminEventsService {
       endsAt: input.endsAt,
       ageMinMonths: input.ageMinMonths,
       ageMaxMonths: input.ageMaxMonths,
+      ageYearMin: input.ageYearMin,
+      ageYearMax: input.ageYearMax,
+      elemGradeMin: input.elemGradeMin,
+      elemGradeMax: input.elemGradeMax,
       indoor: input.indoor,
       priceText: input.priceText,
       priceType: input.priceType,
@@ -357,6 +376,10 @@ export class AdminEventsService {
       endsAt: input.endsAt,
       ageMinMonths: input.ageMinMonths,
       ageMaxMonths: input.ageMaxMonths,
+      ageYearMin: input.ageYearMin,
+      ageYearMax: input.ageYearMax,
+      elemGradeMin: input.elemGradeMin,
+      elemGradeMax: input.elemGradeMax,
       indoor: input.indoor,
       priceText: input.priceText,
       priceType: input.priceType,
@@ -430,6 +453,23 @@ export class AdminEventsService {
     event: Partial<ReturnType<AdminEventsService['toResponse']>>,
     errors: Record<string, string>,
   ) {
+    for (const [minKey, maxKey, lower, upper] of [
+      ['ageMinMonths', 'ageMaxMonths', 0, 2147483647],
+      ['ageYearMin', 'ageYearMax', 0, 2147483647],
+      ['elemGradeMin', 'elemGradeMax', 1, 6],
+    ] as const) {
+      const min = event[minKey];
+      const max = event[maxKey];
+      for (const key of [minKey, maxKey]) {
+        const value = event[key];
+        if (value != null && (!Number.isSafeInteger(value) || value < lower || value > upper)) {
+          errors[key] = '범위에 맞는 정수를 입력해 주세요.';
+        }
+      }
+      if (min != null && max != null && min > max) {
+        errors[maxKey] = '최대값은 최소값보다 작을 수 없습니다.';
+      }
+    }
     if (event.publicationStatus && !this.includes(PUBLICATION_STATUSES, event.publicationStatus)) {
       errors.publicationStatus = '공개 상태 값이 올바르지 않습니다.';
     }
@@ -496,6 +536,10 @@ export class AdminEventsService {
       endsAt: event.endsAt ? this.toDateOnly(event.endsAt) : null,
       ageMinMonths: event.ageMinMonths,
       ageMaxMonths: event.ageMaxMonths,
+      ageYearMin: event.ageYearMin,
+      ageYearMax: event.ageYearMax,
+      elemGradeMin: event.elemGradeMin,
+      elemGradeMax: event.elemGradeMax,
       indoor: event.indoor,
       priceText: event.priceText,
       priceType: event.priceType,

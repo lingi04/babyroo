@@ -68,6 +68,20 @@ test.each([
   }
 });
 
+test.each([
+  [{ elemGradeMin: 1, elemGradeMax: 3 }, '초등학교 1~3학년'],
+  [{ elemGradeMin: 1, elemGradeMax: 6 }, '초등학생 대상'],
+  [{ ageYearMin: 7, ageYearMax: 12 }, '만 7~12세'],
+] as const)('renders explicit eligibility in the participation card', async (fields, expected) => {
+  const { renderer } = await renderEvent(fields);
+  try {
+    expect(renderer.root.findByProps({ children: '참여 대상' })).toBeTruthy();
+    expect(renderer.root.findByProps({ children: expected })).toBeTruthy();
+  } finally {
+    await ReactTestRenderer.act(() => renderer.unmount());
+  }
+});
+
 test('shows a newly mapped area even when the Explore event has no crowding metadata', async () => {
   jest.mocked(getEventFromBabyrooApi).mockResolvedValue({
     ...event,

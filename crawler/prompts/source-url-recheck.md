@@ -62,6 +62,13 @@ A matched result contains:
   unknown values. Keep existing values unless a correction is supported by the
   primary source. Use existing catalog types and enums. Review
   dependent fields together, such as both endpoints of a corrected date range.
+- For age, preserve the source unit. Use `age_min_months` and `age_max_months`
+  for explicit months, `age_year_min` and `age_year_max` for explicit 만 나이,
+  and `elem_grade_min` and `elem_grade_max` for elementary grades. Use grades
+  1–6 for 초등학생. Quote the entire restriction. Put ambiguous age wording
+  or alternatives in the summary. To replace a known inferred month value,
+  cite the primary source for both the new bound and the old field's null
+  value.
 - `completion`: object keyed by verified categories, with an exact relevant
   quote per key. Use a string for a quote from the primary source or an
   object with `url` and `quote` for a supporting page. Use `age` for eligibility (including explicit all ages),

@@ -130,6 +130,11 @@ escaping symlinks, hash mismatches, foreign references and excessive text. Limit
 Create one or more proposals per candidate, using exact evidence quotes (at most
 400 characters each). Quote sufficiently complete conditions for age, prices,
 reservations and amenities; do not crop away a condition to make a claim true.
+Store eligibility in the stated unit. Use `age_min_months` and `age_max_months`
+for explicit months, `age_year_min` and `age_year_max` for explicit 만 나이,
+and `elem_grade_min` and `elem_grade_max` for elementary grades. Map 초등학생
+to grades 1–6. Preserve ambiguous or alternative eligibility in the summary.
+
 Every concrete factual field requires official-detail evidence. Unknown optional
 fields are null (unknown price/reservation enum values may be `unknown`); [] means
 no supported tags. False means explicit absence, not missing information. Zero is

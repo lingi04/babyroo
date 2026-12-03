@@ -19,6 +19,10 @@ type PublishedEvent = {
   ends_at?: string | null;
   age_min_months?: number | null;
   age_max_months?: number | null;
+  age_year_min?: number | null;
+  age_year_max?: number | null;
+  elem_grade_min?: number | null;
+  elem_grade_max?: number | null;
   indoor?: boolean | null;
   price_text?: string | null;
   price_type?: 'free' | 'paid' | 'unknown' | null;
@@ -69,6 +73,10 @@ export class JsonEventRepository implements EventRepositoryPort {
       endsAt: event.ends_at ?? '',
       ageMinMonths: event.age_min_months ?? undefined,
       ageMaxMonths: event.age_max_months ?? undefined,
+      ageYearMin: event.age_year_min ?? undefined,
+      ageYearMax: event.age_year_max ?? undefined,
+      elemGradeMin: event.elem_grade_min ?? undefined,
+      elemGradeMax: event.elem_grade_max ?? undefined,
       indoor: event.indoor ?? undefined,
       priceText: event.price_text ?? undefined,
       priceType: event.price_type ?? 'unknown',

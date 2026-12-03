@@ -196,6 +196,10 @@ export type Candidate = {
   endsAt: string;
   ageMinMonths?: number;
   ageMaxMonths?: number;
+  ageYearMin?: number;
+  ageYearMax?: number;
+  elemGradeMin?: number;
+  elemGradeMax?: number;
   indoor?: boolean;
   priceType: BabyrooEvent['priceType'];
   reservationRequired?: boolean;

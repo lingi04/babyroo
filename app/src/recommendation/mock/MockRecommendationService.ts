@@ -1,4 +1,4 @@
-import type { BabyrooEvent } from '../../data/events';
+import { type BabyrooEvent, hasElementaryGradeRequirement, matchesEventAge } from '../../data/events';
 import type { Child } from '../../data/user';
 import { buildRecommendationPrompt } from './recommendationPrompt';
 import {
@@ -245,11 +245,14 @@ function candidateToMockResult(
   return {
     eventId: candidate.id,
     reasons,
-    caution:
-      candidate.reservationStatus === 'unknown' ||
-      candidate.reservationRequired === true
+    caution: [
+      candidate.elemGradeMin != null || candidate.elemGradeMax != null
+        ? '참여 가능한 초등학교 학년을 확인해 주세요.'
+        : null,
+      candidate.reservationStatus === 'unknown' || candidate.reservationRequired === true
         ? '예약 가능 여부는 원문에서 다시 확인해 주세요.'
-        : undefined,
+        : null,
+    ].filter(Boolean).join(' ') || undefined,
   };
 }
 
@@ -305,24 +308,12 @@ function eventFitsAllChildren(
     return true;
   }
 
-  const hasKnownAgeRange =
-    event.ageMinMonths != null || event.ageMaxMonths != null;
-
-  if (!hasKnownAgeRange) {
-    return true;
+  const hasKnownAgeRange = event.ageMinMonths != null || event.ageMaxMonths != null ||
+    event.ageYearMin != null || event.ageYearMax != null;
+  if (!hasKnownAgeRange && hasElementaryGradeRequirement(event)) {
+    return false;
   }
-
-  return children.every(child => {
-    if (event.ageMinMonths != null && child.ageMonths < event.ageMinMonths) {
-      return false;
-    }
-
-    if (event.ageMaxMonths != null && child.ageMonths > event.ageMaxMonths) {
-      return false;
-    }
-
-    return true;
-  });
+  return children.every(child => matchesEventAge(event, child.ageMonths));
 }
 
 function eventMatchesRegion(
@@ -391,6 +382,10 @@ function eventToCandidate(event: BabyrooEvent): Candidate {
     endsAt: event.endsAt,
     ageMinMonths: event.ageMinMonths,
     ageMaxMonths: event.ageMaxMonths,
+    ageYearMin: event.ageYearMin,
+    ageYearMax: event.ageYearMax,
+    elemGradeMin: event.elemGradeMin,
+    elemGradeMax: event.elemGradeMax,
     indoor: event.indoor,
     priceType: event.priceType,
     reservationRequired: event.reservationRequired,

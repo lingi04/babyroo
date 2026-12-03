@@ -3,6 +3,8 @@ import unittest
 from babyroo_crawler.normalize import normalize_raw_event
 
 
+from babyroo_crawler.age_eligibility import parse_eligibility
+
 class NormalizeTest(unittest.TestCase):
     def test_normalize_play_space_from_description(self):
         event = normalize_raw_event(
@@ -21,6 +23,23 @@ class NormalizeTest(unittest.TestCase):
 
         self.assertEqual(event.category, "play_space")
 
+    def test_eligibility_keeps_explicit_units(self):
+        for text, expected in [
+            ("초등학교 1학년~초등학교 3학년", {"elem_grade_min": 1, "elem_grade_max": 3}),
+            ("초등학교 1학년", {"elem_grade_min": 1, "elem_grade_max": 1}),
+            ("초등학생 자녀 동반 가족", {"elem_grade_min": 1, "elem_grade_max": 6}),
+            ("초등학생 미만", {}),
+            ("만 7세 이상 만 12세 이하", {"age_year_min": 7, "age_year_max": 12}),
+            ("만 7세부터 만 12세까지", {"age_year_min": 7, "age_year_max": 12}),
+            ("2020/01/01 (만 7세 이상)", {"age_year_min": 7}),
+            ("초등학교 7학년", {}),
+            ("만 12세~만 7세", {}),
+            ("24개월 이상", {"age_min_months": 24}),
+            ("만 7세 또는 초등학교 2학년", {}),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(parse_eligibility(text), expected)
+
     def test_normalize_year_age_range(self):
         event = normalize_raw_event(
             {
@@ -35,8 +54,8 @@ class NormalizeTest(unittest.TestCase):
             }
         )
 
-        self.assertEqual(event.age_min_months, 36)
-        self.assertEqual(event.age_max_months, 71)
+        self.assertEqual((event.age_year_min, event.age_year_max), (3, 5))
+        self.assertIsNone(event.age_min_months)
 
     def test_normalize_month_to_year_age_range(self):
         event = normalize_raw_event(
@@ -53,25 +72,25 @@ class NormalizeTest(unittest.TestCase):
         )
 
         self.assertEqual(event.age_min_months, 36)
-        self.assertEqual(event.age_max_months, 107)
+        self.assertEqual(event.age_year_max, 8)
+        self.assertIsNone(event.age_max_months)
         self.assertEqual(event.category, "experience")
 
-    def test_normalize_single_year_age_as_full_year_band(self):
+    def test_normalize_explicit_single_year_age(self):
         event = normalize_raw_event(
             {
                 "source": "test",
                 "title": "세살 체험",
                 "url": "https://example.com/event",
                 "payload": {
-                    "age_text": "3세 어린이 대상",
+                    "age_text": "만 3세 어린이 대상",
                     "starts_at": "2026-06-10",
                     "region": "서울",
                 },
             }
         )
 
-        self.assertEqual(event.age_min_months, 36)
-        self.assertEqual(event.age_max_months, 47)
+        self.assertEqual((event.age_year_min, event.age_year_max), (3, 3))
 
     def test_normalize_museum_and_exhibition_categories(self):
         museum = normalize_raw_event(
@@ -136,8 +155,8 @@ class NormalizeTest(unittest.TestCase):
             }
         )
 
-        self.assertEqual(event.age_min_months, 120)
-        self.assertEqual(event.age_max_months, 144)
+        self.assertEqual((event.elem_grade_min, event.elem_grade_max), (4, 6))
+        self.assertIsNone(event.age_min_months)
 
     def test_normalize_nfm_kids_age_formats(self):
         year_range = normalize_raw_event(
@@ -201,14 +220,13 @@ class NormalizeTest(unittest.TestCase):
             }
         )
 
-        self.assertEqual(year_range.age_min_months, 72)
-        self.assertEqual(year_range.age_max_months, 131)
-        self.assertEqual(elementary_range.age_min_months, 84)
-        self.assertEqual(elementary_range.age_max_months, 96)
-        self.assertEqual(preschool.age_min_months, 36)
-        self.assertEqual(preschool.age_max_months, 72)
-        self.assertEqual(mixed_range.age_min_months, 60)
-        self.assertEqual(mixed_range.age_max_months, 96)
+        self.assertIsNone(year_range.age_year_min)
+        self.assertIn("6세~10세", year_range.summary)
+        self.assertEqual((elementary_range.elem_grade_min, elementary_range.elem_grade_max), (1, 2))
+        self.assertIsNone(preschool.age_min_months)
+        self.assertIn("취학 전 누리과정", preschool.summary)
+        self.assertIsNone(mixed_range.age_year_min)
+        self.assertIsNone(mixed_range.elem_grade_min)
         self.assertIsNone(broad_school.age_min_months)
         self.assertIsNone(broad_school.age_max_months)
 
@@ -226,8 +244,9 @@ class NormalizeTest(unittest.TestCase):
             }
         )
 
-        self.assertEqual(event.age_min_months, 72)
-        self.assertEqual(event.age_max_months, 84)
+        self.assertIsNone(event.age_min_months)
+        self.assertIsNone(event.elem_grade_min)
+        self.assertIn("6세~초1 학년", event.summary)
 
     def test_normalized_id_prefers_source_event_id(self):
         first = normalize_raw_event(

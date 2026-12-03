@@ -132,6 +132,24 @@ class EventRecheckTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "inside the manifest evidence directory"):
                 build_recheck(self.catalog, "baseline", self.manifest, evidence_root=root)
 
+    def test_verified_grade_can_replace_inferred_months(self):
+        self.event.update(age_min_months=84, age_max_months=144)
+        quote = "초등학생 자녀 동반 가족"
+        self.result["page_text"] += " " + quote
+        self.result["fields"] = {
+            field: {"value": value, "quote": quote}
+            for field, value in {"age_min_months": None, "age_max_months": None,
+                                 "elem_grade_min": 1, "elem_grade_max": 6}.items()
+        }
+        updated, changed, _ = self.build()
+        self.assertIsNone(updated["events"][0]["age_min_months"])
+        self.assertIsNone(updated["events"][0]["age_max_months"])
+        self.assertEqual(updated["events"][0]["elem_grade_min"], 1)
+        self.assertEqual(updated["events"][0]["elem_grade_max"], 6)
+        sql = generate_sql(self.catalog["events"], [], changed, [])
+        self.assertIn('"age_min_months" = NULL', sql)
+        self.assertIn('"elem_grade_max" = 6', sql)
+
     def test_rejects_stale_baseline_and_unmatched_evidence(self):
         with self.assertRaisesRegex(ValueError, "main commit"):
             build_recheck(self.catalog, "other", self.manifest)

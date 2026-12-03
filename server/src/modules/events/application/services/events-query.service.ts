@@ -5,6 +5,7 @@ import {
   EventCountResult,
   EventListQuery,
   EventListResult,
+  eventAgeBounds,
 } from '../../domain/event.entity';
 import { CountEventsUseCase } from '../ports/in/count-events.use-case';
 import { GetEventDetailUseCase } from '../ports/in/get-event-detail.use-case';
@@ -158,13 +159,9 @@ export class EventsQueryService
     if (Number.isNaN(ageMonths)) {
       return true;
     }
-    if (event.ageMinMonths !== undefined && ageMonths < event.ageMinMonths) {
-      return false;
-    }
-    if (event.ageMaxMonths !== undefined && ageMonths > event.ageMaxMonths) {
-      return false;
-    }
-    return event.ageMinMonths !== undefined || event.ageMaxMonths !== undefined;
+    const { min, max } = eventAgeBounds(event);
+    return (min == null || ageMonths >= min) && (max == null || ageMonths <= max) &&
+      (min != null || max != null || event.elemGradeMin != null || event.elemGradeMax != null);
   }
 
   private matchesEventTypes(event: BabyrooEvent, eventTypeQuery: string): boolean {

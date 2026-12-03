@@ -39,3 +39,9 @@ Structured outing details derived from supporting source material, with the evid
 
 **Permanent venue**:
 An ongoing outing destination without a fixed event period. Missing dates alone do not establish that a venue is permanent.
+
+**Event age eligibility**:
+An organizer's stated age requirement for participants. The specified unit and age basis determine how the requirement applies.
+
+**Elementary-grade eligibility**:
+An organizer's stated requirement that a participant be enrolled in a particular elementary-school grade or range of grades.

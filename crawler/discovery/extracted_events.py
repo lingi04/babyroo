@@ -8,7 +8,7 @@ from datetime import date
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit
 
-from babyroo_crawler.normalize import parse_age_min_months, parse_age_max_months
+from babyroo_crawler.age_eligibility import AGE_FIELDS, invalid_age_fields, parse_eligibility
 from discovery_official import is_official
 from .extraction_schema import (FACT_FIELDS, TEXT_FIELDS, INTEGER_FIELDS, BOOLEAN_FIELDS,
     CATEGORIES, PERMANENT_START, PERMANENT_END, BundleError, canonical_url, resolve_quote)
@@ -51,7 +51,7 @@ def supported_boolean(key, value, quote):
 
 def missing_visit_information(record, evidence):
     """Completion requires positive evidence from this accepted proposal."""
-    age = "age_min_months" in evidence or "age_max_months" in evidence or "all_ages" in evidence
+    age = bool(AGE_FIELDS.intersection(evidence)) or "all_ages" in evidence
     booking = "reservation_required" in evidence and (
         record["reservation_required"] is False or "reservation_status" in evidence)
     summary = text_key(record.get("summary"))
@@ -145,18 +145,18 @@ def validate_proposal(proposal, bundle):
             "예약필요": supported_boolean("reservation_required", True, quote),
             "보호자동반": bool(re.search(r"(?:보호자|양육자)\s*동반", quote)) and not re.search(r"불필요|없이|아[니님닌닙]", quote),
             "24개월이하": (type(defaults["age_min_months"]) is int and defaults["age_min_months"] <= 24
-                            and parse_age_min_months(quote) == defaults["age_min_months"]),
+                            and parse_eligibility(quote).get("age_min_months") == defaults["age_min_months"]),
         }
         if len(set(defaults["tags"])) != len(defaults["tags"]) or any(not support.get(tag, False) for tag in defaults["tags"]):
             reasons.append("unsupported_tag_derivation")
-    minimum, maximum = defaults["age_min_months"], defaults["age_max_months"]
-    if type(minimum) is int and type(maximum) is int and minimum > maximum:
-        reasons.append("reversed_age_range")
-    for key, parser in (("age_min_months", parse_age_min_months), ("age_max_months", parse_age_max_months)):
-        if defaults[key] is not None and key in evidence:
-            quote = evidence[key]["quote"]
-            if not re.search(r"\d+\s*(?:개월|세|학년)", quote) or parser(quote) != defaults[key]:
-                reasons.append("unsupported_age_derivation:" + key)
+    for key in sorted(invalid_age_fields(defaults)):
+        reasons.append("invalid_age_bound:" + key)
+    for key in sorted(AGE_FIELDS.intersection(evidence)):
+        if parse_eligibility(evidence[key]["quote"]).get(key) != defaults[key]:
+            reasons.append("unsupported_age_derivation:" + key)
+    for key in AGE_FIELDS - {"age_min_months", "age_max_months"}:
+        if defaults[key] is None:
+            defaults.pop(key)
     for key in ("all_ages", "visit_times", "activity_description"):
         ref = proposal["evidence_by_field"].get(key)
         if ref:

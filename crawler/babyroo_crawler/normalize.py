@@ -5,6 +5,7 @@ import re
 from datetime import date
 from typing import Any
 
+from babyroo_crawler.age_eligibility import parse_eligibility
 from babyroo_crawler.models import NormalizedEvent
 
 
@@ -32,7 +33,13 @@ def normalize_raw_event(raw: dict[str, Any]) -> NormalizedEvent:
 
     event_id = make_event_id(source, source_event_id, title, source_url, starts_at, venue_name)
     age_source_text = clean_string(payload.get("age_text")) or text
-    age_min_months = parse_age_min_months(age_source_text)
+    eligibility = parse_eligibility(age_source_text)
+    age_min_months = eligibility.pop("age_min_months", None)
+    age_max_months = eligibility.pop("age_max_months", None)
+    summary = summary_with_schedule(payload)
+    age_text = clean_string(payload.get("age_text"))
+    if age_text and age_text not in (summary or ""):
+        summary = "\n".join(filter(None, [summary, f"참여 대상: {age_text}"]))
     address = clean_string(payload.get("address"))
 
     return NormalizedEvent(
@@ -48,7 +55,8 @@ def normalize_raw_event(raw: dict[str, Any]) -> NormalizedEvent:
         image_url=clean_string(payload.get("image_url")),
         address=address,
         age_min_months=age_min_months,
-        age_max_months=parse_age_max_months(age_source_text),
+        age_max_months=age_max_months,
+        **eligibility,
         guardian_required=parse_bool_from_text(text, ["보호자", "양육자"]),
         price_type=normalize_price_type(payload.get("price_text"), text),
         price_text=clean_string(payload.get("price_text")),
@@ -59,7 +67,7 @@ def normalize_raw_event(raw: dict[str, Any]) -> NormalizedEvent:
         nursing_room=parse_bool_from_text(text, ["수유실"]),
         parking=parse_bool_from_text(text, ["주차"]),
         tags=make_parent_tags(payload, text, age_min_months),
-        summary=summary_with_schedule(payload),
+        summary=summary,
         source=source,
         source_url=source_url,
         source_event_id=source_event_id,

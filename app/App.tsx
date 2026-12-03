@@ -55,7 +55,7 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
-import { BabyrooEvent, eventsNewestFirst } from './src/data/events';
+import { BabyrooEvent, eventsNewestFirst, hasElementaryGradeRequirement, matchesEventAge } from './src/data/events';
 import {
   bottomInsetPadding,
   detailContentBottomPadding,
@@ -3343,7 +3343,8 @@ export function EventDetail({
   const location = [event.region, event.locality].filter(Boolean).join(' ');
   const isPermanent = event.startsAt === '1970-01-01' && event.endsAt === '9999-12-31';
   const dates = isPermanent ? '' : [event.startsAt, event.endsAt].filter(Boolean).join(' – ');
-  const hasAge = event.ageMinMonths != null || event.ageMaxMonths != null;
+  const hasAge = hasElementaryGradeRequirement(event) || event.ageYearMin != null ||
+    event.ageYearMax != null || event.ageMinMonths != null || event.ageMaxMonths != null;
   const reservation =
     event.reservationStatus === 'closed'
       ? '예약 마감'
@@ -3427,7 +3428,7 @@ export function EventDetail({
 
           <View style={styles.factGrid}>
             <Fact
-              label="월령"
+              label={hasElementaryGradeRequirement(event) || event.ageYearMin != null || event.ageYearMax != null ? '참여 대상' : '월령'}
               value={hasAge ? formatAge(event) : ''}
               icon="age"
               fullWidth={singleColumn}
@@ -5736,17 +5737,7 @@ function eventFitsAllSelectedChildren(
     return true;
   }
 
-  return childAges.every(ageMonths => {
-    if (event.ageMinMonths != null && ageMonths < event.ageMinMonths) {
-      return false;
-    }
-
-    if (event.ageMaxMonths != null && ageMonths > event.ageMaxMonths) {
-      return false;
-    }
-
-    return true;
-  });
+  return childAges.every(ageMonths => matchesEventAge(event, ageMonths));
 }
 
 function eventMatchesDateFilter(event: BabyrooEvent, dateFilter: DateFilter) {
@@ -5958,6 +5949,33 @@ function formatExploreIntentChildSubject(selectedChildren: Child[]) {
 }
 
 function formatAge(event: BabyrooEvent) {
+  const { ageYearMin, ageYearMax, elemGradeMin, elemGradeMax } = event;
+  const eligibility: string[] = [];
+  if (ageYearMin != null && ageYearMax != null) {
+    eligibility.push(ageYearMin === ageYearMax ? `만 ${ageYearMin}세` : `만 ${ageYearMin}~${ageYearMax}세`);
+  } else if (ageYearMin != null) {
+    eligibility.push(`만 ${ageYearMin}세 이상`);
+  } else if (ageYearMax != null) {
+    eligibility.push(`만 ${ageYearMax}세 이하`);
+  }
+  if (elemGradeMin === 1 && elemGradeMax === 6) {
+    eligibility.push('초등학생 대상');
+  } else if (elemGradeMin != null && elemGradeMax != null) {
+    eligibility.push(elemGradeMin === elemGradeMax
+      ? `초등학교 ${elemGradeMin}학년`
+      : `초등학교 ${elemGradeMin}~${elemGradeMax}학년`);
+  } else if (elemGradeMin != null) {
+    eligibility.push(`초등학교 ${elemGradeMin}학년 이상`);
+  } else if (elemGradeMax != null) {
+    eligibility.push(`초등학교 ${elemGradeMax}학년 이하`);
+  }
+  if (event.ageMinMonths != null || event.ageMaxMonths != null || eligibility.length === 0) {
+    eligibility.unshift(formatLegacyAge(event));
+  }
+  return eligibility.join(' · ');
+}
+
+function formatLegacyAge(event: BabyrooEvent) {
   const minAge = event.ageMinMonths;
   const maxAge = event.ageMaxMonths;
 

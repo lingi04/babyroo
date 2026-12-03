@@ -148,6 +148,10 @@ model Event {
   endsAt              DateTime? @map("ends_at") @db.Date
   ageMinMonths        Int?      @map("age_min_months")
   ageMaxMonths        Int?      @map("age_max_months")
+  ageYearMin        Int?      @map("age_year_min")
+  ageYearMax        Int?      @map("age_year_max")
+  elemGradeMin        Int?      @map("elem_grade_min")
+  elemGradeMax        Int?      @map("elem_grade_max")
   indoor              Boolean?
   priceText           String?   @map("price_text")
   priceType           String    @default("unknown") @map("price_type")

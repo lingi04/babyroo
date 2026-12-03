@@ -46,6 +46,10 @@ export type AdminEvent = {
   endsAt: string | null;
   ageMinMonths: number | null;
   ageMaxMonths: number | null;
+  ageYearMin: number | null;
+  ageYearMax: number | null;
+  elemGradeMin: number | null;
+  elemGradeMax: number | null;
   indoor: boolean | null;
   priceText: string | null;
   priceType: PriceType;

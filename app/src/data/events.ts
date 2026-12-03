@@ -15,6 +15,10 @@ export type BabyrooEvent = {
   endsAt: string;
   ageMinMonths?: number;
   ageMaxMonths?: number;
+  ageYearMin?: number;
+  ageYearMax?: number;
+  elemGradeMin?: number;
+  elemGradeMax?: number;
   indoor?: boolean;
   priceText?: string;
   priceType: 'free' | 'paid' | 'unknown';
@@ -30,3 +34,15 @@ export type BabyrooEvent = {
 const eventsByCsvOrder: BabyrooEvent[] = [];
 
 export const eventsNewestFirst = [...eventsByCsvOrder].reverse();
+
+export function hasElementaryGradeRequirement(event: BabyrooEvent): boolean {
+  return event.elemGradeMin != null || event.elemGradeMax != null;
+}
+
+export function matchesEventAge(event: BabyrooEvent, ageMonths: number): boolean {
+  const years = Math.floor(ageMonths / 12);
+  return (event.ageMinMonths == null || ageMonths >= event.ageMinMonths) &&
+    (event.ageMaxMonths == null || ageMonths <= event.ageMaxMonths) &&
+    (event.ageYearMin == null || years >= event.ageYearMin) &&
+    (event.ageYearMax == null || years <= event.ageYearMax);
+}

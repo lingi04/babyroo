@@ -52,7 +52,7 @@ class PublishTest(unittest.TestCase):
                             "captured_at": "2026-07-22",
                             "payload": {
                                 "title": "Known age",
-                                "age_text": "6세~초1 학년",
+                                "age_text": "초등학교 1학년",
                                 "starts_at": "2026-08-01",
                                 "region": "서울",
                             },

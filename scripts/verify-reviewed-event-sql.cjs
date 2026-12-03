@@ -15,7 +15,10 @@ const sql = fs.readFileSync(path.join(root, 'data/discovery/reports/reviewed-fol
 const migration = fs.readFileSync(path.join(root, 'server/prisma/migrations/20261129160000_event_visit_conditions/migration.sql'), 'utf8');
 const original = 'data/discovery/reports/refresh-d1f117f14b9141c9ab4f8b75f6a9aa32.sql';
 assert.equal(fs.readFileSync(path.join(root, original), 'utf8'), execFileSync('git', ['show', baseCommit + ':' + original], {cwd:root, encoding:'utf8'}));
-const numeric = new Set(['csv_sequence','age_min_months','age_max_months']);
+const ageMigration = fs.readFileSync(path.join(root, 'server/prisma/migrations/20261203000000_event_age_eligibility/migration.sql'), 'utf8');
+const ageSql = fs.readFileSync(path.join(root, 'data/discovery/reports/reviewed-family-history-eligibility.sql'), 'utf8');
+const numeric = new Set(['csv_sequence','age_min_months','age_max_months',
+  'age_year_min','age_year_max','elem_grade_min','elem_grade_max']);
 const boolean = new Set(['indoor','reservation_required','guardian_required','stroller_friendly','nursing_room','parking']);
 const dates = new Set(['starts_at','ends_at','last_checked_at']);
 const keys = [...new Set(baseline.events.flatMap(Object.keys))].filter(k => !['publication_status','image_url','admin_updated_at'].includes(k));
@@ -34,6 +37,7 @@ async function setup() {
     await db.query('INSERT INTO public.events (' + cols.map(k => `"${k}"`).join(',') + ') VALUES (' + values.map((_,i) => '$' + (i+1)).join(',') + ')', values);
   }
   await db.exec(migration);
+  await db.exec(ageMigration);
   await db.exec("UPDATE public.events SET image_url='https://example.org/admin-image.png', admin_updated_at='2026-11-28 12:34:56';");
   return db;
 }
@@ -103,7 +107,7 @@ const snapshot = async db => (await db.query('SELECT to_jsonb(e) AS row FROM pub
     identity: Object.fromEntries(['source','source_event_id','csv_sequence'].map(key => [key, collisionRow[key]])),
     fields: {summary: {before: collisionRow.summary, after: collision},
       visit_notes: {before: [], after: [collision]}, visit_policy: {before: null, after: {note: collision}}}}], inserts: []};
-  const collisionSql = execFileSync('python', ['-c',
+  const collisionSql = execFileSync('python3', ['-c',
     'import json,sys; from scripts.reviewed_event_patch import build_patch; p=json.load(sys.stdin); print(build_patch(p[0],p[1])[1],end="")'],
     {cwd:root, encoding:'utf8', input:JSON.stringify([baseline.events, collisionManifest])});
   await collisionDb.exec(collisionSql);
@@ -132,6 +136,25 @@ const snapshot = async db => (await db.query('SELECT to_jsonb(e) AS row FROM pub
     await db.close();
     checks.push(mode + '_rollback');
   }
+  const eligibilityDb = await setup();
+  const workshopId = 'discovery-5b58d241759c1c355477f9a5';
+  await eligibilityDb.query('INSERT INTO public.events (id,title,age_min_months,age_max_months) VALUES ($1,$2,84,144)',
+    [workshopId, 'Family history workshop']);
+  const originalWorkshop = (await snapshot(eligibilityDb)).find(row => row.id === workshopId);
+  await eligibilityDb.exec(ageSql);
+  const appliedEligibility = await snapshot(eligibilityDb);
+  const updated = appliedEligibility.find(row => row.id === workshopId);
+  assert.deepEqual(updated, { ...originalWorkshop, age_min_months: null, age_max_months: null,
+    elem_grade_min: 1, elem_grade_max: 6, updated_at: updated.updated_at });
+  await eligibilityDb.exec(ageSql);
+  assert.deepEqual(await snapshot(eligibilityDb), appliedEligibility);
+  await eligibilityDb.query('UPDATE public.events SET elem_grade_min=2 WHERE id=$1', [workshopId]);
+  const priorConflict = await snapshot(eligibilityDb);
+  await assert.rejects(() => eligibilityDb.exec(ageSql), /differs from the reviewed baseline/);
+  await eligibilityDb.exec('ROLLBACK;');
+  assert.deepEqual(await snapshot(eligibilityDb), priorConflict);
+  await eligibilityDb.close();
+  checks.push('family_workshop_eligibility_replay_and_conflict');
   console.log(JSON.stringify({engine:'PGlite ephemeral PostgreSQL/WASM', productionDatabaseAccessed:false,
     baselineRows:baseline.events.length, updates:manifest.updates.length, inserts:manifest.inserts.length,
     originalSqlUnchanged:true, editedFieldConflicts, passed:checks},null,2));

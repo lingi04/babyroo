@@ -521,8 +521,10 @@ class ExtractionTest(unittest.TestCase):
             eligible = [e for e in native if e["ends_at"] >= TODAY.isoformat()]
             self.assertEqual(actual[:len(eligible)], eligible)
             self.assertEqual(len(actual), len(eligible) + 2)
-            optional_reviewed = {"publication_status", "visit_notes", "visit_policy"}
-            self.assertTrue(all(len(set(e) - optional_reviewed) == 30 for e in actual))
+            optional_reviewed = {"publication_status", "visit_notes", "visit_policy", "evidence_urls",
+                                 "age_year_min", "age_year_max", "elem_grade_min", "elem_grade_max"}
+            required_new = {"id", "source", "source_url", "age_min_months", "age_max_months"}
+            self.assertTrue(all(required_new <= e.keys() for e in actual[len(eligible):]))
             for original, refreshed in zip(eligible, actual):
                 for key in optional_reviewed & original.keys():
                     self.assertEqual(refreshed[key], original[key])

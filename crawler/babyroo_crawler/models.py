@@ -42,6 +42,10 @@ class NormalizedEvent:
     stroller_friendly: bool | None
     nursing_room: bool | None
     parking: bool | None
+    age_year_min: int | None = None
+    age_year_max: int | None = None
+    elem_grade_min: int | None = None
+    elem_grade_max: int | None = None
     tags: list[str] = field(default_factory=list)
     summary: str | None = None
     source: str | None = None
@@ -50,7 +54,9 @@ class NormalizedEvent:
     last_checked_at: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        row = asdict(self)
+        return {key: value for key, value in row.items()
+                if value is not None or key not in {"age_year_min", "age_year_max", "elem_grade_min", "elem_grade_max"}}
 
 
 def today_iso() -> str:

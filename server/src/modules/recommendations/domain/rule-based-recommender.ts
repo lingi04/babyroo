@@ -1,4 +1,4 @@
-import type { BabyrooEvent } from '../../events/domain/event.entity';
+import { eventAgeBounds, type BabyrooEvent } from '../../events/domain/event.entity';
 import type { Child } from '../../users/domain/user.entity';
 import type { RecommendationEngineInput } from '../application/ports/out/recommendation-engine.port';
 import { addDays, ageThresholdDate, completedMonths, isDateOnly, resolveVisitDateRange, seoulDate } from './recommendation-dates';
@@ -128,8 +128,8 @@ function ageInterval(
   calendar: VisitDateRange,
   closedWeekdays: Set<number>,
 ): Attendance | undefined {
-  const min = event.ageMinMonths;
-  const max = event.ageMaxMonths;
+  const { min, max } = eventAgeBounds(event);
+  if (min != null && max != null && min > max) return undefined;
   if (min === undefined && max === undefined) return undefined;
   if ((min !== undefined && (!Number.isSafeInteger(min) || min < 0)) ||
       (max !== undefined && (!Number.isSafeInteger(max) || max < 0))) return undefined;
@@ -180,6 +180,13 @@ export function renderRecommendationResults(picks: RecommendationPick[]): Recomm
     if (reasons.length === 0) reasons.push(facts.facts.published);
 
     const cautions = [];
+    if (event.elemGradeMin != null || event.elemGradeMax != null) {
+      const min = event.elemGradeMin ?? 1;
+      const max = event.elemGradeMax ?? 6;
+      const grade = min === 1 && max === 6 ? '초등학생' :
+        min === max ? `초등학교 ${min}학년` : `초등학교 ${min}~${max}학년`;
+      cautions.push(`${grade} 대상이에요. 참여 학년을 확인해 주세요.`);
+    }
     if (attendanceReasons.length === 0) cautions.push('아이의 참여 가능 연령을 확인해 주세요.');
     if (closedWeekdays.size > 0) {
       const days = [...closedWeekdays].map(day => ['일', '월', '화', '수', '목', '금', '토'][day] + '요일');
@@ -192,14 +199,16 @@ export function renderRecommendationResults(picks: RecommendationPick[]): Recomm
   });
 }
 
-function attendanceReason({ attendance, children }: RecommendationOption): string[] {
+function attendanceReason({ attendance, children, ranked }: RecommendationOption): string[] {
   if (children.length === 0) return [];
   const { start, end, ageLimited } = attendance;
   const namesAndAges = children.map(({ child }) =>
     child.nickname + '(' + completedMonths(child.birthDate, start) + '개월)',
   );
   const eligibleChildren = namesAndAges.join(', ') + (children.length > 1 ? ' 모두' : '도');
-  const visit = koreanDate(start) + ' 기준으로 ' + eligibleChildren + ' 연령 조건을 충족해요.';
+  const unconfirmedGrade = ranked.event.elemGradeMin != null || ranked.event.elemGradeMax != null;
+  const visit = koreanDate(start) + ' 기준으로 ' + eligibleChildren +
+    (unconfirmedGrade ? ' 명시된 나이 범위에 들어요.' : ' 연령 조건을 충족해요.');
   if (!ageLimited) return [visit];
   const dates = start === end ? koreanDate(start) : koreanDate(start) + '~' + koreanDate(end);
   return [visit + ' 연령 기준으로 가능한 날짜는 ' + dates + '이에요.'];

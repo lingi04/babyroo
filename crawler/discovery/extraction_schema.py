@@ -11,6 +11,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
+from crawler.babyroo_crawler.age_eligibility import AGE_FIELDS
 from crawler.babyroo_crawler.dates import PERMANENT_START, PERMANENT_END
 
 ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,100}\Z")
@@ -19,7 +20,7 @@ OUTCOMES = {"extracted", "fetch_failed", "needs_review", "budget_deferred"}
 TEXT_FIELDS = {"title", "venue_name", "venue_detail", "address", "locality", "region",
                "category", "starts_at", "ends_at", "price_text", "price_type",
                "reservation_status", "summary"}
-INTEGER_FIELDS = {"age_min_months", "age_max_months"}
+INTEGER_FIELDS = AGE_FIELDS
 BOOLEAN_FIELDS = {"indoor", "reservation_required", "guardian_required", "stroller_friendly",
                   "nursing_room", "parking"}
 FACT_FIELDS = TEXT_FIELDS | INTEGER_FIELDS | BOOLEAN_FIELDS | {"tags"}

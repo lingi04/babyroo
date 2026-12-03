@@ -41,6 +41,10 @@ type BabyrooApiEvent = {
   endsAt: string;
   ageMinMonths?: number;
   ageMaxMonths?: number;
+  ageYearMin?: number;
+  ageYearMax?: number;
+  elemGradeMin?: number;
+  elemGradeMax?: number;
   indoor?: boolean;
   priceText?: string;
   priceType: 'free' | 'paid' | 'unknown';

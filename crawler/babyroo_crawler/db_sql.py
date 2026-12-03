@@ -3,7 +3,7 @@ import math
 
 FIELDS = ("id", "csv_sequence", "title", "venue_name", "venue_detail", "address", "locality",
           "region", "category", "source", "source_event_id", "starts_at", "ends_at", "age_min_months",
-          "age_max_months", "indoor", "price_text", "price_type", "reservation_required",
+          "age_max_months", "age_year_min", "age_year_max", "elem_grade_min", "elem_grade_max", "indoor", "price_text", "price_type", "reservation_required",
           "reservation_status", "guardian_required", "stroller_friendly", "nursing_room", "parking",
           "tags", "summary", "source_url", "last_checked_at", "needs_recheck", "evidence_urls")
 DATE_FIELDS = {"starts_at", "ends_at", "last_checked_at"}

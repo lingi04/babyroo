@@ -16,6 +16,10 @@ export type BabyrooEvent = {
   endsAt: string;
   ageMinMonths?: number;
   ageMaxMonths?: number;
+  ageYearMin?: number;
+  ageYearMax?: number;
+  elemGradeMin?: number;
+  elemGradeMax?: number;
   indoor?: boolean;
   priceText?: string;
   priceType: 'free' | 'paid' | 'unknown';
@@ -54,3 +58,13 @@ export type EventListResult = {
 export type EventCountResult = {
   count: number;
 };
+
+/** Convert inclusive completed-year limits to inclusive completed-month bounds for matching. */
+export function eventAgeBounds(event: BabyrooEvent): { min?: number; max?: number } {
+  const lower = [event.ageMinMonths, event.ageYearMin == null ? undefined : event.ageYearMin * 12]
+    .filter((bound): bound is number => bound != null);
+  const upper = [event.ageMaxMonths, event.ageYearMax == null ? undefined : event.ageYearMax * 12 + 11]
+    .filter((bound): bound is number => bound != null);
+  return { min: lower.length ? Math.max(...lower) : undefined,
+    max: upper.length ? Math.min(...upper) : undefined };
+}

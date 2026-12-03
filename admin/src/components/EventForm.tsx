@@ -93,8 +93,12 @@ export function EventForm({
       <section className="form-section">
         <h3>아이 / 가족 적합성</h3>
         <div className="form-grid three">
-          <NumberField label="최소 월령" value={event.ageMinMonths} onChange={value => setField('ageMinMonths', value)} />
-          <NumberField label="최대 월령" value={event.ageMaxMonths} onChange={value => setField('ageMaxMonths', value)} />
+          <NumberField label="최소 월령" value={event.ageMinMonths} error={errors.ageMinMonths} onChange={value => setField('ageMinMonths', value)} />
+          <NumberField label="최대 월령" value={event.ageMaxMonths} error={errors.ageMaxMonths} onChange={value => setField('ageMaxMonths', value)} />
+          <NumberField label="최소 만 나이" value={event.ageYearMin ?? null} error={errors.ageYearMin} onChange={value => setField('ageYearMin', value)} />
+          <NumberField label="최대 만 나이" value={event.ageYearMax ?? null} error={errors.ageYearMax} onChange={value => setField('ageYearMax', value)} />
+          <NumberField label="최소 초등 학년" value={event.elemGradeMin ?? null} error={errors.elemGradeMin} onChange={value => setField('elemGradeMin', value)} />
+          <NumberField label="최대 초등 학년" value={event.elemGradeMax ?? null} error={errors.elemGradeMax} onChange={value => setField('elemGradeMax', value)} />
           <TriStateField label="실내" value={event.indoor} onChange={value => setField('indoor', value)} />
           <TriStateField label="보호자 동반" value={event.guardianRequired} onChange={value => setField('guardianRequired', value)} />
           <TriStateField label="유모차" value={event.strollerFriendly} onChange={value => setField('strollerFriendly', value)} />
@@ -154,11 +158,12 @@ function TextAreaField({ label, value, error, onChange }: { label: string; value
   );
 }
 
-function NumberField({ label, value, onChange }: { label: string; value?: number | null; onChange: (value: number | null) => void }) {
+function NumberField({ label, value, error, onChange }: { label: string; value?: number | null; error?: string; onChange: (value: number | null) => void }) {
   return (
     <label>
       {label}
       <input type="number" value={value ?? ''} onChange={event => onChange(event.target.value === '' ? null : Number(event.target.value))} />
+      {error && <span className="field-error">{error}</span>}
     </label>
   );
 }

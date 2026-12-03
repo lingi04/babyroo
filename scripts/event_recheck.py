@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from event_refresh_pr import CATALOG, run
+from crawler.babyroo_crawler.age_eligibility import AGE_FIELDS, age_value_valid, invalid_age_fields, parse_eligibility
 from crawler.babyroo_crawler.dates import PERMANENT_END, PERMANENT_START
 from crawler.babyroo_crawler.db_sql import generate_sql
 from crawler.discovery.extraction_schema import (
@@ -16,6 +17,7 @@ from crawler.discovery.extraction_schema import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawler"))
 from babyroo_crawler.discovery_workflow import validate_events
+from babyroo_crawler.normalize import parse_age_min_months, parse_age_max_months
 
 DATE_FIELDS = {"starts_at", "ends_at"}
 COMPLETION = {"age", "price", "booking", "venue", "schedule", "description"}
@@ -81,7 +83,7 @@ def valid_value(field, value):
     if field in TEXT_FIELDS:
         return isinstance(value, str) and bool(value.strip()) and len(value) <= 4000
     if field in INTEGER_FIELDS:
-        return type(value) is int and value >= 0
+        return age_value_valid(field, value)
     if field in BOOLEAN_FIELDS:
         return type(value) is bool
     return field == "tags" and isinstance(value, list) and all(
@@ -183,7 +185,17 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
             except (KeyError, ValueError):
                 rejected.append(field)
                 continue
-            if not valid_value(field, value):
+            derived = parse_eligibility(observation["quote"]) if field in AGE_FIELDS else {}
+            legacy_parser = {"age_min_months": parse_age_min_months,
+                             "age_max_months": parse_age_max_months}.get(field)
+            replaces_inferred_months = (value is None and legacy_parser and evidence_url == url
+                                       and old.get(field) is not None and field not in derived
+                                       and old[field] == legacy_parser(observation["quote"])
+                                       and any(evidence.get(key, {}).get("value") == bound
+                                               for key, bound in derived.items() if key not in
+                                               {"age_min_months", "age_max_months"}))
+            if not replaces_inferred_months and (not valid_value(field, value)
+                                                  or (field in AGE_FIELDS and derived.get(field) != value)):
                 rejected.append(field)
                 continue
             previous = old.get(field)
@@ -198,6 +210,15 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
             if not (isinstance(previous, str) and isinstance(value, str)
                     and previous.split() == value.split()):
                 updates[field] = value
+        for field in sorted(invalid_age_fields({**old, **updates}) & updates.keys()):
+            del updates[field]
+            rejected.append(field)
+        if not any(field in updates and updates[field] is not None
+                   for field in AGE_FIELDS - {"age_min_months", "age_max_months"}):
+            for field in ("age_min_months", "age_max_months"):
+                if field in updates and updates[field] is None:
+                    del updates[field]
+                    rejected.append(field)
         if updates.get("starts_at", old["starts_at"]) > updates.get("ends_at", old["ends_at"]):
             for field in sorted(DATE_FIELDS & updates.keys()):
                 del updates[field]
@@ -214,6 +235,13 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                     if page_url in used_urls and page_url != url and page_url not in existing_urls]
         if new_urls:
             updates["evidence_urls"] = [*existing_urls, *new_urls]
+        age_observation = verified.get("age", "")
+        age_quote = age_observation["quote"] if isinstance(age_observation, dict) else age_observation
+        for field, bound in parse_eligibility(age_quote).items():
+            if field in {"age_min_months", "age_max_months"}:
+                continue
+            if updates.get(field, old.get(field)) != bound:
+                rejected.append(field)
         if COMPLETION == set(verified) and not rejected:
             updates["needs_recheck"] = False
         fields = {field: {"before": old.get(field), "after": value}

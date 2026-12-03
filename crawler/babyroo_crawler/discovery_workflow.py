@@ -10,6 +10,7 @@ import uuid
 from datetime import date
 from pathlib import Path
 
+from babyroo_crawler.age_eligibility import invalid_age_fields
 from babyroo_crawler.normalize import normalize_raw_event
 from babyroo_crawler.collection import CollectedEvents
 from babyroo_crawler.dates import seoul_today
@@ -72,6 +73,8 @@ def validate_events(events: list[dict], *, require_source_url: bool = True) -> N
             date.fromisoformat(event[key])
         if event["ends_at"] < event["starts_at"]:
             raise ValueError(f"reversed dates: {event['id']}")
+        if invalid_age_fields(event):
+            raise ValueError(f"invalid event eligibility: {event['id']}")
         seq = event.get("csv_sequence")
         if seq is not None and (type(seq) is not int or seq < 1):
             raise ValueError("csv_sequence must be a positive integer or null")

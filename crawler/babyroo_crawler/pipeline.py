@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from babyroo_crawler.age_eligibility import AGE_FIELDS
 from babyroo_crawler.io import list_json_files, read_json, write_json
 from babyroo_crawler.normalize import normalize_raw_event
 from babyroo_crawler.dates import seoul_today
@@ -68,7 +69,7 @@ def make_age_normalization_warning(raw_event: dict[str, Any], normalized_event: 
     age_text = payload.get("age_text")
     if not age_text:
         return None
-    if normalized_event.get("age_min_months") is not None or normalized_event.get("age_max_months") is not None:
+    if any(normalized_event.get(key) is not None for key in AGE_FIELDS):
         return None
     return {
         "source": raw_event.get("source"),

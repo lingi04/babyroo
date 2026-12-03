@@ -8602,8 +8602,10 @@
     },
     {
       "address": "서울특별시 송파구 위례성대로 71",
-      "age_max_months": 144,
-      "age_min_months": 84,
+      "age_max_months": null,
+      "age_min_months": null,
+      "elem_grade_min": 1,
+      "elem_grade_max": 6,
       "category": "class",
       "ends_at": "2026-12-11",
       "guardian_required": true,
