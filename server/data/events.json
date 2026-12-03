@@ -109,7 +109,10 @@
       "source_url": "https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000003",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:33.278",
-      "updated_at": "2026-08-16 03:19:33.278"
+      "updated_at": "2026-08-16 03:19:33.278",
+      "evidence_urls": [
+        "https://www.nfm.go.kr/kids/main.do"
+      ]
     },
     {
       "id": "dikidiki-3be712ce058b",
@@ -145,7 +148,10 @@
       "source_url": "https://dikidiki.co.kr/use_info.do",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:33.358",
-      "updated_at": "2026-09-05 12:08:02.107"
+      "updated_at": "2026-09-05 12:08:02.107",
+      "evidence_urls": [
+        "https://www.dikidiki.co.kr/facility_info.do"
+      ]
     },
     {
       "id": "namu-46cfe0b823d7",
@@ -170,7 +176,7 @@
       "reservation_status": "unknown",
       "guardian_required": null,
       "stroller_friendly": null,
-      "nursing_room": null,
+      "nursing_room": true,
       "parking": true,
       "tags": [
         "24개월이하",
@@ -181,7 +187,11 @@
       "source_url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:33.439",
-      "updated_at": "2026-09-05 12:12:28.351"
+      "updated_at": "2026-09-05 12:12:28.351",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+        "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2"
+      ]
     },
     {
       "id": "seoul-kids-cafe-379be22ed8e5",
@@ -6559,7 +6569,7 @@
       "reservation_status": "unknown",
       "guardian_required": true,
       "stroller_friendly": null,
-      "nursing_room": null,
+      "nursing_room": true,
       "parking": null,
       "tags": [
         "24개월이하",
@@ -6572,7 +6582,10 @@
       "source_url": "https://www.policemuseum.go.kr/",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.625",
-      "updated_at": "2026-09-05 12:15:50.555"
+      "updated_at": "2026-09-05 12:15:50.555",
+      "evidence_urls": [
+        "https://www.policemuseum.go.kr/pm_reservation_new/tourguide.asp"
+      ]
     },
     {
       "id": "seoul-family-venues-0563099e15b4",
@@ -6628,7 +6641,12 @@
         "closedDates": [
           "2026-12-07"
         ]
-      }
+      },
+      "evidence_urls": [
+        "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do"
+      ]
     },
     {
       "id": "seoul-family-venues-27571018fdf4",
@@ -6664,7 +6682,12 @@
       "source_url": "https://aquarium.lotteworld.com/",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.841",
-      "updated_at": "2026-09-05 12:08:57.677"
+      "updated_at": "2026-09-05 12:08:57.677",
+      "evidence_urls": [
+        "https://aquarium.lotteworld.com/facilities/floor-info/list?selectedTab=HQ00301&selectedFloor=HQ00101&selectedFloorName=B1F&selectedTabName=Exhibition+Facilities&viewMode=list",
+        "https://aquarium.lotteworld.com/usage-guide/service/operation-information/list",
+        "https://aquarium.lotteworld.com/price/ticket/price"
+      ]
     },
     {
       "id": "seoul-family-venues-6fed95eedc42",
@@ -6682,7 +6705,7 @@
       "ends_at": "9999-12-31",
       "age_min_months": 36,
       "age_max_months": 119,
-      "indoor": null,
+      "indoor": true,
       "price_text": "무료",
       "price_type": "free",
       "reservation_required": true,
@@ -6701,7 +6724,11 @@
       "source_url": "https://arisu.seoul.go.kr/home/sub?menukey=7530",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:48.922",
-      "updated_at": "2026-09-05 12:07:18.542"
+      "updated_at": "2026-09-05 12:07:18.542",
+      "evidence_urls": [
+        "https://arisu.seoul.go.kr/home/sub?menukey=7533",
+        "https://arisu.seoul.go.kr/home/sub?menukey=7531"
+      ]
     },
     {
       "id": "seoul-family-venues-8f6e028cdf48",
@@ -6753,7 +6780,10 @@
         "confirmationRequired": [
           "아이의 전시 이용 적합성을 공식 안내에서 확인해 주세요."
         ]
-      }
+      },
+      "evidence_urls": [
+        "https://www.swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002"
+      ]
     },
     {
       "id": "seoul-family-venues-7c152da04a57",
@@ -6801,7 +6831,12 @@
         "version": 1,
         "booking": "recommended",
         "guardianRequired": true
-      }
+      },
+      "evidence_urls": [
+        "https://seoulchildrensmuseum.org/reservation/viewAdmission.do",
+        "https://seoulchildrensmuseum.org/reservation/individualregistration.do"
+      ],
+      "needs_recheck": false
     },
     {
       "id": "seoul-family-venues-8aca213df603",
@@ -6822,9 +6857,9 @@
       "indoor": true,
       "price_text": "유료",
       "price_type": "paid",
-      "reservation_required": null,
+      "reservation_required": false,
       "reservation_status": "unknown",
-      "guardian_required": null,
+      "guardian_required": true,
       "stroller_friendly": null,
       "nursing_room": null,
       "parking": null,
@@ -6837,7 +6872,12 @@
       "source_url": "https://www.visitsealife.com/coex-seoul/",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:49.161",
-      "updated_at": "2026-09-04 02:59:19.373"
+      "updated_at": "2026-09-04 02:59:19.373",
+      "evidence_urls": [
+        "https://www.visitsealife.com/coex-seoul/plan-your-visit/information/help-center/",
+        "https://www.visitsealife.com/coex-seoul/tickets-passes/"
+      ],
+      "needs_recheck": false
     },
     {
       "id": "seoul-family-venues-2bc00e59fb78",
@@ -6861,7 +6901,7 @@
       "reservation_required": true,
       "reservation_status": "unknown",
       "guardian_required": true,
-      "stroller_friendly": null,
+      "stroller_friendly": false,
       "nursing_room": null,
       "parking": null,
       "tags": [
@@ -6874,7 +6914,10 @@
       "source_url": "https://www.warmemo.or.kr:8443/Kids/index",
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:49.286",
-      "updated_at": "2026-09-05 12:24:40.63"
+      "updated_at": "2026-09-05 12:24:40.63",
+      "evidence_urls": [
+        "https://www.warmemo.or.kr:8443/Kids/K20000/K20100/html"
+      ]
     },
     {
       "id": "nfm-kids-929f262e1ec3",
@@ -6925,11 +6968,11 @@
       "age_min_months": null,
       "age_max_months": null,
       "guardian_required": null,
-      "price_type": "unknown",
+      "price_type": "paid",
       "price_text": "박물관 관람료 적용",
-      "reservation_required": null,
+      "reservation_required": false,
       "reservation_status": "unknown",
-      "indoor": null,
+      "indoor": true,
       "stroller_friendly": null,
       "nursing_room": null,
       "parking": null,
@@ -6944,7 +6987,11 @@
       "csv_sequence": 218,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time"
+      ]
     },
     {
       "title": "갯벌, 생명이 드러나는 시간의 땅",
@@ -6959,11 +7006,11 @@
       "age_min_months": null,
       "age_max_months": null,
       "guardian_required": null,
-      "price_type": "unknown",
+      "price_type": "paid",
       "price_text": "박물관 관람료 적용",
-      "reservation_required": null,
+      "reservation_required": false,
       "reservation_status": "unknown",
-      "indoor": null,
+      "indoor": true,
       "stroller_friendly": null,
       "nursing_room": null,
       "parking": null,
@@ -6978,7 +7025,11 @@
       "csv_sequence": 219,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time"
+      ]
     },
     {
       "title": "서울형 키즈카페 관악구 성현동점 이용",
@@ -7364,10 +7415,10 @@
       "locality": "종로구",
       "nursing_room": null,
       "parking": null,
-      "price_text": null,
+      "price_text": "성인 2,000원, 청소년·초등학생 1,000원, 연나이 6세 이하 무료",
       "price_type": "paid",
       "region": "서울",
-      "reservation_required": null,
+      "reservation_required": false,
       "reservation_status": "unknown",
       "starts_at": "1970-01-01",
       "stroller_friendly": null,
@@ -7383,7 +7434,11 @@
       "csv_sequence": 248,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-11-29",
+      "evidence_urls": [
+        "https://www.sciencecenter.go.kr/csc/",
+        "https://jeonsimap.com/venue/%EA%B5%AD%EB%A6%BD%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B3%BC%ED%95%99%EA%B4%80/"
+      ]
     },
     {
       "address": "서울특별시 종로구 세종대로 175 (세종로)",
@@ -7426,7 +7481,10 @@
         "admission": {
           "birthYearMax": 2021
         }
-      }
+      },
+      "evidence_urls": [
+        "https://www.sejongpac.or.kr/portal/bbs/B0000065/view.do?nttId=50066&menuNo=200568&pageIndex=1"
+      ]
     },
     {
       "address": "서울 중구 세종대로 110",
@@ -7458,7 +7516,10 @@
       "csv_sequence": 251,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "evidence_urls": [
+        "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881"
+      ]
     },
     {
       "address": "서울특별시 종로구 세종대로 175",
@@ -7490,7 +7551,10 @@
       "csv_sequence": 252,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://classicbiz.kr/View.aspx?No=4324920"
+      ]
     },
     {
       "address": "서울특별시 송파구 올림픽로 424",
@@ -7531,7 +7595,10 @@
       "visit_policy": {
         "version": 1,
         "booking": "separate_admission"
-      }
+      },
+      "evidence_urls": [
+        "https://mediahub.seoul.go.kr/archives/2020125"
+      ]
     },
     {
       "address": "이태원로 274",
@@ -7563,7 +7630,10 @@
       "csv_sequence": 254,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-11-29",
+      "evidence_urls": [
+        "https://yongsanculture.or.kr/site/main/performance/FESTIVAL/view/237"
+      ]
     },
     {
       "address": "서울특별시 광진구 능동로 216",
@@ -7615,7 +7685,7 @@
       "reservation_status": "unknown",
       "starts_at": "2026-12-04",
       "stroller_friendly": null,
-      "summary": null,
+      "summary": "선물 공장에서 산타가 사라지자 여섯 요정이 사람들 세상으로 찾아 나섭니다. 도시의 소리와 요정들의 모험을 밴드 신나는섬의 라이브 연주로 들려주는 가족극입니다.",
       "tags": [],
       "title": "아이들극장 연말공연 <산타찾기>",
       "venue_detail": null,
@@ -7627,7 +7697,10 @@
       "csv_sequence": 256,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-11-29",
+      "evidence_urls": [
+        "https://dongnemudae.com/p/PF304831"
+      ]
     },
     {
       "address": "서울특별시 종로구 세종대로 175 (세종로)",
@@ -7659,7 +7732,11 @@
       "csv_sequence": 257,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200004&performIdx=37726",
+        "https://sejongpac.or.kr/portal/main/contents.do?menuNo=200352"
+      ]
     },
     {
       "title": "[중랑문화재단] 2026 찾아가는 유랑극단 [고래바위에서 기다려]",
@@ -7693,7 +7770,10 @@
       "csv_sequence": 258,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-29"
+      "last_checked_at": "2026-11-29",
+      "evidence_urls": [
+        "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852"
+      ]
     },
     {
       "address": "서울특별시 용산구 서빙고로 137",
@@ -7701,7 +7781,7 @@
       "age_min_months": null,
       "category": "exhibition",
       "ends_at": "9999-12-31",
-      "guardian_required": null,
+      "guardian_required": true,
       "indoor": null,
       "locality": "용산구",
       "nursing_room": null,
@@ -7725,7 +7805,12 @@
       "csv_sequence": 259,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do"
+      ]
     },
     {
       "venue_detail": "타임스퀘어 지하 2층",
@@ -7769,7 +7854,10 @@
       "tags": [],
       "publication_status": "draft",
       "created_at": null,
-      "updated_at": null
+      "updated_at": null,
+      "evidence_urls": [
+        "https://booking.naver.com/booking/12/bizes/1760721?theme=place&service-target=map-pc&lang=ko&area=bmp&map-search=1"
+      ]
     },
     {
       "venue_detail": "교육동 3층 어린이박물관",
@@ -7816,7 +7904,11 @@
       "tags": [],
       "publication_status": "draft",
       "created_at": null,
-      "updated_at": null
+      "updated_at": null,
+      "evidence_urls": [
+        "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+        "https://craftmuseum.seoul.go.kr/chimsm/introduce"
+      ]
     },
     {
       "title": "천체사진으로 담는 우주<유성우, 겨철별자리편>",
@@ -7851,7 +7943,10 @@
       "csv_sequence": 262,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
+      ]
     },
     {
       "title": "(저)우주에서 뛰어놀기",
@@ -8061,7 +8156,11 @@
       "csv_sequence": 268,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list"
+      ],
+      "needs_recheck": false
     },
     {
       "title": "[2인가족]가족과 함께하는 달보기",
@@ -8096,7 +8195,10 @@
       "csv_sequence": 269,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/bbs/newsevent_news_notice/60488"
+      ]
     },
     {
       "title": "[3인가족]가족과 함께하는 달보기",
@@ -8131,7 +8233,10 @@
       "csv_sequence": 270,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/bbs/newsevent_news_notice/60488"
+      ]
     },
     {
       "title": "[4인가족]가족과 함께하는 달보기",
@@ -8166,7 +8271,10 @@
       "csv_sequence": 271,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/bbs/newsevent_news_notice/60488"
+      ]
     },
     {
       "title": "【제3강】 2026 노벨화학상 해설",
@@ -8201,7 +8309,10 @@
       "csv_sequence": 272,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
+      ]
     },
     {
       "title": "【생물다양성 증진을 위한 정기강좌】동물 vs 식물",
@@ -8236,7 +8347,10 @@
       "csv_sequence": 273,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
+      ]
     },
     {
       "title": "(유)박물관 속 공룡 친구들",
@@ -8271,7 +8385,10 @@
       "csv_sequence": 274,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
+      ]
     },
     {
       "title": "(저)투어A",
@@ -8306,7 +8423,10 @@
       "csv_sequence": 275,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
+      ]
     },
     {
       "title": "(유)지구",
@@ -8341,7 +8461,10 @@
       "csv_sequence": 276,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
+      ]
     },
     {
       "title": "(저탐구)환경탐구",
@@ -8376,7 +8499,10 @@
       "csv_sequence": 277,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
+      ]
     },
     {
       "title": "(저탐구)생물탐구",
@@ -8411,7 +8537,10 @@
       "csv_sequence": 278,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
+      ]
     },
     {
       "title": "(고)우주에서 뛰어놀기",
@@ -8446,7 +8575,10 @@
       "csv_sequence": 279,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
+      ]
     },
     {
       "address": "서울특별시 송파구 위례성대로 71",
@@ -8478,7 +8610,10 @@
       "csv_sequence": 280,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "evidence_urls": [
+        "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261109140548424901&currentPage=1"
+      ]
     }
   ],
   "generated_at": "2026-12-01"
