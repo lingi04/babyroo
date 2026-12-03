@@ -69,6 +69,23 @@ class EventRecheckTest(unittest.TestCase):
                 self.assertEqual(updated, self.catalog)
                 self.assertEqual(changed, [])
 
+    def test_supporting_page_fills_blank_and_is_added_to_sql(self):
+        url = "https://example.org/booking"
+        self.result["supporting_pages"] = {
+            url: {"page_text": "Workshop. Admission costs 5000 won.",
+                  "identity_quote": "Workshop"},
+        }
+        self.result["fields"] = {
+            "price_type": {"value": "paid", "quote": "5000 won", "url": url},
+            "summary": {"value": "Unsupported", "quote": "Drop in anytime", "url": url},
+        }
+        updated, changed, outcomes = self.build()
+        self.assertEqual(updated["events"][0]["evidence_urls"], [url])
+        self.assertEqual(updated["events"][0]["price_type"], "paid")
+        self.assertEqual(outcomes[0]["rejected"], ["summary"])
+        sql = generate_sql(self.catalog["events"], [], changed, [])
+        self.assertIn('"evidence_urls" || ARRAY[\'https://example.org/booking\']', sql)
+
     def test_rejects_stale_baseline_and_unmatched_evidence(self):
         with self.assertRaisesRegex(ValueError, "main commit"):
             build_recheck(self.catalog, "other", self.manifest)

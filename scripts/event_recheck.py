@@ -36,6 +36,21 @@ def check_quote(quote, page):
         raise ValueError("evidence quote must occur in the captured page and be at most 1000 characters")
 
 
+def valid_url(url):
+    if not isinstance(url, str) or any(char.isspace() or ord(char) < 32 for char in url):
+        return False
+    try:
+        parsed = urlsplit(url)
+        return parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+    except ValueError:
+        return False
+
+
+def check_page(page):
+    if not isinstance(page, str) or len(page.encode()) > 100 * 1024:
+        raise ValueError("invalid captured page")
+
+
 def valid_value(field, value):
     if field in ENUMS:
         return isinstance(value, str) and value in ENUMS[field]
@@ -73,39 +88,61 @@ def build_recheck(catalog, baseline, manifest):
         if status in {"unavailable", "ambiguous", "incomplete"}:
             outcomes.append({"id": event_id, "source_url": url, "status": status})
             continue
-        if status != "matched" or not url or urlsplit(url).scheme not in {"http", "https"} or not urlsplit(url).hostname:
+        if status != "matched":
             raise ValueError("invalid matched result for " + event_id)
-        page = result["page_text"]
-        if not isinstance(page, str) or len(page.encode()) > 100 * 1024:
-            raise ValueError("invalid captured page")
-        check_quote(result["identity_quote"], page)
+        pages = {}
+        if "page_text" in result:
+            if not valid_url(url):
+                raise ValueError("invalid primary URL for " + event_id)
+            page = result["page_text"]
+            check_page(page)
+            check_quote(result["identity_quote"], page)
+            pages[url] = page
+        for evidence_url, capture in result.get("supporting_pages", {}).items():
+            if not valid_url(evidence_url) or evidence_url in pages:
+                raise ValueError("invalid or duplicate supporting URL")
+            page = capture["page_text"]
+            check_page(page)
+            check_quote(capture["identity_quote"], page)
+            pages[evidence_url] = page
+        if not pages:
+            raise ValueError("matched result must include a captured page")
+
         completion = result["completion"]
         if not isinstance(completion, dict) or not set(completion) <= COMPLETION:
             raise ValueError("invalid completion categories")
         verified = {}
         rejected = []
-        for category, quote in completion.items():
+        used_urls = set()
+        for category, observation in completion.items():
+            evidence_url = observation.get("url", url) if isinstance(observation, dict) else url
+            quote = observation["quote"] if isinstance(observation, dict) else observation
             try:
-                check_quote(quote, page)
-            except ValueError:
+                check_quote(quote, pages[evidence_url])
+            except (KeyError, ValueError):
                 rejected.append(category)
             else:
-                verified[category] = quote
+                verified[category] = observation
+                used_urls.add(evidence_url)
         evidence = result["fields"]
         if not isinstance(evidence, dict) or not set(evidence) <= FACT_FIELDS:
             raise ValueError("unsupported recheck fields")
         updates = {}
         for field, observation in evidence.items():
             value = observation["value"]
+            evidence_url = observation.get("url", url)
             try:
-                check_quote(observation["quote"], page)
-            except ValueError:
+                check_quote(observation["quote"], pages[evidence_url])
+            except (KeyError, ValueError):
                 rejected.append(field)
                 continue
             if not valid_value(field, value):
                 rejected.append(field)
                 continue
             previous = old.get(field)
+            if evidence_url != url and previous not in (None, "", [], "unknown"):
+                rejected.append(field)
+                continue
             if (field in DATE_FIELDS
                     and (old["starts_at"], old["ends_at"]) == (PERMANENT_START, PERMANENT_END)
                     and value != previous):
@@ -118,6 +155,13 @@ def build_recheck(catalog, baseline, manifest):
             for field in sorted(DATE_FIELDS & updates.keys()):
                 del updates[field]
                 rejected.append(field)
+        used_urls.update(observation.get("url", url) for field, observation in evidence.items()
+                         if field in updates)
+        existing_urls = old.get("evidence_urls", [])
+        new_urls = [page_url for page_url in pages
+                    if page_url in used_urls and page_url != url and page_url not in existing_urls]
+        if new_urls:
+            updates["evidence_urls"] = [*existing_urls, *new_urls]
         if COMPLETION == set(verified) and not rejected:
             updates["needs_recheck"] = False
         fields = {field: {"before": old.get(field), "after": value}
@@ -126,7 +170,9 @@ def build_recheck(catalog, baseline, manifest):
             replacements[event_id] = {**old, **updates}
             changed.append({"id": event_id, "fields": fields})
         outcomes.append({"id": event_id, "source_url": url, "status": status,
-                         "identity_quote": result["identity_quote"], "completion": verified,
+                         "identity_quote": result.get("identity_quote"), "completion": verified,
+                         "supporting_pages": {page_url: capture["identity_quote"]
+                                              for page_url, capture in result.get("supporting_pages", {}).items()},
                          "missing": sorted(COMPLETION - set(verified)), "rejected": rejected,
                          "fields": {field: observation for field, observation in evidence.items()
                                     if field not in rejected}})
@@ -134,7 +180,7 @@ def build_recheck(catalog, baseline, manifest):
     if changed:
         # Legacy rows can have missing URLs. Validate each patched record and
         # leave untouched records as read from the baseline.
-        validate_events(list(replacements.values()))
+        validate_events(list(replacements.values()), require_source_url=False)
     return {**catalog, "events": updated}, changed, outcomes
 
 

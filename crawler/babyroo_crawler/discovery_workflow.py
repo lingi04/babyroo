@@ -55,7 +55,7 @@ def legacy_namu_exhibition(baseline: list[dict], event: dict) -> dict | None:
     return None
 
 
-def validate_events(events: list[dict]) -> None:
+def validate_events(events: list[dict], *, require_source_url: bool = True) -> None:
     if not isinstance(events, list):
         raise ValueError("catalog must contain an event list")
     seen_ids, seen_pairs, seen_sequences = set(), set(), set()
@@ -64,7 +64,8 @@ def validate_events(events: list[dict]) -> None:
             raise ValueError("invalid event object")
         if type(event.get("needs_recheck", True)) is not bool:
             raise ValueError("needs_recheck must be boolean")
-        for key in ("id", "title", "source", "source_url"):
+        required_fields = ("id", "title", "source", "source_url") if require_source_url else ("id", "title", "source")
+        for key in required_fields:
             if not isinstance(event.get(key), str) or not event[key].strip():
                 raise ValueError(f"missing event {key}")
         for key in ("starts_at", "ends_at"):

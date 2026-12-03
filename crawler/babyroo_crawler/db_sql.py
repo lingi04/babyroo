@@ -5,7 +5,7 @@ FIELDS = ("id", "csv_sequence", "title", "venue_name", "venue_detail", "address"
           "region", "category", "source", "source_event_id", "starts_at", "ends_at", "age_min_months",
           "age_max_months", "indoor", "price_text", "price_type", "reservation_required",
           "reservation_status", "guardian_required", "stroller_friendly", "nursing_room", "parking",
-          "tags", "summary", "source_url", "last_checked_at", "needs_recheck")
+          "tags", "summary", "source_url", "last_checked_at", "needs_recheck", "evidence_urls")
 DATE_FIELDS = {"starts_at", "ends_at", "last_checked_at"}
 
 
@@ -44,7 +44,19 @@ def generate_sql(baseline, added, changed, expired):
         fields = sorted(set(change["fields"]) & (set(FIELDS) - {"id"}))
         if not fields:
             continue
-        assignments = [f'  "{key}" = {field_value(key, change["fields"][key]["after"])}' for key in fields]
+        assignments = []
+        for key in fields:
+            delta = change["fields"][key]
+            value = field_value(key, delta["after"])
+            if key == "evidence_urls":
+                previous = delta["before"] or []
+                added_urls = literal([url for url in delta["after"] if url not in previous])
+                value = (
+                    'ARRAY(SELECT url FROM unnest("evidence_urls" || '
+                    + added_urls
+                    + ') WITH ORDINALITY AS evidence(url, position) GROUP BY url ORDER BY min(position))'
+                )
+            assignments.append(f'  "{key}" = {value}')
         assignments.append("  updated_at = CURRENT_TIMESTAMP")
         statements.append("UPDATE public.events\nSET\n" + ",\n".join(assignments)
                           + "\nWHERE id = " + literal(change["id"]) + ";")
