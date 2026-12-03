@@ -6562,15 +6562,15 @@
       "source_event_id": "police-museum-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 144,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
       "reservation_required": true,
       "reservation_status": "unknown",
       "guardian_required": true,
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "nursing_room": true,
       "parking": null,
       "tags": [
@@ -6582,11 +6582,18 @@
       ],
       "summary": "경찰의 역사와 활동을 전시와 체험으로 살펴볼 수 있는 종로구 실내 박물관 관람.",
       "source_url": "https://www.policemuseum.go.kr/",
-      "last_checked_at": "2026-11-26",
+      "last_checked_at": "2026-12-03",
       "created_at": "2026-08-16 03:19:48.625",
       "updated_at": "2026-09-05 12:15:50.555",
       "evidence_urls": [
         "https://www.policemuseum.go.kr/pm_reservation_new/tourguide.asp"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "일반 관람은 연령 제한 없음. 3층 시뮬레이션 사격장은 11세(초등학교 4학년) 이상 체험 가능.",
+        "물품보관함은 4층 안내데스크 옆에 있으며, 사용 후 100원이 반환됩니다.",
+        "36개월 이하 유아는 4층 안내데스크에서 유모차를 무료로 빌릴 수 있습니다.",
+        "수유실은 3층 장애인 화장실 옆에 있으며, 기저귀 교환대와 수유의자가 있습니다."
       ]
     },
     {
@@ -6603,8 +6610,8 @@
       "source_event_id": "national-museum-kids-museum-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 144,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
@@ -6612,10 +6619,9 @@
       "reservation_status": "unknown",
       "guardian_required": true,
       "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
-        "24개월이하",
         "무료",
         "보호자동반",
         "실내",
@@ -6623,14 +6629,18 @@
       ],
       "summary": "국립중앙박물관 안에서 문화유산을 어린이 눈높이에 맞춰 체험하는 용산구 실내 어린이박물관 관람.",
       "source_url": "https://www.museum.go.kr/CHILD/main/index.do",
-      "last_checked_at": "2026-12-01",
+      "last_checked_at": "2026-12-03",
       "created_at": "2026-08-16 03:19:48.76",
       "updated_at": "2026-09-05 12:15:31.972",
       "visit_notes": [
         "전시실은 5~9세를 주 대상으로 구성했지만 입장 연령 제한은 아닙니다. 5세 미만은 보호자의 각별한 주의가 필요합니다.",
         "무료 온라인 회차 예약제입니다. 36개월 미만 유아도 예약해야 하며 현장 발권은 불가능합니다. 다자녀 가족의 비예약 동반 예외는 공식 증빙 조건을 확인해 주세요.",
         "어린이는 성인 보호자와 함께 입장해야 합니다. 어린이를 동반하지 않은 관람객의 입장도 제한됩니다.",
-        "09:30~17:20, 하루 5회·각 80분입니다. 2026-12-07은 휴실합니다. 2026-12-15부터 미입장 예약 자동취소 기준이 회차 시작 30분 후에서 20분 후로 바뀝니다."
+        "09:30~17:20, 하루 5회·각 80분입니다. 2026-12-07은 휴실합니다. 2026-12-15부터 미입장 예약 자동취소 기준이 회차 시작 30분 후에서 20분 후로 바뀝니다.",
+        "데굴데굴 놀이터는 36개월 이하 영유아와 보호자를 위한 공간입니다.",
+        "어린이박물관에 유아차 보관소가 있으며, 대기공간의 물품보관함은 해당 관람 회차 동안 이용할 수 있습니다.",
+        "수유실은 국립중앙박물관 상설전시실 1층 기념품점 맞은편에 있습니다.",
+        "국립중앙박물관 유료 주차장을 이용할 수 있습니다."
       ],
       "visit_policy": {
         "version": 1,
@@ -6647,8 +6657,12 @@
       "evidence_urls": [
         "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
         "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
-        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do"
-      ]
+        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0103000000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0104040000.do",
+        "https://www.museum.go.kr/MUSEUM/contents/M0105000000.do?menuId=accessibility&tab=2"
+      ],
+      "needs_recheck": false
     },
     {
       "id": "seoul-family-venues-27571018fdf4",
@@ -6664,31 +6678,35 @@
       "source_event_id": "lotteworld-aquarium-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
+      "age_min_months": null,
       "age_max_months": null,
       "indoor": true,
       "price_text": "유료",
       "price_type": "paid",
-      "reservation_required": null,
-      "reservation_status": "unknown",
+      "reservation_required": false,
+      "reservation_status": "available",
       "guardian_required": true,
-      "stroller_friendly": null,
-      "nursing_room": null,
+      "stroller_friendly": true,
+      "nursing_room": true,
       "parking": null,
       "tags": [
-        "24개월이하",
         "보호자동반",
         "실내"
       ],
       "summary": "잠실 롯데월드몰 안에서 해양생물 전시와 생태설명을 볼 수 있는 실내 아쿠아리움 관람.",
       "source_url": "https://aquarium.lotteworld.com/",
-      "last_checked_at": "2026-11-26",
+      "last_checked_at": "2026-12-03",
       "created_at": "2026-08-16 03:19:48.841",
       "updated_at": "2026-09-05 12:08:57.677",
       "evidence_urls": [
         "https://aquarium.lotteworld.com/facilities/floor-info/list?selectedTab=HQ00301&selectedFloor=HQ00101&selectedFloorName=B1F&selectedTabName=Exhibition+Facilities&viewMode=list",
         "https://aquarium.lotteworld.com/usage-guide/service/operation-information/list",
-        "https://aquarium.lotteworld.com/price/ticket/price"
+        "https://aquarium.lotteworld.com/price/ticket/price",
+        "https://aquarium.lotteworld.com/usage-guide/service/convenient-facilities/information/detail?convnSeq=2&convnDtlOrd=1"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "일반 관람은 전 연령 가능하며 사전 예약은 필수가 아닙니다. 수유실이 있으며, 엘리베이터로 유모차를 동반해 층간 이동할 수 있습니다."
       ]
     },
     {
@@ -6747,8 +6765,8 @@
       "source_event_id": "seoul-water-recycling-museum-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 144,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
@@ -6756,10 +6774,9 @@
       "reservation_status": "unknown",
       "guardian_required": true,
       "stroller_friendly": null,
-      "nursing_room": null,
+      "nursing_room": true,
       "parking": true,
       "tags": [
-        "24개월이하",
         "무료",
         "보호자동반",
         "실내",
@@ -6767,26 +6784,27 @@
       ],
       "summary": "물재생과 환경을 놀이와 전시로 배우는 강서구 실내 체험관 관람.",
       "source_url": "https://swr.or.kr/museum/cpage.do",
-      "last_checked_at": "2026-12-01",
+      "last_checked_at": "2026-12-03",
       "created_at": "2026-08-16 03:19:48.999",
       "updated_at": "2026-09-05 12:22:45.719",
       "visit_notes": [
         "일반 관람 안내입니다. 초등 5학년 이상 단체를 위한 물재생센터 현장 견학과는 별도 프로그램입니다.",
         "무료이며 어린이는 성인 보호자와 함께 입장해야 합니다. 예약 잔여인원에 한해 현장 선착순 입장이 가능하므로 예약을 권장합니다.",
         "화~일 10:00~12:00/12:30~14:30/15:00~17:00. 매주 월요일·법정공휴일·지정일 휴관합니다.",
-        "공식 숫자 연령 제한이나 영아 특화 여부는 확인되지 않았습니다."
+        "일반 관람은 연령 제한이 없습니다.",
+        "수유실과 무료 주차장이 있습니다."
       ],
       "visit_policy": {
         "version": 1,
         "booking": "capacity_walk_in",
-        "guardianRequired": true,
-        "confirmationRequired": [
-          "아이의 전시 이용 적합성을 공식 안내에서 확인해 주세요."
-        ]
+        "guardianRequired": true
       },
       "evidence_urls": [
-        "https://www.swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002"
-      ]
+        "https://www.swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002",
+        "https://swr.or.kr/museum/cpage/contents/C0003.do?menu_cd=C0003",
+        "https://swr.or.kr/museum/cpage/contents/C0004.do?menu_cd=C0004"
+      ],
+      "needs_recheck": false
     },
     {
       "id": "seoul-family-venues-7c152da04a57",
@@ -6896,8 +6914,8 @@
       "source_event_id": "war-memorial-kids-museum-admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 48,
-      "age_max_months": 131,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
@@ -6905,7 +6923,7 @@
       "reservation_status": "unknown",
       "guardian_required": true,
       "stroller_friendly": false,
-      "nursing_room": null,
+      "nursing_room": true,
       "parking": null,
       "tags": [
         "무료",
@@ -6915,11 +6933,18 @@
       ],
       "summary": "전쟁의 교훈과 나라사랑의 가치를 어린이 눈높이에 맞춰 배우는 용산구 실내 어린이박물관 관람. 10:00~17:50 총 8회차 운영, 매주 월요일 휴관. 안내데스크와 교육실 정비로 2026년 11월 24일~12월 16일 관람 휴관, 12월 17일 재개 예정입니다. 박물관 교육은 정상 운영됩니다.",
       "source_url": "https://www.warmemo.or.kr:8443/Kids/index",
-      "last_checked_at": "2026-11-26",
+      "last_checked_at": "2026-12-03",
       "created_at": "2026-08-16 03:19:49.286",
       "updated_at": "2026-09-05 12:24:40.63",
       "evidence_urls": [
-        "https://www.warmemo.or.kr:8443/Kids/K20000/K20100/html"
+        "https://www.warmemo.or.kr:8443/Kids/K20000/K20100/html",
+        "https://www.warmemo.or.kr:8443/Kids/K50000/K50300/html"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "일반 관람은 연령 제한이 없습니다.",
+        "어린이박물관 전시실에는 유모차를 반입할 수 없습니다.",
+        "수유실이 있습니다."
       ]
     },
     {
