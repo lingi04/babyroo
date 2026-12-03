@@ -158,8 +158,10 @@ def execute(args) -> dict:
         print(f"Isolated checkout: {checkout}; baseline main: {baseline_sha}")
         # Invoke code from the checked-out main, not from a developer's dirty tree.
         if recheck:
-            output = run([sys.executable, checkout / "scripts/event_recheck.py", "apply", feeder],
-                         cwd=checkout)
+            command = [sys.executable, checkout / "scripts/event_recheck.py", "apply", feeder]
+            if args.submit:
+                command.append("--require-search")
+            output = run(command, cwd=checkout)
         else:
             output = run([sys.executable, checkout / "refresh_places.py", "--discovery-input", feeder,
                           "--discovery-max-age-days", args.discovery_max_age_days], cwd=checkout)

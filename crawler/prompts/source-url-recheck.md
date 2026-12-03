@@ -11,7 +11,13 @@ from the bootstrap checkout, then run `python3 scripts/event_recheck.py select`
 in that isolated main checkout. The selection includes events with a true or missing flag. If selection is empty, report zero and stop.
 
 Start with each selected event's saved `source_url` and `evidence_urls`.
-Search the web freely for evidence that fills missing or unknown catalog fields.
+If the saved source still leaves any required category unverified, including
+when the URL is absent, inaccessible or ambiguous, perform a web search for
+the same event and edition. Record the actual queries, every result URL reviewed
+(an empty list if none), and the outcome. If a required search could not run or
+its record is missing, stop before submission and report the failure. If a
+completed search finds no verifiable evidence, defer that event and continue
+with the others.
 Open the actual page and verify that it refers to the same event, venue, and
 edition. Prefer official organizer, venue, and booking pages. Leave a field
 blank if the evidence is unclear or conflicting. Save each supporting URL used
@@ -27,6 +33,13 @@ array with exactly one result per event. Every result includes `id`, `source_url
 `ambiguous` if the identity cannot be established, and `incomplete` for a matched
 page without usable evidence. Use `matched` when there is usable evidence,
 including when a correction is supported but required details are incomplete.
+
+Record each required search in the result's `search` object with `queries`
+(a nonempty list of strings), `reviewed_urls` (a list of HTTP(S) URLs), and
+`outcome` (`verified_evidence` or `no_verified_evidence`). For
+`verified_evidence`, include a captured reviewed URL in `supporting_pages`.
+Use `matched` for that result. Python enforces the search record before PR
+submission.
 
 A matched result contains:
 - `page_text`: verbatim captured primary source text up to 100 KiB, when usable. Preserve the context

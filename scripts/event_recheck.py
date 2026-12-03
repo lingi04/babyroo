@@ -70,7 +70,25 @@ def valid_value(field, value):
     )
 
 
-def build_recheck(catalog, baseline, manifest):
+def check_search(result, required):
+    search = result.get("search")
+    if search is None and not required:
+        return None
+    if not isinstance(search, dict):
+        raise ValueError(f"{result['id']}: required web search record is missing")
+    queries = search.get("queries")
+    urls = search.get("reviewed_urls")
+    outcome = search.get("outcome")
+    if (not isinstance(queries, list) or not queries
+            or any(not isinstance(query, str) or not query.strip() for query in queries)
+            or not isinstance(urls, list) or any(not valid_url(url) for url in urls)
+            or outcome not in ("verified_evidence", "no_verified_evidence")
+            or (outcome == "verified_evidence" and not urls)):
+        raise ValueError(f"{result['id']}: required web search was not completed or recorded")
+    return search
+
+
+def build_recheck(catalog, baseline, manifest, *, require_search=False):
     rows = catalog["events"]
     targets = {row["id"]: row for row in selected(rows)}
     results = manifest["results"]
@@ -86,7 +104,10 @@ def build_recheck(catalog, baseline, manifest):
             raise ValueError("saved URL mismatch for " + event_id)
         status = result["status"]
         if status in {"unavailable", "ambiguous", "incomplete"}:
-            outcomes.append({"id": event_id, "source_url": url, "status": status})
+            search = check_search(result, require_search)
+            if search and search["outcome"] == "verified_evidence":
+                raise ValueError(f"{event_id}: verified search evidence requires a matched result")
+            outcomes.append({"id": event_id, "source_url": url, "status": status, "search": search})
             continue
         if status != "matched":
             raise ValueError("invalid matched result for " + event_id)
@@ -124,6 +145,15 @@ def build_recheck(catalog, baseline, manifest):
             else:
                 verified[category] = observation
                 used_urls.add(evidence_url)
+        primary_categories = {category for category, observation in verified.items()
+                              if not isinstance(observation, dict) or observation.get("url", url) == url}
+        search = check_search(result, require_search and primary_categories != COMPLETION)
+        if search and search["outcome"] == "no_verified_evidence":
+            outcomes.append({"id": event_id, "source_url": url, "status": "deferred",
+                             "search": search, "missing": sorted(COMPLETION - primary_categories)})
+            continue
+        if search and not set(result.get("supporting_pages", {})) & set(search["reviewed_urls"]):
+            raise ValueError(f"{event_id}: verified search evidence requires a captured reviewed URL")
         evidence = result["fields"]
         if not isinstance(evidence, dict) or not set(evidence) <= FACT_FIELDS:
             raise ValueError("unsupported recheck fields")
@@ -157,6 +187,11 @@ def build_recheck(catalog, baseline, manifest):
                 rejected.append(field)
         used_urls.update(observation.get("url", url) for field, observation in evidence.items()
                          if field in updates)
+        if search and not used_urls.intersection(search["reviewed_urls"], result.get("supporting_pages", {})):
+            outcomes.append({"id": event_id, "source_url": url, "status": "deferred",
+                             "search": search, "missing": sorted(COMPLETION - set(verified)),
+                             "rejected": rejected})
+            continue
         existing_urls = old.get("evidence_urls", [])
         new_urls = [page_url for page_url in pages
                     if page_url in used_urls and page_url != url and page_url not in existing_urls]
@@ -169,7 +204,7 @@ def build_recheck(catalog, baseline, manifest):
         if fields:
             replacements[event_id] = {**old, **updates}
             changed.append({"id": event_id, "fields": fields})
-        outcomes.append({"id": event_id, "source_url": url, "status": status,
+        outcomes.append({"id": event_id, "source_url": url, "status": status, "search": search,
                          "identity_quote": result.get("identity_quote"), "completion": verified,
                          "supporting_pages": {page_url: capture["identity_quote"]
                                               for page_url, capture in result.get("supporting_pages", {}).items()},
@@ -188,6 +223,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("select", "apply"))
     parser.add_argument("manifest", nargs="?", type=Path)
+    parser.add_argument("--require-search", action="store_true")
     args = parser.parse_args()
     baseline = run(["git", "rev-parse", "HEAD"])
     catalog_path = Path(CATALOG)
@@ -196,7 +232,8 @@ def main():
         print(dump({"baseline": baseline, "events": selected(catalog["events"])}), end="")
         return
     updated, changed, outcomes = build_recheck(
-        catalog, baseline, json.loads(args.manifest.read_text(encoding="utf-8"))
+        catalog, baseline, json.loads(args.manifest.read_text(encoding="utf-8")),
+        require_search=args.require_search,
     )
     if changed:
         directory = Path("data/discovery/reports")

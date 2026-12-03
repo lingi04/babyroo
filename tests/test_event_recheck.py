@@ -86,6 +86,37 @@ class EventRecheckTest(unittest.TestCase):
         sql = generate_sql(self.catalog["events"], [], changed, [])
         self.assertIn('"evidence_urls" || ARRAY[\'https://example.org/booking\']', sql)
 
+    def test_submit_requires_search_for_incomplete_primary_evidence(self):
+        with self.assertRaisesRegex(ValueError, "required web search record"):
+            build_recheck(self.catalog, "baseline", self.manifest, require_search=True)
+        self.result["search"] = {"queries": ["Workshop December 6"], "reviewed_urls": [],
+                                 "outcome": "failed"}
+        with self.assertRaisesRegex(ValueError, "was not completed"):
+            build_recheck(self.catalog, "baseline", self.manifest, require_search=True)
+
+    def test_completed_search_without_evidence_defers_only_that_event(self):
+        no_evidence = {"queries": ["Workshop December 6"], "reviewed_urls": [],
+                       "outcome": "no_verified_evidence"}
+        self.manifest["results"][1]["search"] = no_evidence
+        self.result["search"] = no_evidence
+        self.result["fields"]["price_type"] = {"value": "paid", "quote": "5000 won"}
+        updated, changed, outcomes = build_recheck(
+            self.catalog, "baseline", self.manifest, require_search=True
+        )
+        self.assertEqual(updated, self.catalog)
+        self.assertEqual(changed, [])
+        self.assertEqual(outcomes[0]["status"], "deferred")
+
+        url = "https://example.org/booking"
+        self.result["supporting_pages"] = {
+            url: {"page_text": "Workshop. Admission costs 5000 won.", "identity_quote": "Workshop"}
+        }
+        self.result["fields"]["price_type"]["url"] = url
+        self.result["search"] = {**no_evidence, "reviewed_urls": [url], "outcome": "verified_evidence"}
+        updated, changed, _ = build_recheck(self.catalog, "baseline", self.manifest, require_search=True)
+        self.assertEqual([change["id"] for change in changed], ["one"])
+        self.assertEqual(updated["events"][2], self.catalog["events"][2])
+
     def test_rejects_stale_baseline_and_unmatched_evidence(self):
         with self.assertRaisesRegex(ValueError, "main commit"):
             build_recheck(self.catalog, "other", self.manifest)
