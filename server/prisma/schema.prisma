@@ -162,6 +162,7 @@ model Event {
   visitNotes          String[]  @default([]) @map("visit_notes")
   visitPolicy         Json?     @map("visit_policy")
   sourceUrl           String    @map("source_url")
+  evidenceUrls        String[]  @default([]) @map("evidence_urls")
   lastCheckedAt       DateTime? @map("last_checked_at") @db.Date
   needsRecheck        Boolean   @default(true) @map("needs_recheck")
   publicationStatus   String    @default("draft") @map("publication_status")
