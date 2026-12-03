@@ -65,10 +65,11 @@ A matched result contains:
 - `completion`: object keyed by verified categories, with an exact relevant
   quote per key. Use a string for a quote from the primary source or an
   object with `url` and `quote` for a supporting page. Use `age` for eligibility (including explicit all ages),
-  `price` for charges or free admission, `booking` for reservation requirements
-  and current status when required, `venue` for venue and address, `schedule`
+  `price` for charges or free admission, `booking` for whether a reservation is
+  required, `venue` for venue and address, `schedule`
   for visit times, and `description` for substantive activities. Include a
-  category only if the evidence supports all its applicable facts. Keep each quote
+  category only if the evidence supports all its applicable facts. Skip checking
+  `reservation_status` and omit it from proposed field updates. Keep each quote
   at most 1000 characters. Python validates quotes against their cited pages, derives
   the flag from this coverage, and appends the supporting URLs used by accepted
   field updates or verified completion categories.
