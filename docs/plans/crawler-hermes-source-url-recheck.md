@@ -2,7 +2,7 @@
 
 ## Agreed behavior
 
-Run a separate Hermes job daily at 10:00 Asia/Seoul. Read `server/data/events.json` from remote main and select every existing event whose `needs_recheck` value is the JSON boolean `true`. Skip missing and false flags. Use each selected event's saved `source_url` directly. Generic searches, discovery leads and native collector refreshes are outside the job's scope.
+Run a separate Hermes job daily at 10:00 Asia/Seoul. Read `server/data/events.json` from remote main and select every existing event whose `needs_recheck` flag is missing or is the JSON boolean `true`. Skip false flags. Use each selected event's saved `source_url` directly. Generic searches, discovery leads and native collector refreshes are outside the job's scope.
 
 Compare source-backed facts with the selected event. Apply supported corrections even when some required information remains unresolved. Clear the flag when the required details have been verified, including when clearing it is the sole change. Retain the flag on incomplete checks. An unavailable page, ambiguous event identity or unsupported claim supplies no correction. Open one review PR per changed run. A run with zero eligible records or zero changes ends with a summary.
 

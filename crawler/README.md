@@ -679,8 +679,8 @@ hermes -p babyroo-md cron list
 
 If deployment uses a different profile or bootstrap checkout, use the existing
 profile name and checkout path. Run both jobs under the same OS user and tool HOME
-so submissions use the same lock. The job visits only saved URLs for explicit
-`needs_recheck: true` records. Both jobs check for an open refresh PR as their
+so submissions use the same lock. The job visits saved URLs for events with a true or missing
+`needs_recheck` flag. Both jobs check for an open refresh PR as their
 first operation.
 
 See the [Hermes per-job timezone documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron#per-job-timezone).

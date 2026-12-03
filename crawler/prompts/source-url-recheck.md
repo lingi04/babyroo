@@ -8,7 +8,7 @@ failed-work reports with `[CRON_FAILURE]`.
 Use a fresh external temporary directory for this run. Run
 `python3 scripts/github_repo.py clone --checkout <temporary-directory>/main`
 from the bootstrap checkout, then run `python3 scripts/event_recheck.py select`
-in that isolated main checkout. If selection is empty, report zero and stop.
+in that isolated main checkout. The selection includes events with a true or missing flag. If selection is empty, report zero and stop.
 
 Read only the saved HTTP(S) source URLs of the selected events. Use no discovery
 searches or native collectors. Cache a shared page within the run and verify each

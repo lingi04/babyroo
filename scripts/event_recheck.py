@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select explicitly flagged events and apply evidence-backed recheck results."""
+"""Select events that need rechecking and apply evidence-backed recheck results."""
 import argparse
 import json
 import sys
@@ -28,7 +28,7 @@ def dump(value):
 
 
 def selected(rows):
-    return [row for row in rows if row.get("needs_recheck") is True]
+    return [row for row in rows if row.get("needs_recheck", True) is True]
 
 
 def check_quote(quote, page):

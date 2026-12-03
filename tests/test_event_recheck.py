@@ -18,13 +18,15 @@ class EventRecheckTest(unittest.TestCase):
         self.result = {"id": "one", "source_url": self.event["source_url"], "status": "matched",
                        "page_text": "Workshop. Admission costs 5000 won. Drop in anytime.",
                        "identity_quote": "Workshop", "fields": {}, "completion": {}}
-        self.manifest = {"baseline": "baseline", "results": [self.result]}
+        self.manifest = {"baseline": "baseline", "results": [
+            self.result, {"id": "three", "source_url": self.event["source_url"], "status": "unavailable"},
+        ]}
 
     def build(self):
         return build_recheck(self.catalog, "baseline", self.manifest)
 
-    def test_select_explicit_true(self):
-        self.assertEqual(selected(self.catalog["events"]), [self.event])
+    def test_select_true_and_missing_flags(self):
+        self.assertEqual(selected(self.catalog["events"]), [self.event, self.catalog["events"][2]])
 
     def test_partial_correction_preserves_flag_and_other_rows(self):
         self.result["fields"]["price_type"] = {"value": "paid", "quote": "5000 won"}
