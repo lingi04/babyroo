@@ -41,15 +41,21 @@ Record each required search in the result's `search` object with `queries`
 Use `matched` for that result. Python enforces the search record before PR
 submission.
 
+Save fetched text using tools directly to UTF-8 files under `evidence/` beside
+the manifest. Keep verbatim relevant excerpts with enough context to verify the
+edition and each quote, up to 100 KiB per capture. Reuse the file for a shared
+page. Use scripts to persist tool outputs and assemble the manifest where
+possible. Keep agent output to the facts, short quotes, and compact search logs
+needed for the manifest and final report.
+
 A matched result contains:
-- `page_text`: verbatim captured primary source text up to 100 KiB, when usable. Preserve the context
-  of all quotes.
-- `identity_quote`: exact text from the captured primary page supporting the
-  existing event and edition. Omit both primary capture fields if relying
-  entirely on supporting pages.
+- `page_file`: primary capture path relative to the manifest's `evidence/`
+  directory, such as `primary-001.txt`.
+- `identity_quote`: exact text from that capture supporting the existing event
+  and edition. Omit both primary capture fields if relying entirely on
+  supporting pages.
 - `supporting_pages`: object keyed by the HTTP(S) URL of each supporting page
-  used, with its own verbatim `page_text` (up to 100 KiB) and exact
-  `identity_quote`.
+  used, with its own relative `page_file` and exact `identity_quote`.
 - `fields`: object keyed by mutable catalog field, each with `value` and an exact
   supporting `quote`. For evidence from a supporting page, also include its
   `url` from `supporting_pages`. Use supporting pages to fill missing or

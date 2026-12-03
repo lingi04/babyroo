@@ -51,6 +51,25 @@ def check_page(page):
         raise ValueError("invalid captured page")
 
 
+def captured_text(capture, evidence_root):
+    if "page_file" not in capture:
+        page = capture["page_text"]
+        check_page(page)
+        return page
+    if "page_text" in capture or evidence_root is None:
+        raise ValueError("page_file requires an evidence directory and cannot be combined with page_text")
+    reference = Path(capture["page_file"])
+    root = evidence_root.resolve()
+    path = (root / reference).resolve()
+    if reference.is_absolute() or not path.is_relative_to(root) or not path.is_file():
+        raise ValueError("page_file must be a regular file inside the manifest evidence directory")
+    with path.open("rb") as stream:
+        data = stream.read(100 * 1024 + 1)
+    if len(data) > 100 * 1024:
+        raise ValueError("invalid captured page")
+    return data.decode("utf-8")
+
+
 def valid_value(field, value):
     if field in ENUMS:
         return isinstance(value, str) and value in ENUMS[field]
@@ -88,7 +107,7 @@ def check_search(result, required):
     return search
 
 
-def build_recheck(catalog, baseline, manifest, *, require_search=False):
+def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence_root=None):
     rows = catalog["events"]
     targets = {row["id"]: row for row in selected(rows)}
     results = manifest["results"]
@@ -112,18 +131,16 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False):
         if status != "matched":
             raise ValueError("invalid matched result for " + event_id)
         pages = {}
-        if "page_text" in result:
+        if "page_text" in result or "page_file" in result:
             if not valid_url(url):
                 raise ValueError("invalid primary URL for " + event_id)
-            page = result["page_text"]
-            check_page(page)
+            page = captured_text(result, evidence_root)
             check_quote(result["identity_quote"], page)
             pages[url] = page
         for evidence_url, capture in result.get("supporting_pages", {}).items():
             if not valid_url(evidence_url) or evidence_url in pages:
                 raise ValueError("invalid or duplicate supporting URL")
-            page = capture["page_text"]
-            check_page(page)
+            page = captured_text(capture, evidence_root)
             check_quote(capture["identity_quote"], page)
             pages[evidence_url] = page
         if not pages:
@@ -233,7 +250,7 @@ def main():
         return
     updated, changed, outcomes = build_recheck(
         catalog, baseline, json.loads(args.manifest.read_text(encoding="utf-8")),
-        require_search=args.require_search,
+        require_search=args.require_search, evidence_root=args.manifest.parent / "evidence",
     )
     if changed:
         directory = Path("data/discovery/reports")

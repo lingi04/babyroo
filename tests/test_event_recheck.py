@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -116,6 +117,20 @@ class EventRecheckTest(unittest.TestCase):
         updated, changed, _ = build_recheck(self.catalog, "baseline", self.manifest, require_search=True)
         self.assertEqual([change["id"] for change in changed], ["one"])
         self.assertEqual(updated["events"][2], self.catalog["events"][2])
+
+    def test_file_backed_capture_validates_quotes_and_rejects_escape(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "evidence"
+            root.mkdir()
+            (root / "primary.txt").write_text(self.result.pop("page_text"), encoding="utf-8")
+            self.result["page_file"] = "primary.txt"
+            self.result["fields"]["price_type"] = {"value": "paid", "quote": "5000 won"}
+            updated, _, _ = build_recheck(self.catalog, "baseline", self.manifest, evidence_root=root)
+            self.assertEqual(updated["events"][0]["price_type"], "paid")
+            (root.parent / "outside.txt").write_text("Workshop", encoding="utf-8")
+            self.result["page_file"] = "../outside.txt"
+            with self.assertRaisesRegex(ValueError, "inside the manifest evidence directory"):
+                build_recheck(self.catalog, "baseline", self.manifest, evidence_root=root)
 
     def test_rejects_stale_baseline_and_unmatched_evidence(self):
         with self.assertRaisesRegex(ValueError, "main commit"):
