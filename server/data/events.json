@@ -7441,7 +7441,8 @@
       "evidence_urls": [
         "https://www.sciencecenter.go.kr/csc/",
         "https://jeonsimap.com/venue/%EA%B5%AD%EB%A6%BD%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B3%BC%ED%95%99%EA%B4%80/"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "address": "서울특별시 종로구 세종대로 175 (세종로)",
@@ -7636,7 +7637,8 @@
       "last_checked_at": "2026-11-29",
       "evidence_urls": [
         "https://yongsanculture.or.kr/site/main/performance/FESTIVAL/view/237"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "address": "서울특별시 광진구 능동로 216",
@@ -7668,7 +7670,8 @@
       "csv_sequence": 255,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-11-26"
+      "last_checked_at": "2026-11-26",
+      "needs_recheck": false
     },
     {
       "address": "서울시 종로구 성균관로 91",
