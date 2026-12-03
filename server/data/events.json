@@ -71,7 +71,8 @@
       "source_url": "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13911",
       "last_checked_at": "2026-07-27",
       "created_at": "2026-08-16 03:19:32.845",
-      "updated_at": "2026-08-16 03:19:32.845"
+      "updated_at": "2026-08-16 03:19:32.845",
+      "needs_recheck": false
     },
     {
       "id": "nfm-kids-ce2dc366a355",
@@ -151,7 +152,8 @@
       "updated_at": "2026-09-05 12:08:02.107",
       "evidence_urls": [
         "https://www.dikidiki.co.kr/facility_info.do"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "id": "namu-46cfe0b823d7",
@@ -6728,7 +6730,8 @@
       "evidence_urls": [
         "https://arisu.seoul.go.kr/home/sub?menukey=7533",
         "https://arisu.seoul.go.kr/home/sub?menukey=7531"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "id": "seoul-family-venues-8f6e028cdf48",
@@ -7946,7 +7949,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(저)우주에서 뛰어놀기",
@@ -7981,7 +7985,8 @@
       "csv_sequence": 263,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "needs_recheck": false
     },
     {
       "title": "(저)투어B",
@@ -8016,7 +8021,8 @@
       "csv_sequence": 264,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "needs_recheck": false
     },
     {
       "title": "(유)생명",
@@ -8051,7 +8057,8 @@
       "csv_sequence": 265,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "needs_recheck": false
     },
     {
       "title": "(저탐구)지구탐구",
@@ -8086,7 +8093,8 @@
       "csv_sequence": 266,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "needs_recheck": false
     },
     {
       "title": "(유)자연",
@@ -8121,7 +8129,8 @@
       "csv_sequence": 267,
       "created_at": null,
       "updated_at": null,
-      "last_checked_at": "2026-12-01"
+      "last_checked_at": "2026-12-01",
+      "needs_recheck": false
     },
     {
       "title": "(고)투어",
@@ -8198,7 +8207,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/bbs/newsevent_news_notice/60488"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "[3인가족]가족과 함께하는 달보기",
@@ -8236,7 +8246,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/bbs/newsevent_news_notice/60488"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "[4인가족]가족과 함께하는 달보기",
@@ -8274,7 +8285,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/bbs/newsevent_news_notice/60488"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "【제3강】 2026 노벨화학상 해설",
@@ -8312,7 +8324,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "【생물다양성 증진을 위한 정기강좌】동물 vs 식물",
@@ -8350,7 +8363,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(유)박물관 속 공룡 친구들",
@@ -8388,7 +8402,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(저)투어A",
@@ -8426,7 +8441,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(유)지구",
@@ -8464,7 +8480,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(저탐구)환경탐구",
@@ -8502,7 +8519,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(저탐구)생물탐구",
@@ -8540,7 +8558,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "(고)우주에서 뛰어놀기",
@@ -8578,7 +8597,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/education/tour/list?calYear=2026&calMonth=12"
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "address": "서울특별시 송파구 위례성대로 71",
@@ -8613,7 +8633,8 @@
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
         "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261109140548424901&currentPage=1"
-      ]
+      ],
+      "needs_recheck": false
     }
   ],
   "generated_at": "2026-12-01"
