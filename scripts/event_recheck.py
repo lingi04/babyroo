@@ -22,7 +22,8 @@ from babyroo_crawler.normalize import parse_age_min_months, parse_age_max_months
 DATE_FIELDS = {"starts_at", "ends_at"}
 COMPLETION = {"age", "price", "booking", "venue", "schedule", "description"}
 ENUMS = {"category": CATEGORIES, "price_type": {"free", "paid"},
-         "reservation_status": {"available", "limited", "closed"}}
+         "reservation_status": {"available", "limited", "closed"},
+         "age_year_basis": {"international", "korean_counting", "calendar_year", "unspecified"}}
 
 
 def dump(value):
@@ -166,16 +167,24 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                 used_urls.add(evidence_url)
         primary_categories = {category for category, observation in verified.items()
                               if not isinstance(observation, dict) or observation.get("url", url) == url}
-        search = check_search(result, require_search and primary_categories != COMPLETION)
-        if search and search["outcome"] == "no_verified_evidence":
-            outcomes.append({"id": event_id, "source_url": url, "status": "deferred",
-                             "search": search, "missing": sorted(COMPLETION - primary_categories)})
-            continue
-        if search and not set(result.get("supporting_pages", {})) & set(search["reviewed_urls"]):
-            raise ValueError(f"{event_id}: verified search evidence requires a captured reviewed URL")
         evidence = result["fields"]
         if not isinstance(evidence, dict) or not set(evidence) <= FACT_FIELDS:
             raise ValueError("unsupported recheck fields")
+        age_evidence = verified.get("age", "")
+        age_text = age_evidence["quote"] if isinstance(age_evidence, dict) else age_evidence
+        year_fields = {"age_year_min", "age_year_max", "age_year_basis"}
+        age_quotes = [age_text, *(evidence[key]["quote"] for key in year_fields & evidence.keys())]
+        unspecified_age = old.get("age_year_basis") == "unspecified" or any(
+            parse_eligibility(quote).get("age_year_basis") == "unspecified" for quote in age_quotes
+        )
+        search = check_search(result, require_search and (primary_categories != COMPLETION or unspecified_age))
+        if (search and search["outcome"] == "no_verified_evidence"
+                and (primary_categories != COMPLETION or not unspecified_age)):
+            outcomes.append({"id": event_id, "source_url": url, "status": "deferred",
+                             "search": search, "missing": sorted(COMPLETION - primary_categories)})
+            continue
+        if search and search["outcome"] == "verified_evidence" and not set(result.get("supporting_pages", {})) & set(search["reviewed_urls"]):
+            raise ValueError(f"{event_id}: verified search evidence requires a captured reviewed URL")
         updates = {}
         for field, observation in evidence.items():
             value = observation["value"]
@@ -199,7 +208,8 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                 rejected.append(field)
                 continue
             previous = old.get(field)
-            if evidence_url != url and previous not in (None, "", [], "unknown"):
+            replaces_unspecified_basis = field == "age_year_basis" and previous == "unspecified"
+            if evidence_url != url and previous not in (None, "", [], "unknown") and not replaces_unspecified_basis:
                 rejected.append(field)
                 continue
             if (field in DATE_FIELDS
@@ -213,6 +223,20 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
         for field in sorted(invalid_age_fields({**old, **updates}) & updates.keys()):
             del updates[field]
             rejected.append(field)
+        if updates.keys() & year_fields:
+            merged = {**old, **updates}
+            has_bounds = any(merged.get(field) is not None for field in year_fields - {"age_year_basis"})
+            consistent = has_bounds == (merged.get("age_year_basis") is not None)
+            if consistent:
+                for field in updates.keys() & year_fields:
+                    derived_year = parse_eligibility(evidence[field]["quote"])
+                    if any(derived_year.get(key) != merged.get(key) for key in year_fields):
+                        consistent = False
+                        break
+            if not consistent:
+                for field in sorted(updates.keys() & year_fields):
+                    del updates[field]
+                    rejected.append(field)
         if not any(field in updates and updates[field] is not None
                    for field in AGE_FIELDS - {"age_min_months", "age_max_months"}):
             for field in ("age_min_months", "age_max_months"):
@@ -225,7 +249,7 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                 rejected.append(field)
         used_urls.update(observation.get("url", url) for field, observation in evidence.items()
                          if field in updates)
-        if search and not used_urls.intersection(search["reviewed_urls"], result.get("supporting_pages", {})):
+        if search and search["outcome"] == "verified_evidence" and not used_urls.intersection(search["reviewed_urls"], result.get("supporting_pages", {})):
             outcomes.append({"id": event_id, "source_url": url, "status": "deferred",
                              "search": search, "missing": sorted(COMPLETION - set(verified)),
                              "rejected": rejected})

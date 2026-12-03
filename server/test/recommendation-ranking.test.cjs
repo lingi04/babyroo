@@ -299,21 +299,59 @@ function mockProvider(t, choices, maxCandidates = 20) {
 test('explicit year bounds include the full year and respect birthday transitions', async () => {
   const almostThirteen = child('almost-thirteen', '2013-11-29');
   const output = await ruleBased.recommend(input([
-    event('year-range', { ageYearMax: 12 }),
+    event('year-range', { ageYearMax: 12, ageYearBasis: 'international' }),
     event('month-range', { ageMaxMonths: 144 }),
   ], [almostThirteen]));
   assert.deepEqual(output.map(result => result.eventId), ['year-range']);
   assert.match(output[0].reasons.join(' '), /가능한 날짜는 11월 28일/);
 });
 
-test('grade-only events remain browseable with an age filter but are not top personalized picks', async () => {
+test('grade-only events are browseable and recommended with a caution when grade is unconfirmed', async () => {
   const gradeOnly = event('grade-only', { elemGradeMin: 1, elemGradeMax: 3 });
-  const combined = event('combined', { elemGradeMin: 1, elemGradeMax: 3, ageYearMin: 2 });
+  const combined = event('combined', { elemGradeMin: 1, elemGradeMax: 3, ageYearMin: 2, ageYearBasis: 'international' });
   const index = new EventsQueryService({ list: async () => [gradeOnly, combined] });
   const { events: listed } = await index.list({ childAgeMonths: '24' });
   assert.deepEqual(listed.map(row => row.id), ['grade-only', 'combined']);
   const output = await ruleBased.recommend(input([gradeOnly, combined], [senior]));
-  assert.deepEqual(output.map(result => result.eventId), ['combined']);
+  assert.deepEqual(output.map(result => result.eventId).sort(), ['combined', 'grade-only']);
   assert.match(output[0].caution, /초등학교 1~3학년/);
   assert.doesNotMatch(output[0].reasons.join(' '), /연령 조건을 충족/);
+});
+
+test('counting and calendar-year recommendations change on January 1 in Seoul', async () => {
+  const bornInDecember = child('december', '2019-12-20');
+  const range = { startsAt: '2026-12-31', endsAt: '2027-01-02', ageYearMin: 8, ageYearMax: 8 };
+  const output = await ruleBased.recommend({
+    ...input([
+      event('counting', { ...range, ageYearBasis: 'korean_counting' }),
+      event('calendar', { ...range, ageYearBasis: 'calendar_year' }),
+      event('uncertain', { ...range, ageYearBasis: 'unspecified' }),
+      event('excluded', { ...range, ageYearBasis: 'unspecified', ageMinMonths: 120 }),
+    ], [bornInDecember], { resolvedVisitRange: { start: range.startsAt, end: range.endsAt } }),
+    requestedAt: '2026-12-30T15:00:00Z',
+  });
+  const byId = Object.fromEntries(output.map(result => [result.eventId, result]));
+  assert.match(byId.counting.reasons.join(' '), /가능한 날짜는 12월 31일/);
+  assert.match(byId.calendar.reasons.join(' '), /가능한 날짜는 1월 1일~1월 2일/);
+  assert.match(byId.uncertain.caution, /나이 기준 확인 필요/);
+  assert.doesNotMatch(byId.uncertain.reasons.join(' '), /연령 조건을 충족/);
+  assert.equal(byId.excluded, undefined);
+});
+
+test('an elementary grade confirms a match only in its saved school year', async () => {
+  const firstGrader = { ...child('first', '2019-12-20'), schoolStatus: 'elementary', elemGrade: 1, schoolYear: 2026 };
+  const gradeOne = { elemGradeMin: 1, elemGradeMax: 1, startsAt: '2027-02-28', endsAt: '2027-03-02' };
+  const rec = (selectedChild, start) => ruleBased.recommend({
+    ...input([event('grade-one', gradeOne)], [selectedChild], { resolvedVisitRange: { start, end: '2027-03-02' } }),
+    requestedAt: '2027-02-27T15:00:00Z',
+  });
+  const [confirmed] = await rec(firstGrader, '2027-02-28');
+  assert.match(confirmed.reasons.join(' '), /학년 조건을 충족/);
+  assert.doesNotMatch(confirmed.caution ?? '', /참여 학년/);
+  const [stale] = await rec(firstGrader, '2027-03-01');
+  assert.match(stale.caution, /참여 학년/);
+  assert.doesNotMatch(stale.reasons.join(' '), /학년 조건을 충족/);
+  const [afterMismatch] = await rec({ ...firstGrader, elemGrade: 2 }, '2027-02-28');
+  assert.match(afterMismatch.caution, /참여 학년/);
+  assert.doesNotMatch(afterMismatch.reasons.join(' '), /학년 조건을 충족/);
 });

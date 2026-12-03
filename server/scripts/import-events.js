@@ -73,6 +73,13 @@ function structuredEligibility(event) {
       throw new Error(`Event ${event.id} has reversed eligibility bounds: ${sourceMin}, ${sourceMax}`);
     }
   }
+  if (Object.hasOwn(event, 'age_year_basis')) {
+    const basis = event.age_year_basis;
+    if (basis !== null && !['international', 'korean_counting', 'calendar_year', 'unspecified'].includes(basis)) {
+      throw new Error(`Event ${event.id} has invalid age_year_basis`);
+    }
+    eligibility.ageYearBasis = basis;
+  }
   return eligibility;
 }
 
@@ -125,7 +132,7 @@ async function main() {
     throw new Error('Expected a nonempty event catalog with a matching count.');
   }
   const events = payload.events;
-  // Validate the entire input before the first write. This is not a DB transaction.
+  // Validate the entire input, including its merged eligibility, before the first write.
   const ids = new Set();
   const sequences = new Set();
   const identities = new Set();
@@ -151,6 +158,29 @@ async function main() {
     if (identity) identities.add(identity);
     return data;
   });
+
+  const eligibilityKeys = ['ageYearMin', 'ageYearMax', 'ageYearBasis', 'elemGradeMin', 'elemGradeMax'];
+  const changedEligibility = rows.filter(row => eligibilityKeys.some(key => Object.hasOwn(row, key)));
+  const saved = changedEligibility.length ? await prisma.event.findMany({
+    where: { id: { in: changedEligibility.map(row => row.id) } },
+    select: { id: true, ageYearMin: true, ageYearMax: true, ageYearBasis: true, elemGradeMin: true, elemGradeMax: true },
+  }) : [];
+  const savedById = new Map(saved.map(row => [row.id, row]));
+  for (const data of changedEligibility) {
+    const merged = { ...savedById.get(data.id), ...data };
+    const hasYearBounds = merged.ageYearMin != null || merged.ageYearMax != null;
+    if (!Object.hasOwn(data, 'ageYearBasis') && hasYearBounds && merged.ageYearBasis == null) {
+      data.ageYearBasis = merged.ageYearBasis = 'unspecified';
+    }
+    if (!Object.hasOwn(data, 'ageYearBasis') && !hasYearBounds && merged.ageYearBasis != null) {
+      data.ageYearBasis = merged.ageYearBasis = null;
+    }
+    if (hasYearBounds !== (merged.ageYearBasis != null) ||
+        (merged.ageYearMin != null && merged.ageYearMax != null && merged.ageYearMin > merged.ageYearMax) ||
+        (merged.elemGradeMin != null && merged.elemGradeMax != null && merged.elemGradeMin > merged.elemGradeMax)) {
+      throw new Error(`Event ${data.id} has inconsistent eligibility fields`);
+    }
+  }
 
   for (const data of rows) {
     await prisma.event.upsert({

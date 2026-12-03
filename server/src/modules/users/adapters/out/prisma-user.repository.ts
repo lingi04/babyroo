@@ -90,6 +90,9 @@ export class PrismaUserRepository implements UserRepositoryPort {
         nickname: input.nickname,
         birthDate: input.birthDate,
         gender: input.gender ?? 'unknown',
+        schoolStatus: input.schoolStatus,
+        elemGrade: input.elemGrade,
+        schoolYear: input.schoolYear,
       },
     });
 
@@ -120,6 +123,9 @@ export class PrismaUserRepository implements UserRepositoryPort {
       data: {
         birthDate: input.birthDate,
         gender: input.gender,
+        schoolStatus: input.schoolStatus,
+        elemGrade: input.elemGrade,
+        schoolYear: input.schoolYear,
         nickname: input.nickname,
       },
     });
@@ -191,11 +197,17 @@ export class PrismaUserRepository implements UserRepositoryPort {
     nickname: string;
     birthDate: string;
     gender: string;
+    schoolStatus: string | null;
+    elemGrade: number | null;
+    schoolYear: number | null;
   }): Child {
     return {
       id: child.id,
       nickname: child.nickname,
       birthDate: child.birthDate,
+      schoolStatus: child.schoolStatus as Child['schoolStatus'],
+      elemGrade: child.elemGrade,
+      schoolYear: child.schoolYear,
       gender:
         child.gender === 'female' || child.gender === 'male'
           ? child.gender

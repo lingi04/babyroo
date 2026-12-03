@@ -122,6 +122,9 @@ model Child {
   nickname  String
   birthDate String
   gender    String   @default("unknown")
+  schoolStatus String? @map("school_status")
+  elemGrade Int? @map("elem_grade")
+  schoolYear Int? @map("school_year")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -150,6 +153,7 @@ model Event {
   ageMaxMonths        Int?      @map("age_max_months")
   ageYearMin        Int?      @map("age_year_min")
   ageYearMax        Int?      @map("age_year_max")
+  ageYearBasis      String?   @map("age_year_basis")
   elemGradeMin        Int?      @map("elem_grade_min")
   elemGradeMax        Int?      @map("elem_grade_max")
   indoor              Boolean?

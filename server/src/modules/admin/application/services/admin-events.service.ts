@@ -40,6 +40,7 @@ export type AdminEventMutationInput = Partial<{
   ageMaxMonths: number | null;
   ageYearMin: number | null;
   ageYearMax: number | null;
+  ageYearBasis?: string | null;
   elemGradeMin: number | null;
   elemGradeMax: number | null;
   indoor: boolean | null;
@@ -77,6 +78,7 @@ type NormalizedAdminEventInput = Partial<{
   ageMaxMonths: number | null;
   ageYearMin: number | null;
   ageYearMax: number | null;
+  ageYearBasis?: string | null;
   elemGradeMin: number | null;
   elemGradeMax: number | null;
   indoor: boolean | null;
@@ -147,6 +149,7 @@ export class AdminEventsService {
 
   async create(adminUserId: string, input: AdminEventMutationInput) {
     const normalized = this.normalizeInput(input);
+    this.resolveAgeBasis(normalized, normalized);
     this.validateDraft(this.toValidationInput(normalized));
     const now = new Date();
     const title = normalized.title;
@@ -178,6 +181,8 @@ export class AdminEventsService {
       Object.entries(this.toValidationInput(normalized)).filter(([, value]) => value !== undefined),
     );
     const merged = { ...this.toResponse(existing), ...supplied };
+    this.resolveAgeBasis(normalized, merged);
+    if (normalized.ageYearBasis !== undefined) merged.ageYearBasis = normalized.ageYearBasis;
     this.validateDraft(merged);
     this.validatePublishIfNeeded(merged);
 
@@ -293,6 +298,7 @@ export class AdminEventsService {
       ageMaxMonths: this.optionalNumberValue(input.ageMaxMonths),
       ageYearMin: input.ageYearMin,
       ageYearMax: input.ageYearMax,
+      ageYearBasis: input.ageYearBasis,
       elemGradeMin: input.elemGradeMin,
       elemGradeMax: input.elemGradeMax,
       indoor: this.optionalBooleanValue(input.indoor),
@@ -340,6 +346,7 @@ export class AdminEventsService {
       ageMaxMonths: input.ageMaxMonths,
       ageYearMin: input.ageYearMin,
       ageYearMax: input.ageYearMax,
+      ageYearBasis: input.ageYearBasis,
       elemGradeMin: input.elemGradeMin,
       elemGradeMax: input.elemGradeMax,
       indoor: input.indoor,
@@ -378,6 +385,7 @@ export class AdminEventsService {
       ageMaxMonths: input.ageMaxMonths,
       ageYearMin: input.ageYearMin,
       ageYearMax: input.ageYearMax,
+      ageYearBasis: input.ageYearBasis,
       elemGradeMin: input.elemGradeMin,
       elemGradeMax: input.elemGradeMax,
       indoor: input.indoor,
@@ -449,6 +457,19 @@ export class AdminEventsService {
     }
   }
 
+  private resolveAgeBasis(input: NormalizedAdminEventInput, merged: {
+    ageYearMin?: number | null; ageYearMax?: number | null; ageYearBasis?: string | null;
+  }) {
+    const hasBounds = merged.ageYearMin != null || merged.ageYearMax != null;
+    if (!hasBounds && input.ageYearBasis === undefined &&
+        (input.ageYearMin === null || input.ageYearMax === null)) {
+      input.ageYearBasis = null;
+    }
+    if (hasBounds && input.ageYearBasis === undefined && merged.ageYearBasis == null) {
+      input.ageYearBasis = 'unspecified';
+    }
+  }
+
   private validateShared(
     event: Partial<ReturnType<AdminEventsService['toResponse']>>,
     errors: Record<string, string>,
@@ -469,6 +490,11 @@ export class AdminEventsService {
       if (min != null && max != null && min > max) {
         errors[maxKey] = '최대값은 최소값보다 작을 수 없습니다.';
       }
+    }
+    const hasYearBounds = event.ageYearMin != null || event.ageYearMax != null;
+    if (hasYearBounds !== (event.ageYearBasis != null) ||
+        (event.ageYearBasis != null && !['international', 'korean_counting', 'calendar_year', 'unspecified'].includes(event.ageYearBasis))) {
+      errors.ageYearBasis = '나이 범위와 나이 기준을 함께 입력해 주세요.';
     }
     if (event.publicationStatus && !this.includes(PUBLICATION_STATUSES, event.publicationStatus)) {
       errors.publicationStatus = '공개 상태 값이 올바르지 않습니다.';
@@ -538,6 +564,7 @@ export class AdminEventsService {
       ageMaxMonths: event.ageMaxMonths,
       ageYearMin: event.ageYearMin,
       ageYearMax: event.ageYearMax,
+      ageYearBasis: event.ageYearBasis,
       elemGradeMin: event.elemGradeMin,
       elemGradeMax: event.elemGradeMax,
       indoor: event.indoor,

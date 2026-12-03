@@ -61,6 +61,9 @@ function normalizeChild(child: Child & { ageMonths?: number }): Child {
     nickname: child.nickname,
     birthDate: birthDateFromAgeMonths(child.ageMonths ?? 0),
     gender: child.gender,
+    schoolStatus: child.schoolStatus,
+    elemGrade: child.elemGrade,
+    schoolYear: child.schoolYear,
   };
 }
 
@@ -76,4 +79,12 @@ function birthDateFromAgeMonths(ageMonths: number) {
   const day = String(birthDate.getDate()).padStart(2, '0');
 
   return `${year}-${month}-${day}`;
+}
+
+export async function schoolConfirmationDismissed(userId: string, schoolYear: number): Promise<boolean> {
+  return (await AsyncStorage.getItem(`@babyroo/school-confirmation/${userId}`)) === String(schoolYear);
+}
+
+export async function dismissSchoolConfirmation(userId: string, schoolYear: number): Promise<void> {
+  await AsyncStorage.setItem(`@babyroo/school-confirmation/${userId}`, String(schoolYear));
 }

@@ -95,8 +95,15 @@ export function EventForm({
         <div className="form-grid three">
           <NumberField label="최소 월령" value={event.ageMinMonths} error={errors.ageMinMonths} onChange={value => setField('ageMinMonths', value)} />
           <NumberField label="최대 월령" value={event.ageMaxMonths} error={errors.ageMaxMonths} onChange={value => setField('ageMaxMonths', value)} />
-          <NumberField label="최소 만 나이" value={event.ageYearMin ?? null} error={errors.ageYearMin} onChange={value => setField('ageYearMin', value)} />
-          <NumberField label="최대 만 나이" value={event.ageYearMax ?? null} error={errors.ageYearMax} onChange={value => setField('ageYearMax', value)} />
+          <NumberField label="최소 나이" value={event.ageYearMin ?? null} error={errors.ageYearMin} onChange={value => setField('ageYearMin', value)} />
+          <NumberField label="최대 나이" value={event.ageYearMax ?? null} error={errors.ageYearMax} onChange={value => setField('ageYearMax', value)} />
+          <SelectField label="나이 기준" value={event.ageYearBasis ?? ''} error={errors.ageYearBasis} onChange={value => setField('ageYearBasis', value || null)}>
+            <option value="">선택</option>
+            <option value="international">만 나이</option>
+            <option value="korean_counting">세는나이</option>
+            <option value="calendar_year">연 나이</option>
+            <option value="unspecified">기준 불명</option>
+          </SelectField>
           <NumberField label="최소 초등 학년" value={event.elemGradeMin ?? null} error={errors.elemGradeMin} onChange={value => setField('elemGradeMin', value)} />
           <NumberField label="최대 초등 학년" value={event.elemGradeMax ?? null} error={errors.elemGradeMax} onChange={value => setField('elemGradeMax', value)} />
           <TriStateField label="실내" value={event.indoor} onChange={value => setField('indoor', value)} />

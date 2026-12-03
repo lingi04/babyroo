@@ -63,12 +63,20 @@ A matched result contains:
   primary source. Use existing catalog types and enums. Review
   dependent fields together, such as both endpoints of a corrected date range.
 - For age, preserve the source unit. Use `age_min_months` and `age_max_months`
-  for explicit months, `age_year_min` and `age_year_max` for explicit 만 나이,
+  for explicit months, and `age_year_min` and `age_year_max` for source-stated
+  whole years. Include `age_year_basis` as `international` for 만 나이,
+  `korean_counting` for 세는나이, `calendar_year` for 연 나이, or
+  `unspecified` for bare ages such as 8세. Store inclusive bounds, converting
+  미만/초과 within the stated unit. Quote the full restriction including any
+  qualifier,
   and `elem_grade_min` and `elem_grade_max` for elementary grades. Use grades
   1–6 for 초등학생. Quote the entire restriction. Put ambiguous age wording
   or alternatives in the summary. To replace a known inferred month value,
   cite the primary source for both the new bound and the old field's null
   value.
+- If the organizer does not identify the basis, search for clarification.
+  If the search cannot establish it, record the search and store `unspecified`.
+  A verified bare age can satisfy age completion when the other checks pass.
 - `completion`: object keyed by verified categories, with an exact relevant
   quote per key. Use a string for a quote from the primary source or an
   object with `url` and `quote` for a supporting page. Use `age` for eligibility (including explicit all ages),

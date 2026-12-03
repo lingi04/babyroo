@@ -1,6 +1,14 @@
 export type ChildGender = 'female' | 'male' | 'unknown';
 
-export type Child = {
+export type SchoolStatus = 'pre_elementary' | 'elementary' | 'post_elementary' | 'other';
+
+export type ChildSchool = {
+  schoolStatus?: SchoolStatus | null;
+  elemGrade?: number | null;
+  schoolYear?: number | null;
+};
+
+export type Child = ChildSchool & {
   id: string;
   nickname: string;
   birthDate: string;
@@ -40,7 +48,7 @@ export type UpdateUserProfileInput = Partial<
   Pick<User, 'displayName' | 'homeRegion' | 'homeAddress' | 'preferredLocalities' | 'activeChildIds'>
 >;
 
-export type CreateChildInput = {
+export type CreateChildInput = ChildSchool & {
   nickname: string;
   birthDate: string;
   gender?: ChildGender;

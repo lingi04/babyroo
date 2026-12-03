@@ -1,3 +1,4 @@
+import { ageEligibilityOn, hasNumericAge, hasYearBounds } from '../../events/domain/event-age';
 import { eventAgeBounds, type BabyrooEvent } from '../../events/domain/event.entity';
 import type { Child } from '../../users/domain/user.entity';
 import type { RecommendationEngineInput } from '../application/ports/out/recommendation-engine.port';
@@ -13,6 +14,8 @@ type Attendance = {
   start: string;
   end: string;
   ageLimited: boolean;
+  unknownAge?: boolean;
+  unknownGrade?: boolean;
 };
 
 type SelectedChild = { label: string; child: Child };
@@ -76,29 +79,30 @@ export function rankRecommendations(input: RecommendationEngineInput): Recommend
       continue;
     }
 
-    const eligible = selected.flatMap(child => {
-      const attendance = ageInterval(event, child.child.birthDate, calendar, closedWeekdays);
-      return attendance ? [{ ranked, children: [child], attendance }] : [];
-    });
+    const eligible = selected.map(child => ({
+      child,
+      intervals: attendanceIntervals(event, child.child, calendar, closedWeekdays),
+    })).filter(({ intervals }) => intervals.length);
     if (eligible.length === ids.length) {
-      const common = eligible.reduce<VisitDateRange>((range, { attendance }) => ({
-        start: attendance.start > range.start ? attendance.start : range.start,
-        end: attendance.end < range.end ? attendance.end : range.end,
-      }), calendar);
-      if (common.start <= common.end) {
-        shared.push({
-          ranked,
-          children: selected,
-          attendance: {
-            ...common,
-            ageLimited: common.start !== calendar.start || common.end !== calendar.end,
-          },
-        });
+      const common = eligible.reduce<Attendance[]>((ranges, { intervals }) =>
+        ranges.flatMap(left => intervals.flatMap(right => {
+          const start = left.start > right.start ? left.start : right.start;
+          const end = left.end < right.end ? left.end : right.end;
+          const open = openInterval({ start, end }, closedWeekdays);
+          return open ? [{
+            ...open,
+            ageLimited: open.start !== calendar.start || open.end !== calendar.end,
+            unknownAge: left.unknownAge || right.unknownAge,
+            unknownGrade: left.unknownGrade || right.unknownGrade,
+          }] : [];
+        })), [{ ...calendar, ageLimited: false }]);
+      if (common.length) {
+        shared.push({ ranked, children: selected, attendance: common[0] });
         continue;
       }
     }
-    for (const option of eligible) {
-      individual.get(option.children[0].label)!.push(option);
+    for (const { child, intervals } of eligible) {
+      individual.get(child.label)!.push({ ranked, children: [child], attendance: intervals[0] });
     }
   }
 
@@ -122,26 +126,51 @@ function openInterval(
   return start <= end ? { start, end } : undefined;
 }
 
-function ageInterval(
-  event: BabyrooEvent,
-  birthDate: string,
-  calendar: VisitDateRange,
-  closedWeekdays: Set<number>,
-): Attendance | undefined {
+function attendanceIntervals(
+  event: BabyrooEvent, child: Child, calendar: VisitDateRange, closedWeekdays: Set<number>,
+): Attendance[] {
+  const hasGrade = event.elemGradeMin != null || event.elemGradeMax != null;
+  if (!hasNumericAge(event) && !hasGrade) return [];
   const { min, max } = eventAgeBounds(event);
-  if (min != null && max != null && min > max) return undefined;
-  if (min === undefined && max === undefined) return undefined;
-  if ((min !== undefined && (!Number.isSafeInteger(min) || min < 0)) ||
-      (max !== undefined && (!Number.isSafeInteger(max) || max < 0))) return undefined;
-  if ((min !== undefined && completedMonths(birthDate, calendar.end) < min) ||
-      (max !== undefined && completedMonths(birthDate, calendar.start) > max)) return undefined;
-
-  const start = min !== undefined && completedMonths(birthDate, calendar.start) < min
-    ? ageThresholdDate(birthDate, min) : calendar.start;
-  const end = max !== undefined && completedMonths(birthDate, calendar.end) > max
-    ? addDays(ageThresholdDate(birthDate, max + 1), -1) : calendar.end;
-  const open = openInterval({ start, end }, closedWeekdays);
-  return open && { ...open, ageLimited: open.start !== calendar.start || open.end !== calendar.end };
+  if (min != null && max != null && min > max) return [];
+  const boundaries = new Set([calendar.start]);
+  const addBoundary = (day: string) => {
+    if (day > calendar.start && day <= calendar.end) boundaries.add(day);
+  };
+  const span = completedMonths(child.birthDate, calendar.end);
+  for (const limit of [min, max == null ? undefined : max + 1]) {
+    if (limit != null && limit <= span) addBoundary(ageThresholdDate(child.birthDate, limit));
+  }
+  if (event.ageYearBasis === 'calendar_year' || event.ageYearBasis === 'korean_counting') {
+    const origin = Number(child.birthDate.slice(0, 4)) - Number(event.ageYearBasis === 'korean_counting');
+    for (const limit of [event.ageYearMin, event.ageYearMax == null ? undefined : event.ageYearMax + 1]) {
+      if (limit != null && origin + limit <= 9999) addBoundary(String(origin + limit).padStart(4, '0') + '-01-01');
+    }
+  }
+  const schoolStart = child.schoolYear == null ? undefined : String(child.schoolYear) + '-03-01';
+  const schoolEnd = child.schoolYear == null ? undefined : String(child.schoolYear + 1) + '-03-01';
+  if (hasGrade && schoolStart && schoolEnd) {
+    addBoundary(schoolStart);
+    addBoundary(schoolEnd);
+  }
+  const starts = [...boundaries].sort();
+  return starts.flatMap((start, index) => {
+    const age = ageEligibilityOn(event, child.birthDate, start);
+    if (age === 'mismatch') return [];
+    const schoolKnown = hasGrade && schoolStart != null && schoolEnd != null &&
+      start >= schoolStart && start < schoolEnd;
+    const knownGrade = schoolKnown && child.schoolStatus === 'elementary' ? child.elemGrade : null;
+    if ((schoolKnown && (child.schoolStatus === 'pre_elementary' || child.schoolStatus === 'post_elementary')) ||
+        (knownGrade != null && (knownGrade < (event.elemGradeMin ?? 1) || knownGrade > (event.elemGradeMax ?? 6)))) {
+      return [];
+    }
+    const end = index + 1 < starts.length ? addDays(starts[index + 1], -1) : calendar.end;
+    const open = openInterval({ start, end }, closedWeekdays);
+    return open ? [{
+      ...open, ageLimited: open.start !== calendar.start || open.end !== calendar.end,
+      unknownAge: age === 'unknown', unknownGrade: hasGrade && knownGrade == null,
+    }] : [];
+  });
 }
 
 function compareOptions(a: RecommendationOption, b: RecommendationOption) {
@@ -180,14 +209,18 @@ export function renderRecommendationResults(picks: RecommendationPick[]): Recomm
     if (reasons.length === 0) reasons.push(facts.facts.published);
 
     const cautions = [];
-    if (event.elemGradeMin != null || event.elemGradeMax != null) {
+    if (group.some(({ option }) => option.attendance.unknownGrade || option.children.length === 0) &&
+        (event.elemGradeMin != null || event.elemGradeMax != null)) {
       const min = event.elemGradeMin ?? 1;
       const max = event.elemGradeMax ?? 6;
       const grade = min === 1 && max === 6 ? '초등학생' :
         min === max ? `초등학교 ${min}학년` : `초등학교 ${min}~${max}학년`;
       cautions.push(`${grade} 대상이에요. 참여 학년을 확인해 주세요.`);
     }
-    if (attendanceReasons.length === 0) cautions.push('아이의 참여 가능 연령을 확인해 주세요.');
+    if (hasYearBounds(event) && (!event.ageYearBasis || event.ageYearBasis === 'unspecified')) {
+      cautions.push('나이 기준 확인 필요. 신청 전 주최 측에 참여 가능 여부를 확인해 주세요.');
+    }
+    if (attendanceReasons.length === 0 && cautions.length === 0) cautions.push('아이의 참여 가능 연령을 확인해 주세요.');
     if (closedWeekdays.size > 0) {
       const days = [...closedWeekdays].map(day => ['일', '월', '화', '수', '목', '금', '토'][day] + '요일');
       cautions.push('매주 ' + days.join(', ') + '은 운영하지 않는다고 안내돼 있어요.');
@@ -202,15 +235,17 @@ export function renderRecommendationResults(picks: RecommendationPick[]): Recomm
 function attendanceReason({ attendance, children, ranked }: RecommendationOption): string[] {
   if (children.length === 0) return [];
   const { start, end, ageLimited } = attendance;
+  const dates = start === end ? koreanDate(start) : koreanDate(start) + '~' + koreanDate(end);
+  if (attendance.unknownAge || attendance.unknownGrade) {
+    return ageLimited ? [`참여 조건을 확인한 뒤 ${dates}에 방문해 보세요.`] : [];
+  }
   const namesAndAges = children.map(({ child }) =>
     child.nickname + '(' + completedMonths(child.birthDate, start) + '개월)',
   );
   const eligibleChildren = namesAndAges.join(', ') + (children.length > 1 ? ' 모두' : '도');
-  const unconfirmedGrade = ranked.event.elemGradeMin != null || ranked.event.elemGradeMax != null;
   const visit = koreanDate(start) + ' 기준으로 ' + eligibleChildren +
-    (unconfirmedGrade ? ' 명시된 나이 범위에 들어요.' : ' 연령 조건을 충족해요.');
+    (hasNumericAge(ranked.event) ? ' 연령 조건을 충족해요.' : ' 학년 조건을 충족해요.');
   if (!ageLimited) return [visit];
-  const dates = start === end ? koreanDate(start) : koreanDate(start) + '~' + koreanDate(end);
   return [visit + ' 연령 기준으로 가능한 날짜는 ' + dates + '이에요.'];
 }
 

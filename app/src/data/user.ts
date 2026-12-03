@@ -1,6 +1,14 @@
 export type ChildGender = 'female' | 'male' | 'unknown';
 
-export type Child = {
+export type SchoolStatus = 'pre_elementary' | 'elementary' | 'post_elementary' | 'other';
+
+export type ChildSchool = {
+  schoolStatus?: SchoolStatus | null;
+  elemGrade?: number | null;
+  schoolYear?: number | null;
+};
+
+export type Child = ChildSchool & {
   id: string;
   nickname: string;
   birthDate: string;
@@ -64,4 +72,8 @@ export function getSelectedChildren(user: User) {
   );
 
   return selectedChildren.length > 0 ? selectedChildren : user.children;
+}
+
+export function schoolYearForDate(day: string): number {
+  return Number(day.slice(0, 4)) - Number(day.slice(5, 7) < '03');
 }

@@ -43,6 +43,7 @@ type BabyrooApiEvent = {
   ageMaxMonths?: number;
   ageYearMin?: number;
   ageYearMax?: number;
+  ageYearBasis?: 'international' | 'korean_counting' | 'calendar_year' | 'unspecified' | null;
   elemGradeMin?: number;
   elemGradeMax?: number;
   indoor?: boolean;
@@ -120,6 +121,7 @@ export type BabyrooEventListQuery = Partial<{
   startsBefore: string;
   endsAfter: string;
   childAgeMonths: number;
+  childBirthDate: string;
   priceType: BabyrooEvent['priceType'];
   indoor: boolean;
   reservationRequired: boolean;
@@ -150,7 +152,7 @@ export async function listEventsFromBabyrooApi(
     ...query,
   });
   console.warn(
-    `[Babyroo API] listEventsFromBabyrooApi called: ${BABYROO_API_BASE_URL}/events?${queryString}`,
+    `[Babyroo API] listEventsFromBabyrooApi called: ${BABYROO_API_BASE_URL}/events`,
   );
   const response = await getJson<BabyrooApiEventListResponse>({
     path: `/events?${queryString}`,
@@ -180,7 +182,7 @@ export async function getEventFromBabyrooApi(
   id: string,
 ): Promise<BabyrooEvent> {
   const event = await getJson<BabyrooApiEvent>({
-    path: `/events/${encodeURIComponent(id)}`,
+    path: `/events/${encodeURIComponent(id)}?eligibilityVersion=2`,
   });
 
   return {
@@ -322,7 +324,7 @@ export async function verifyGooglePlayPurchaseInBabyrooApi({
 }
 
 function eventListQueryString(query: BabyrooEventListQuery) {
-  const params = new URLSearchParams();
+  const params = new URLSearchParams({ eligibilityVersion: '2' });
 
   Object.entries(query).forEach(([key, value]) => {
     if (value === undefined || value === null || value === '') {
@@ -446,7 +448,7 @@ async function requestJson<T>({
   } catch (error) {
     if (isAbortError(error)) {
       throw new Error(
-        `Babyroo API request timed out after ${timeoutMs}ms: ${BABYROO_API_BASE_URL}${path}`,
+        `Babyroo API request timed out after ${timeoutMs}ms: ${BABYROO_API_BASE_URL}${path.split('?')[0]}`,
       );
     }
 

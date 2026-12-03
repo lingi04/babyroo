@@ -71,6 +71,9 @@ export class InMemoryUserRepository implements UserRepositoryPort {
       nickname: input.nickname,
       birthDate: input.birthDate,
       gender: input.gender ?? 'unknown',
+      schoolStatus: input.schoolStatus,
+      elemGrade: input.elemGrade,
+      schoolYear: input.schoolYear,
     };
     const updated: User = {
       ...user,

@@ -29,11 +29,16 @@ class NormalizeTest(unittest.TestCase):
             ("초등학교 1학년", {"elem_grade_min": 1, "elem_grade_max": 1}),
             ("초등학생 자녀 동반 가족", {"elem_grade_min": 1, "elem_grade_max": 6}),
             ("초등학생 미만", {}),
-            ("만 7세 이상 만 12세 이하", {"age_year_min": 7, "age_year_max": 12}),
-            ("만 7세부터 만 12세까지", {"age_year_min": 7, "age_year_max": 12}),
-            ("2020/01/01 (만 7세 이상)", {"age_year_min": 7}),
+            ("만 7세 이상 만 12세 이하", {"age_year_min": 7, "age_year_max": 12, "age_year_basis": "international"}),
+            ("만 7세부터 만 12세까지", {"age_year_min": 7, "age_year_max": 12, "age_year_basis": "international"}),
+            ("2020/01/01 (만 7세 이상)", {"age_year_min": 7, "age_year_basis": "international"}),
             ("초등학교 7학년", {}),
             ("만 12세~만 7세", {}),
+            ("36개월~만 8세 미만", {"age_min_months": 36, "age_year_max": 7, "age_year_basis": "international"}),
+            ("세는나이 8세", {"age_year_min": 8, "age_year_max": 8, "age_year_basis": "korean_counting"}),
+            ("8세와 9세", {}),
+            ("8세 이상 및 만 12세 이하", {}),
+            ("연 나이 8세 초과", {"age_year_min": 9, "age_year_basis": "calendar_year"}),
             ("24개월 이상", {"age_min_months": 24}),
             ("만 7세 또는 초등학교 2학년", {}),
         ]:
@@ -220,7 +225,7 @@ class NormalizeTest(unittest.TestCase):
             }
         )
 
-        self.assertIsNone(year_range.age_year_min)
+        self.assertEqual((year_range.age_year_min, year_range.age_year_max, year_range.age_year_basis), (6, 10, "unspecified"))
         self.assertIn("6세~10세", year_range.summary)
         self.assertEqual((elementary_range.elem_grade_min, elementary_range.elem_grade_max), (1, 2))
         self.assertIsNone(preschool.age_min_months)

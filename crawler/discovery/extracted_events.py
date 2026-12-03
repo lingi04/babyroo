@@ -151,6 +151,16 @@ def validate_proposal(proposal, bundle):
             reasons.append("unsupported_tag_derivation")
     for key in sorted(invalid_age_fields(defaults)):
         reasons.append("invalid_age_bound:" + key)
+    year_fields = ("age_year_min", "age_year_max")
+    if any(defaults[key] is not None for key in year_fields):
+        age_quotes = [parse_eligibility(evidence[key]["quote"]) for key in year_fields if key in evidence]
+        bases = {quote.get("age_year_basis") for quote in age_quotes}
+        if len(bases) == 1 and None not in bases and defaults["age_year_basis"] is None:
+            defaults["age_year_basis"] = next(iter(bases))
+        if bases != {defaults["age_year_basis"]} or defaults["age_year_basis"] is None:
+            reasons.append("unsupported_age_derivation:age_year_basis")
+    elif defaults["age_year_basis"] is not None:
+        reasons.append("invalid_age_bound:age_year_basis")
     for key in sorted(AGE_FIELDS.intersection(evidence)):
         if parse_eligibility(evidence[key]["quote"]).get(key) != defaults[key]:
             reasons.append("unsupported_age_derivation:" + key)

@@ -1,3 +1,4 @@
+import { hasSchoolInput, validatedSchool } from '../../../users/domain/child-school';
 import { NotFoundError } from '../../../../common/application-error';
 import { debugLog } from '../../../../common/debug-log';
 import { createId } from '../../../../common/id';
@@ -73,7 +74,14 @@ export class RecommendationSessionService
     const area = departureArea(submittedArea?.region, submittedArea?.locality);
     const resolvedVisitRange = resolveVisitDateRange(preferences.visitWindow, seoulDate(createdAt));
     const uniqueIds = [...new Set(selectedChildIds)];
-    const childrenById = new Map(selectedChildren.map(child => [child.id, child]));
+    const savedChildren = new Map(user.children.map(child => [child.id, child]));
+    const childrenById = new Map(selectedChildren.map(child => {
+      const saved = savedChildren.get(child.id);
+      const school = hasSchoolInput(child) ? validatedSchool(child) : {
+        schoolStatus: saved?.schoolStatus, elemGrade: saved?.elemGrade, schoolYear: saved?.schoolYear,
+      };
+      return [child.id, { ...child, ...school }];
+    }));
     const session: RecommendationSession = {
       id: createId('rec'),
       userId,

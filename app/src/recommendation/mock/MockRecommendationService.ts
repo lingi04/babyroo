@@ -1,5 +1,5 @@
-import { type BabyrooEvent, hasElementaryGradeRequirement, matchesEventAge } from '../../data/events';
-import type { Child } from '../../data/user';
+import { type BabyrooEvent, hasElementaryGradeRequirement, matchesEventAge, seoulCalendarDate } from '../../data/events';
+import { schoolYearForDate, type Child } from '../../data/user';
 import { buildRecommendationPrompt } from './recommendationPrompt';
 import {
   defaultCandidateFilterPolicy,
@@ -59,13 +59,19 @@ export class MockRecommendationService implements RecommendationService {
     const children = context.selectedChildren.map(child =>
       childToContext(child),
     );
-    const candidates = prepareCandidates({
+    const candidateInput = {
       children,
       events: context.events,
       filterPolicy: this.candidateFilterPolicy,
       preferences: request.preferences,
       recommendationPolicy: this.recommendationPolicy,
+    };
+    const shared = prepareCandidates(candidateInput);
+    const individual = shared.length ? [] : children.flatMap(child => {
+      const [first] = prepareCandidates({ ...candidateInput, children: [child] });
+      return first ? [first] : [];
     });
+    const candidates = shared.length ? shared : individual;
     const prompt = buildRecommendationPrompt({
       candidates,
       children,
@@ -97,9 +103,18 @@ export class MockRecommendationService implements RecommendationService {
       };
     }
 
-    const mockResults = candidates
-      .slice(0, this.recommendationPolicy.maxInitialResults)
-      .map(candidate => candidateToMockResult(candidate, request.preferences));
+    const grouped = new Map<string, RecommendationResult>();
+    for (const candidate of candidates) {
+      const next = candidateToMockResult(candidate, request.preferences);
+      const previous = grouped.get(next.eventId);
+      if (previous) {
+        previous.reasons = [...new Set([...previous.reasons, ...next.reasons])];
+        previous.caution = [...new Set([previous.caution, next.caution].filter(Boolean))].join(' ') || undefined;
+      } else {
+        grouped.set(next.eventId, next);
+      }
+    }
+    const mockResults = [...grouped.values()].slice(0, this.recommendationPolicy.maxInitialResults);
     const rawResponse = JSON.stringify({ results: mockResults });
     const parsed = parseRecommendationResponse(
       rawResponse,
@@ -148,7 +163,10 @@ function prepareCandidates({
   preferences: Preferences;
   recommendationPolicy: RecommendationPolicy;
 }) {
-  const visitWindow = recommendationVisitRange(preferences.visitWindow, new Date());
+  const today = seoulCalendarDate();
+  const seoulToday = parseDate(today);
+  const visitWindow = recommendationVisitRange(preferences.visitWindow, seoulToday);
+  const availability = new Map<string, { unknownGrade: boolean; visitDay?: string }>();
 
   return events
     .filter(event => {
@@ -175,12 +193,9 @@ function prepareCandidates({
         return false;
       }
 
-      if (
-        filterPolicy.excludeAgeMismatch &&
-        !eventFitsAllChildren(event, children)
-      ) {
-        return false;
-      }
+      const fit = eventFit(event, children, today, visitWindow);
+      if (filterPolicy.excludeAgeMismatch && !fit) return false;
+      availability.set(event.id, fit ?? { unknownGrade: hasElementaryGradeRequirement(event) });
 
       if (preferences.place === 'indoor' && event.indoor === false) {
         return false;
@@ -208,7 +223,7 @@ function prepareCandidates({
         candidateScore(left, preferences) - candidateScore(right, preferences),
     )
     .slice(0, recommendationPolicy.maxPromptCandidates)
-    .map(eventToCandidate);
+    .map(event => ({ ...eventToCandidate(event), ...availability.get(event.id) }));
 }
 
 function candidateToMockResult(
@@ -216,6 +231,10 @@ function candidateToMockResult(
   preferences: Preferences,
 ): RecommendationResult {
   const reasons = ['선택한 조건과 비교해 추천 후보로 골랐어요.'];
+  if (candidate.visitDay) {
+    const [, month, day] = candidate.visitDay.split('-').map(Number);
+    reasons.push(`방문 후보일은 ${month}월 ${day}일이에요.`);
+  }
 
   if (
     preferences.weatherPlan === 'prefer_indoor' &&
@@ -246,8 +265,12 @@ function candidateToMockResult(
     eventId: candidate.id,
     reasons,
     caution: [
-      candidate.elemGradeMin != null || candidate.elemGradeMax != null
+      candidate.unknownGrade
         ? '참여 가능한 초등학교 학년을 확인해 주세요.'
+        : null,
+      (candidate.ageYearMin != null || candidate.ageYearMax != null) &&
+        (!candidate.ageYearBasis || candidate.ageYearBasis === 'unspecified')
+        ? '나이 기준 확인 필요. 신청 전 주최 측에 확인해 주세요.'
         : null,
       candidate.reservationStatus === 'unknown' || candidate.reservationRequired === true
         ? '예약 가능 여부는 원문에서 다시 확인해 주세요.'
@@ -300,20 +323,94 @@ function candidateScore(event: BabyrooEvent, preferences: Preferences) {
   return score;
 }
 
-function eventFitsAllChildren(
+function eventFit(
   event: BabyrooEvent,
   children: RecommendationChildContext[],
-) {
-  if (children.length === 0) {
-    return true;
+  today: string,
+  visitWindow: ReturnType<typeof recommendationVisitRange>,
+): { unknownGrade: boolean; visitDay?: string } | undefined {
+  const hasGrade = hasElementaryGradeRequirement(event);
+  if (!children.length) return { unknownGrade: hasGrade };
+  const start = visitWindow ? formatDate(visitWindow.start) : today;
+  const end = visitWindow ? formatDate(visitWindow.end) : event.endsAt;
+  const visitStart = start > event.startsAt ? start : event.startsAt;
+  const visitEnd = end < event.endsAt ? end : event.endsAt;
+  if (visitStart > visitEnd) return undefined;
+
+  const weekdays = '일월화수목금토';
+  const notes = [event.summary, ...event.tags].join(' ');
+  const closed = new Set<number>();
+  const open = new Set<number>();
+  const schedule = '([일월화수목금토](?:요일)?(?:\\s*[,·/및]\\s*[일월화수목금토](?:요일)?)*)';
+  for (const [pattern, days] of [
+    ['매주\\s*' + schedule + '\\s*(?:정기\\s*)?(?:휴관|휴무|운영하지 않)', closed],
+    ['(?:휴관일|휴무일)\\s*[:：]?\\s*매주\\s*' + schedule, closed],
+    ['매주\\s*' + schedule + '\\s*에?만\\s*(?:운영|진행)', open],
+    ['수업시간\\s*[:：]?\\s*매주\\s*' + schedule + '\\s*\\d{1,2}:\\d{2}', open],
+  ] as const) {
+    for (const [, list] of notes.matchAll(new RegExp(pattern, 'g'))) {
+      for (const day of list.replace(/요일/g, '').match(/[일월화수목금토]/g) ?? []) {
+        days.add(weekdays.indexOf(day));
+      }
+    }
   }
 
-  const hasKnownAgeRange = event.ageMinMonths != null || event.ageMaxMonths != null ||
-    event.ageYearMin != null || event.ageYearMax != null;
-  if (!hasKnownAgeRange && hasElementaryGradeRequirement(event)) {
-    return false;
+  // Only a minimum-age threshold or a school-year transition can turn a
+  // mismatching day into a candidate. Try the first week after each transition
+  // to account for listed weekly closures without scanning permanent events.
+  const starts = new Set([visitStart]);
+  function addStart(date: Date) {
+    if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) return;
+    const day = date.toISOString().slice(0, 10);
+    if (day >= visitStart && day <= visitEnd) starts.add(day);
   }
-  return children.every(child => matchesEventAge(event, child.ageMonths));
+  for (const child of children) {
+    if (child.schoolYear != null) {
+      addStart(new Date(`${child.schoolYear}-03-01T00:00:00Z`));
+      if (child.schoolYear < 9999) addStart(new Date(`${child.schoolYear + 1}-03-01T00:00:00Z`));
+    }
+    if (!child.birthDate) continue;
+    const monthMinimum = Math.max(event.ageMinMonths ?? 0,
+      event.ageYearBasis === 'international' ? (event.ageYearMin ?? 0) * 12 : 0);
+    if (monthMinimum > 0) {
+      const date = new Date(child.birthDate + 'T00:00:00Z');
+      date.setUTCMonth(date.getUTCMonth() + monthMinimum);
+      if (date.getUTCDate() !== Number(child.birthDate.slice(8, 10))) date.setUTCDate(1);
+      addStart(date);
+    }
+    if (event.ageYearMin != null && (event.ageYearBasis === 'calendar_year' || event.ageYearBasis === 'korean_counting')) {
+      const year = Number(child.birthDate.slice(0, 4)) + event.ageYearMin - Number(event.ageYearBasis === 'korean_counting');
+      if (year <= 9999) addStart(new Date(`${String(year).padStart(4, '0')}-01-01T00:00:00Z`));
+    }
+  }
+
+  const days = new Set<string>();
+  for (const first of starts) {
+    const cursor = new Date(first + 'T00:00:00Z');
+    for (let offset = 0; offset < 7 && cursor.getUTCFullYear() <= 9999; offset++, cursor.setUTCDate(cursor.getUTCDate() + 1)) {
+      const day = cursor.toISOString().slice(0, 10);
+      const weekday = cursor.getUTCDay();
+      if (day > visitEnd) break;
+      if (!closed.has(weekday) && (!open.size || open.has(weekday))) days.add(day);
+    }
+  }
+  for (const day of [...days].sort()) {
+    let unknownGrade = false;
+    const valid = children.every(child => {
+      const ageMonths = child.birthDate ? calculateAgeMonths(child.birthDate, parseDate(day)) : child.ageMonths;
+      if (!matchesEventAge(event, ageMonths, child.birthDate, day)) return false;
+      if (!hasGrade) return true;
+      const confirmed = child.schoolYear === schoolYearForDate(day);
+      if (confirmed && (child.schoolStatus === 'pre_elementary' || child.schoolStatus === 'post_elementary')) return false;
+      if (confirmed && child.schoolStatus === 'elementary' && child.elemGrade != null) {
+        return child.elemGrade >= (event.elemGradeMin ?? 1) && child.elemGrade <= (event.elemGradeMax ?? 6);
+      }
+      unknownGrade = true;
+      return true;
+    });
+    if (valid) return { unknownGrade, visitDay: day };
+  }
+  return undefined;
 }
 
 function eventMatchesRegion(
@@ -348,6 +445,10 @@ function childToContext(child: Child): RecommendationChildContext {
     id: child.id,
     nickname: child.nickname,
     ageMonths: calculateAgeMonths(child.birthDate),
+    birthDate: child.birthDate,
+    schoolStatus: child.schoolStatus,
+    elemGrade: child.elemGrade,
+    schoolYear: child.schoolYear,
     gender: child.gender,
   };
 }
@@ -384,6 +485,7 @@ function eventToCandidate(event: BabyrooEvent): Candidate {
     ageMaxMonths: event.ageMaxMonths,
     ageYearMin: event.ageYearMin,
     ageYearMax: event.ageYearMax,
+    ageYearBasis: event.ageYearBasis,
     elemGradeMin: event.elemGradeMin,
     elemGradeMax: event.elemGradeMax,
     indoor: event.indoor,
@@ -434,9 +536,8 @@ function formatDate(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-function calculateAgeMonths(birthDateValue: string) {
+function calculateAgeMonths(birthDateValue: string, today = new Date()) {
   const birthDate = parseDate(birthDateValue);
-  const today = new Date();
   let ageMonths =
     (today.getFullYear() - birthDate.getFullYear()) * 12 +
     (today.getMonth() - birthDate.getMonth());

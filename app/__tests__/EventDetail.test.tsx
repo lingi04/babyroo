@@ -71,7 +71,9 @@ test.each([
 test.each([
   [{ elemGradeMin: 1, elemGradeMax: 3 }, '초등학교 1~3학년'],
   [{ elemGradeMin: 1, elemGradeMax: 6 }, '초등학생 대상'],
-  [{ ageYearMin: 7, ageYearMax: 12 }, '만 7~12세'],
+  [{ ageYearMin: 7, ageYearMax: 12, ageYearBasis: 'international' as const }, '만 7~12세'],
+  [{ ageYearMin: 8, ageYearMax: 8, ageYearBasis: 'unspecified' as const }, '8세 · 나이 기준 확인 필요'],
+  [{ ageYearMin: 8, ageYearMax: 8, ageYearBasis: 'korean_counting' as const }, '세는나이 8세'],
 ] as const)('renders explicit eligibility in the participation card', async (fields, expected) => {
   const { renderer } = await renderEvent(fields);
   try {

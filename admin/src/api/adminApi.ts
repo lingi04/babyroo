@@ -48,6 +48,7 @@ export type AdminEvent = {
   ageMaxMonths: number | null;
   ageYearMin: number | null;
   ageYearMax: number | null;
+  ageYearBasis?: string | null;
   elemGradeMin: number | null;
   elemGradeMax: number | null;
   indoor: boolean | null;

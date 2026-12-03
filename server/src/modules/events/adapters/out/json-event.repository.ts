@@ -21,6 +21,7 @@ type PublishedEvent = {
   age_max_months?: number | null;
   age_year_min?: number | null;
   age_year_max?: number | null;
+  age_year_basis?: BabyrooEvent['ageYearBasis'];
   elem_grade_min?: number | null;
   elem_grade_max?: number | null;
   indoor?: boolean | null;
@@ -75,6 +76,7 @@ export class JsonEventRepository implements EventRepositoryPort {
       ageMaxMonths: event.age_max_months ?? undefined,
       ageYearMin: event.age_year_min ?? undefined,
       ageYearMax: event.age_year_max ?? undefined,
+      ageYearBasis: event.age_year_basis ?? (event.age_year_min != null || event.age_year_max != null ? "unspecified" : undefined),
       elemGradeMin: event.elem_grade_min ?? undefined,
       elemGradeMax: event.elem_grade_max ?? undefined,
       indoor: event.indoor ?? undefined,

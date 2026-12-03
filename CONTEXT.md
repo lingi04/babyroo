@@ -45,3 +45,9 @@ An organizer's stated age requirement for participants. The specified unit and a
 
 **Elementary-grade eligibility**:
 An organizer's stated requirement that a participant be enrolled in a particular elementary-school grade or range of grades.
+
+**Age basis**:
+The age system an organizer uses for a year-based participation requirement. It may use completed years, the difference between calendar years, traditional Korean counting, or an unspecified system.
+
+**Confirmed school information**:
+A parent-reported school status and, when applicable, elementary grade for a particular school year. The answer establishes grade eligibility only within that school year.

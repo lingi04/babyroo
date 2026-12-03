@@ -16,6 +16,7 @@ const migration = fs.readFileSync(path.join(root, 'server/prisma/migrations/2026
 const original = 'data/discovery/reports/refresh-d1f117f14b9141c9ab4f8b75f6a9aa32.sql';
 assert.equal(fs.readFileSync(path.join(root, original), 'utf8'), execFileSync('git', ['show', baseCommit + ':' + original], {cwd:root, encoding:'utf8'}));
 const ageMigration = fs.readFileSync(path.join(root, 'server/prisma/migrations/20261203000000_event_age_eligibility/migration.sql'), 'utf8');
+const basisMigration = fs.readFileSync(path.join(root, 'server/prisma/migrations/20261203010000_event_age_year_basis/migration.sql'), 'utf8');
 const ageSql = fs.readFileSync(path.join(root, 'data/discovery/reports/reviewed-family-history-eligibility.sql'), 'utf8');
 const numeric = new Set(['csv_sequence','age_min_months','age_max_months',
   'age_year_min','age_year_max','elem_grade_min','elem_grade_max']);
@@ -38,6 +39,8 @@ async function setup() {
   }
   await db.exec(migration);
   await db.exec(ageMigration);
+  await db.exec('CREATE TABLE public.children (id TEXT PRIMARY KEY)');
+  await db.exec(basisMigration);
   await db.exec("UPDATE public.events SET image_url='https://example.org/admin-image.png', admin_updated_at='2026-11-28 12:34:56';");
   return db;
 }

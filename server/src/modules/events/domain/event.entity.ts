@@ -18,6 +18,7 @@ export type BabyrooEvent = {
   ageMaxMonths?: number;
   ageYearMin?: number;
   ageYearMax?: number;
+  ageYearBasis?: 'international' | 'korean_counting' | 'calendar_year' | 'unspecified' | null;
   elemGradeMin?: number;
   elemGradeMax?: number;
   indoor?: boolean;
@@ -40,6 +41,8 @@ export type EventListQuery = {
   startsBefore?: string;
   endsAfter?: string;
   childAgeMonths?: string;
+  childBirthDate?: string;
+  eligibilityVersion?: string;
   priceType?: BabyrooEvent['priceType'];
   indoor?: string;
   reservationRequired?: string;
@@ -61,9 +64,9 @@ export type EventCountResult = {
 
 /** Convert inclusive completed-year limits to inclusive completed-month bounds for matching. */
 export function eventAgeBounds(event: BabyrooEvent): { min?: number; max?: number } {
-  const lower = [event.ageMinMonths, event.ageYearMin == null ? undefined : event.ageYearMin * 12]
+  const lower = [event.ageMinMonths, event.ageYearBasis !== 'international' || event.ageYearMin == null ? undefined : event.ageYearMin * 12]
     .filter((bound): bound is number => bound != null);
-  const upper = [event.ageMaxMonths, event.ageYearMax == null ? undefined : event.ageYearMax * 12 + 11]
+  const upper = [event.ageMaxMonths, event.ageYearBasis !== 'international' || event.ageYearMax == null ? undefined : event.ageYearMax * 12 + 11]
     .filter((bound): bound is number => bound != null);
   return { min: lower.length ? Math.max(...lower) : undefined,
     max: upper.length ? Math.min(...upper) : undefined };

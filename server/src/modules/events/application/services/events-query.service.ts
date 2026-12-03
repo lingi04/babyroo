@@ -1,3 +1,5 @@
+import { ageEligibility, ageEligibilityOn, hasNumericAge } from '../../domain/event-age';
+import { isDateOnly, seoulDate } from '../../../recommendations/domain/recommendation-dates';
 import { NotFoundError } from '../../../../common/application-error';
 import { debugLog } from '../../../../common/debug-log';
 import {
@@ -5,7 +7,6 @@ import {
   EventCountResult,
   EventListQuery,
   EventListResult,
-  eventAgeBounds,
 } from '../../domain/event.entity';
 import { CountEventsUseCase } from '../ports/in/count-events.use-case';
 import { GetEventDetailUseCase } from '../ports/in/get-event-detail.use-case';
@@ -148,20 +149,24 @@ export class EventsQueryService
     if (query.endsAfter && event.endsAt < query.endsAfter) {
       return false;
     }
-    if (query.childAgeMonths && !this.matchesAge(event, Number(query.childAgeMonths))) {
+    if ((query.childBirthDate || query.childAgeMonths) && !this.matchesAge(event, query)) {
       return false;
     }
 
     return true;
   }
 
-  private matchesAge(event: BabyrooEvent, ageMonths: number): boolean {
-    if (Number.isNaN(ageMonths)) {
-      return true;
-    }
-    const { min, max } = eventAgeBounds(event);
-    return (min == null || ageMonths >= min) && (max == null || ageMonths <= max) &&
-      (min != null || max != null || event.elemGradeMin != null || event.elemGradeMax != null);
+  private matchesAge(event: BabyrooEvent, query: EventListQuery): boolean {
+    const today = seoulDate(new Date().toISOString());
+    const birthDate = query.childBirthDate;
+    const ageMonths = Number(query.childAgeMonths);
+    const validBirthDate = birthDate && isDateOnly(birthDate) && birthDate <= today;
+    if (!validBirthDate && !Number.isFinite(ageMonths)) return true;
+    const age = validBirthDate
+      ? ageEligibilityOn(event, birthDate, today)
+      : ageEligibility(event, ageMonths);
+    return age !== 'mismatch' &&
+      (hasNumericAge(event) || event.elemGradeMin != null || event.elemGradeMax != null);
   }
 
   private matchesEventTypes(event: BabyrooEvent, eventTypeQuery: string): boolean {

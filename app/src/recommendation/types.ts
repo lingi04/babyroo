@@ -1,3 +1,4 @@
+import type { ChildSchool } from '../data/user';
 import type { BabyrooEvent, ReservationStatus } from '../data/events';
 import type { Child, ChildGender, User } from '../data/user';
 
@@ -198,8 +199,11 @@ export type Candidate = {
   ageMaxMonths?: number;
   ageYearMin?: number;
   ageYearMax?: number;
+  ageYearBasis?: 'international' | 'korean_counting' | 'calendar_year' | 'unspecified' | null;
   elemGradeMin?: number;
   elemGradeMax?: number;
+  unknownGrade?: boolean;
+  visitDay?: string;
   indoor?: boolean;
   priceType: BabyrooEvent['priceType'];
   reservationRequired?: boolean;
@@ -215,7 +219,8 @@ export type RecommendationLocalContext = {
   selectedChildren: Child[];
 };
 
-export type RecommendationChildContext = {
+export type RecommendationChildContext = ChildSchool & {
+  birthDate?: string;
   id: string;
   nickname: string;
   ageMonths: number;

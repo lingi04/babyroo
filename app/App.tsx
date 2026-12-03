@@ -55,7 +55,7 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
-import { BabyrooEvent, eventsNewestFirst, hasElementaryGradeRequirement, matchesEventAge } from './src/data/events';
+import { BabyrooEvent, eventsNewestFirst, hasElementaryGradeRequirement, matchesEventAge, seoulCalendarDate } from './src/data/events';
 import {
   bottomInsetPadding,
   detailContentBottomPadding,
@@ -112,6 +112,8 @@ import {
 import {
   Child,
   ChildGender,
+  ChildSchool,
+  schoolYearForDate,
   createUserProfile,
   currentUser,
   getSelectedChildren,
@@ -124,7 +126,13 @@ import {
   loadAuthSession,
   saveAuthSession,
 } from './src/storage/authStorage';
-import { clearSavedUser, loadUser, saveUser } from './src/storage/userStorage';
+import {
+  clearSavedUser,
+  dismissSchoolConfirmation,
+  loadUser,
+  saveUser,
+  schoolConfirmationDismissed,
+} from './src/storage/userStorage';
 import {
   colors,
   layout,
@@ -764,6 +772,26 @@ function BabyrooApp() {
 
   const closeSettings = () => setSettingsOpen(false);
 
+  const promptedSchoolYear = useRef<string | null>(null);
+  useEffect(() => {
+    if (!authSession || (!settingsOpen && tab !== 'home')) return;
+    const year = schoolYearForDate(seoulCalendarDate());
+    const key = `${user.id}/${year}`;
+    if (promptedSchoolYear.current === key ||
+        !user.children.some(child => child.schoolYear != null && child.schoolYear !== year)) return;
+    let active = true;
+    schoolConfirmationDismissed(user.id, year).then(dismissed => {
+      if (!active || dismissed) return;
+      promptedSchoolYear.current = key;
+      const dismiss = () => { void dismissSchoolConfirmation(user.id, year).catch(() => undefined); };
+      Alert.alert('학교 정보 확인', `${year}학년도 학교 정보를 확인해 주세요.`, [
+        { text: '나중에', style: 'cancel', onPress: dismiss },
+        { text: '아이 설정', onPress: () => { dismiss(); setSettingsOpen(true); } },
+      ]);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [authSession, settingsOpen, tab, user]);
+
   const hydrateUserFromBabyrooApi = async (accessToken: string) => {
     const serverUser = await getCurrentUserFromBabyrooApi(accessToken);
     await saveUser(serverUser);
@@ -794,6 +822,9 @@ function BabyrooApp() {
           birthDate: child.birthDate,
           gender: child.gender,
           nickname: child.nickname,
+          schoolStatus: child.schoolStatus,
+          elemGrade: child.elemGrade,
+          schoolYear: child.schoolYear,
         },
       });
       serverUser = await getCurrentUserFromBabyrooApi(
@@ -829,6 +860,16 @@ function BabyrooApp() {
   };
 
   const addChild = async (child: Omit<Child, 'id'>) => {
+    if (child.schoolStatus && authSession?.apiAccessToken) {
+      const token = authSession.apiAccessToken;
+      const created = await createChildInBabyrooApi({ accessToken: token, child });
+      setUser(previous => ({
+        ...previous,
+        children: [...previous.children, created],
+        activeChildIds: [...previous.activeChildIds, created.id],
+      }));
+      return created.id;
+    }
     const id = `child-${Date.now()}`;
 
     setUser(previousUser => {
@@ -857,10 +898,27 @@ function BabyrooApp() {
     return id;
   };
 
-  const updateChild = (
+  const updateChild = async (
     childId: string,
     childPatch: Partial<Omit<Child, 'id'>>,
   ) => {
+    const hasSchool = childPatch.schoolStatus !== undefined;
+    if (hasSchool && authSession?.apiAccessToken) {
+      try {
+        const confirmed = await updateChildInBabyrooApi({
+          accessToken: authSession.apiAccessToken, childId, childPatch,
+        });
+        childPatch = {
+          schoolStatus: confirmed.schoolStatus, elemGrade: confirmed.elemGrade, schoolYear: confirmed.schoolYear,
+        };
+      } catch (error) {
+        Alert.alert('학교 정보를 저장하지 못했어요', '다시 시도할 수 있어요.', [
+          { text: '닫기', style: 'cancel' },
+          { text: '다시 시도', onPress: () => void updateChild(childId, childPatch) },
+        ]);
+        return;
+      }
+    }
     setUser(previousUser => ({
       ...previousUser,
       children: previousUser.children.map(child =>
@@ -868,7 +926,7 @@ function BabyrooApp() {
       ),
     }));
 
-    if (authSession?.apiAccessToken) {
+    if (!hasSchool && authSession?.apiAccessToken) {
       updateChildInBabyrooApi({
         accessToken: authSession.apiAccessToken,
         childId,
@@ -1195,6 +1253,7 @@ function OnboardingScreen({
   const [childGender, setChildGender] = useState<ChildGender>(
     initialUser.children[0]?.gender ?? 'unknown',
   );
+  const [school, setSchool] = useState<ChildSchool>(initialUser.children[0] ?? {});
   const [homeRegion, setHomeRegion] = useState(initialUser.homeRegion);
   const [homeAddress, setHomeAddress] = useState<UserHomeAddress | undefined>(
     initialUser.homeAddress,
@@ -1229,6 +1288,9 @@ function OnboardingScreen({
           nickname: childNickname.trim(),
           birthDate: childBirthDate,
           gender: childGender,
+          schoolStatus: school.schoolStatus,
+          elemGrade: school.elemGrade,
+          schoolYear: school.schoolYear,
         },
       ],
       activeChildIds: [childId],
@@ -1318,6 +1380,7 @@ function OnboardingScreen({
               </Pressable>
             ))}
           </View>
+          <SchoolPicker value={school} onChange={setSchool} />
         </View>
       ) : null}
 
@@ -3857,13 +3920,16 @@ function SettingsScreen({
       return;
     }
 
-    const newChildId = await onAddChild({
-      ...newChildDraft,
-      nickname: newChildDraft.nickname.trim(),
-    });
-
-    setNewChildDraft(null);
-    setEditingChildId(newChildId);
+    try {
+      const newChildId = await onAddChild({
+        ...newChildDraft,
+        nickname: newChildDraft.nickname.trim(),
+      });
+      setNewChildDraft(null);
+      setEditingChildId(newChildId);
+    } catch {
+      Alert.alert('아이 정보를 저장하지 못했어요', '입력한 정보를 확인하고 다시 저장해 주세요.');
+    }
   };
 
   const setBirthDate = (target: string, selectedDate: Date) => {
@@ -4061,6 +4127,7 @@ function SettingsScreen({
                       ),
                     )}
                   </View>
+                  <SchoolPicker value={child} onChange={school => onUpdateChild(child.id, school)} />
                 </View>
               ) : null}
 
@@ -4211,6 +4278,9 @@ function SettingsScreen({
                   ),
                 )}
               </View>
+              <SchoolPicker value={newChildDraft} onChange={school =>
+                setNewChildDraft(previous => previous ? { ...previous, ...school } : previous)
+              } />
             </View>
 
             <View style={styles.childDraftActions}>
@@ -5168,7 +5238,7 @@ function buildExploreEventListQuery(
   }
 
   if (filters.ageFit && selectedChildren.length > 0) {
-    query.childAgeMonths = calculateAgeMonths(selectedChildren[0].birthDate);
+    query.childBirthDate = selectedChildren[0].birthDate;
   }
 
   if (filters.price !== 'all') {
@@ -5201,9 +5271,11 @@ function filterEvents(
   selectedChildren: Child[],
 ) {
   const normalizedQuery = normalizeSearchText(searchQuery);
-  const selectedChildAges = selectedChildren.map(child =>
-    calculateAgeMonths(child.birthDate),
-  );
+  const today = seoulCalendarDate();
+  const selectedChildAges = selectedChildren.map(child => ({
+    ageMonths: calculateAgeMonths(child.birthDate, new Date(today + 'T00:00:00')),
+    birthDate: child.birthDate,
+  }));
 
   return events.filter(event => {
     if (normalizedQuery && !eventMatchesSearchQuery(event, normalizedQuery)) {
@@ -5212,7 +5284,7 @@ function filterEvents(
 
     if (
       filters.ageFit &&
-      !eventFitsAllSelectedChildren(event, selectedChildAges)
+      !eventFitsAllSelectedChildren(event, selectedChildAges, today)
     ) {
       return false;
     }
@@ -5731,13 +5803,14 @@ function thumbnailCategoryLabel(event: BabyrooEvent) {
 
 function eventFitsAllSelectedChildren(
   event: BabyrooEvent,
-  childAges: number[],
+  childAges: { ageMonths: number; birthDate: string }[],
+  day: string,
 ) {
   if (childAges.length === 0) {
     return true;
   }
 
-  return childAges.every(ageMonths => matchesEventAge(event, ageMonths));
+  return childAges.every(({ ageMonths, birthDate }) => matchesEventAge(event, ageMonths, birthDate, day));
 }
 
 function eventMatchesDateFilter(event: BabyrooEvent, dateFilter: DateFilter) {
@@ -5951,12 +6024,15 @@ function formatExploreIntentChildSubject(selectedChildren: Child[]) {
 function formatAge(event: BabyrooEvent) {
   const { ageYearMin, ageYearMax, elemGradeMin, elemGradeMax } = event;
   const eligibility: string[] = [];
-  if (ageYearMin != null && ageYearMax != null) {
-    eligibility.push(ageYearMin === ageYearMax ? `만 ${ageYearMin}세` : `만 ${ageYearMin}~${ageYearMax}세`);
-  } else if (ageYearMin != null) {
-    eligibility.push(`만 ${ageYearMin}세 이상`);
-  } else if (ageYearMax != null) {
-    eligibility.push(`만 ${ageYearMax}세 이하`);
+  if (ageYearMin != null || ageYearMax != null) {
+    const prefix = event.ageYearBasis === 'international' ? '만 ' :
+      event.ageYearBasis === 'korean_counting' ? '세는나이 ' :
+      event.ageYearBasis === 'calendar_year' ? '연 나이 ' : '';
+    const range = ageYearMin == null ? `${ageYearMax}세 이하` :
+      ageYearMax == null ? `${ageYearMin}세 이상` :
+      ageYearMin === ageYearMax ? `${ageYearMin}세` : `${ageYearMin}~${ageYearMax}세`;
+    eligibility.push(prefix + range);
+    if (!prefix) eligibility.push('나이 기준 확인 필요');
   }
   if (elemGradeMin === 1 && elemGradeMax === 6) {
     eligibility.push('초등학생 대상');
@@ -6334,6 +6410,58 @@ function calculateAgeMonths(birthDateValue: string, asOfDate = new Date()) {
   }
 
   return Math.max(ageMonths, 0);
+}
+
+function SchoolPicker({ value, onChange }: { value: ChildSchool; onChange: (value: ChildSchool) => void }) {
+  const [open, setOpen] = useState(false);
+  const year = schoolYearForDate(seoulCalendarDate());
+  const options: { label: string; status: ChildSchool['schoolStatus']; grade: number | null }[] = [
+    { label: '선택 안 함', status: null, grade: null },
+    { label: '초등학교 입학 전', status: 'pre_elementary', grade: null },
+    ...[1, 2, 3, 4, 5, 6].map(grade => ({
+      label: `초등학교 ${grade}학년`, status: 'elementary' as const, grade,
+    })),
+    { label: '초등학교 졸업', status: 'post_elementary', grade: null },
+    { label: '기타 / 해당 없음', status: 'other', grade: null },
+  ];
+  const selected = options.find(option => option.status === (value.schoolStatus ?? null) &&
+    option.grade === (value.elemGrade ?? null));
+  const stale = value.schoolYear != null && value.schoolYear !== year;
+  return (
+    <View>
+      <Text style={styles.settingsLabel}>학교 정보 (선택)</Text>
+      <Pressable style={styles.datePickerButton} accessibilityRole="button" onPress={() => setOpen(true)}>
+        <Text style={styles.datePickerText}>{selected?.label ?? '선택 안 함'}</Text>
+      </Pressable>
+      {value.schoolYear != null && (
+        <Text style={styles.childMeta}>{value.schoolYear}학년도 기준{stale ? ' · 확인 필요' : ''}</Text>
+      )}
+      <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
+        <SafeAreaView style={styles.postcodeModalRoot}>
+          <ScrollView contentContainerStyle={{ padding: 20 }}>
+            <Text style={styles.settingsTitle}>{year}학년도 학교 정보</Text>
+            {options.map(option => (
+              <Pressable
+                key={option.label}
+                style={styles.datePickerButton}
+                accessibilityRole="button"
+                accessibilityState={{ selected: !stale && selected === option }}
+                onPress={() => {
+                  onChange({ schoolStatus: option.status, elemGrade: option.grade, schoolYear: option.status ? year : null });
+                  setOpen(false);
+                }}
+              >
+                <Text style={styles.datePickerText}>{option.label}</Text>
+              </Pressable>
+            ))}
+            <Pressable style={styles.secondaryButton} onPress={() => setOpen(false)}>
+              <Text style={styles.secondaryButtonText}>닫기</Text>
+            </Pressable>
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+    </View>
+  );
 }
 
 function formatGender(gender: Child['gender']) {

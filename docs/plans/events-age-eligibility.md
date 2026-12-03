@@ -1,5 +1,7 @@
 # Preserve event age and grade eligibility
 
+Follow-up planning: [explicit age basis and child school information](events-age-year-basis.md) proposes extending year-age semantics and matching grades from optional child profiles. The original implementation record below is preserved.
+
 ## Requirements
 
 Store eligibility in the unit stated by the organizer. Keep the existing nullable `age_min_months` and `age_max_months` fields. Add nullable `age_year_min`, `age_year_max`, `elem_grade_min`, and `elem_grade_max` fields. Use completed years for explicit full-age requirements and elementary grades 1–6 for enrollment requirements. Both ends of a stated range are inclusive. A missing bound is open-ended.

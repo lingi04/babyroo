@@ -43,6 +43,7 @@ export function buildRecommendationPrompt({
             ageMaxMonths: candidate.ageMaxMonths,
             ageYearMin: candidate.ageYearMin,
             ageYearMax: candidate.ageYearMax,
+            ageYearBasis: candidate.ageYearBasis,
             elemGradeMin: candidate.elemGradeMin,
             elemGradeMax: candidate.elemGradeMax,
             indoor: candidate.indoor,

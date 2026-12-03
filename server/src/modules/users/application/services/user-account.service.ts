@@ -1,3 +1,4 @@
+import { hasSchoolInput, validatedSchool } from '../../domain/child-school';
 import { NotFoundError } from '../../../../common/application-error';
 import { debugLog } from '../../../../common/debug-log';
 import {
@@ -71,17 +72,21 @@ export class UserAccountService
       userId,
       nickname: input.nickname,
     });
-    return this.users.createChild(userId, input);
+    return this.users.createChild(userId, { ...input, ...validatedSchool(input) });
   }
 
-  updateChild(userId: string, childId: string, input: UpdateChildInput): Promise<Child> {
+  async updateChild(userId: string, childId: string, input: UpdateChildInput): Promise<Child> {
     debugLog('users.updateChild.start', {
       userId,
       childId,
       hasNickname: input.nickname !== undefined,
       hasBirthDate: input.birthDate !== undefined,
     });
-    return this.users.updateChild(userId, childId, input);
+    if (!hasSchoolInput(input)) return this.users.updateChild(userId, childId, input);
+    const user = await this.users.findById(userId);
+    const child = user?.children.find(item => item.id === childId);
+    if (!child) throw new NotFoundError('Child not found');
+    return this.users.updateChild(userId, childId, { ...input, ...validatedSchool(input, child) });
   }
 
   deleteChild(userId: string, childId: string): Promise<void> {

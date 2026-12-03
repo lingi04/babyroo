@@ -118,6 +118,27 @@ class EventRecheckTest(unittest.TestCase):
         self.assertEqual([change["id"] for change in changed], ["one"])
         self.assertEqual(updated["events"][2], self.catalog["events"][2])
 
+    def test_bare_age_requires_search_even_when_completion_quote_omits_it(self):
+        self.catalog["events"] = [self.event]
+        self.manifest["results"] = [self.result]
+        self.result["completion"] = {
+            "age": "어린이 수업", "price": "5000 won", "booking": "Drop in",
+            "venue": "Studio A", "schedule": "10 AM", "description": "Build a lantern",
+        }
+        self.result["page_text"] = "Workshop. 8세. " + ". ".join(self.result["completion"].values())
+        self.result["fields"] = {
+            field: {"value": value, "quote": "8세"}
+            for field, value in {"age_year_min": 8, "age_year_max": 8, "age_year_basis": "unspecified"}.items()
+        }
+        with self.assertRaisesRegex(ValueError, "required web search record"):
+            build_recheck(self.catalog, "baseline", self.manifest, require_search=True)
+        self.result["completion"]["age"] = "8세"
+        self.result["search"] = {"queries": ["workshop age 기준"], "reviewed_urls": [],
+                                 "outcome": "no_verified_evidence"}
+        updated, changed, _ = build_recheck(self.catalog, "baseline", self.manifest, require_search=True)
+        self.assertFalse(updated["events"][0]["needs_recheck"])
+        self.assertIn('"age_year_basis" = \'unspecified\'', generate_sql(self.catalog["events"], [], changed, []))
+
     def test_file_backed_capture_validates_quotes_and_rejects_escape(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "evidence"

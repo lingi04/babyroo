@@ -131,7 +131,12 @@ Create one or more proposals per candidate, using exact evidence quotes (at most
 400 characters each). Quote sufficiently complete conditions for age, prices,
 reservations and amenities; do not crop away a condition to make a claim true.
 Store eligibility in the stated unit. Use `age_min_months` and `age_max_months`
-for explicit months, `age_year_min` and `age_year_max` for explicit 만 나이,
+for explicit months, and `age_year_min` and `age_year_max` for source-stated
+  whole years. Include `age_year_basis` as `international` for 만 나이,
+  `korean_counting` for 세는나이, `calendar_year` for 연 나이, or
+  `unspecified` for bare ages such as 8세. Store inclusive bounds, converting
+  미만/초과 within the stated unit. Quote the full restriction including any
+  qualifier,
 and `elem_grade_min` and `elem_grade_max` for elementary grades. Map 초등학생
 to grades 1–6. Preserve ambiguous or alternative eligibility in the summary.
 

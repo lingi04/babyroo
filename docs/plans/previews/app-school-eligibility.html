@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>Babyroo school eligibility comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:20px 28px;background:#f8f5f1;font:15px/1.45 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:#251e1a}.pair{display:flex;gap:24px}.column{width:390px}.caption{font-size:14px;color:#66554c;font-weight:700;margin:0 0 8px}.phone{background:#fff;border:1px solid #e7ded6;border-radius:18px;overflow:hidden;margin-bottom:18px}.bar{padding:16px 20px;border-bottom:1px solid #eee6df;font-size:18px;font-weight:800}.pane{padding:16px 20px}.child{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.meta,small{color:#66554c}.switch{width:41px;height:25px;border-radius:20px;background:#e85e25;padding:3px;display:flex;justify-content:flex-end}.switch i{width:19px;height:19px;background:white;border-radius:50%}.field{display:block;padding:10px 12px;margin:7px 0;border:1px solid #e8dfd7;border-radius:10px;min-height:42px}.chips{display:flex;gap:7px;margin-top:9px}.chip{border-radius:20px;background:#f6eee8;padding:5px 10px;font-size:13px}.chosen{background:#ffe2d4;color:#8b3615;font-weight:700}.school{margin-top:14px}.school label{font-weight:700}.school label small{font-weight:400;margin-left:5px}.school select{display:block;width:100%;font:inherit;color:inherit;background:white;height:44px}.school p{margin:5px 0 0;font-size:13px;color:#66554c}.settings{min-height:368px}.notice{background:#fff0e7;color:#72391e;font-size:14px;border-radius:10px;padding:10px 12px;margin:10px 0 0}.notice strong{display:block}.sub{margin:0 0 4px;font-size:13px;color:#66554c}.event{margin:0 0 8px;font-size:19px}.detail{min-height:257px}.fact{background:#f7efe8;padding:10px 12px;border-radius:10px;line-height:1.5}.fact small{display:block}
+</style>
+<div class="pair" id="pair"></div>
+<script>
+const show = (after) => `<section class="column"><h2 class="caption">${after?'Proposed mockup':'Current layout preview'}</h2>
+<div class="phone settings"><div class="bar">아이 설정</div><div class="pane">
+<div class="child"><div><strong>하윤</strong><div class="meta">2019.05.12 · 90개월 · 여아</div></div><span class="switch"><i></i></span></div>
+<div class="field">하윤</div><div class="field">2019-05-12</div><div class="chips"><span class="chip">선택 안 함</span><span class="chip chosen">여아</span><span class="chip">남아</span></div>
+${after?`<div class="school"><label for="grade">학교 정보 <small>선택</small></label><select id="grade" class="field"><option>선택 안 함</option><option>초등학교 입학 전</option>${[1,2,3,4,5,6].map(n=>`<option ${n===1?'selected':''}>초등학교 ${n}학년</option>`).join('')}<option>초등학교 졸업</option><option>기타 / 해당 없음</option></select><p>2026학년도 기준</p></div>`:''}</div></div>
+<div class="phone detail"><div class="bar">행사 상세</div><div class="pane"><h3 class="event">어린이 공예 교실</h3>
+${after?'<div class="fact"><small>참여 대상</small><strong>8세</strong></div><div class="notice"><strong>나이 기준 확인 필요</strong>신청 전 주최 측에 참여 가능 여부를 확인해 주세요.</div>':'<p class="meta">8세 어린이가 참여하는 공예 수업이에요.</p>'}
+</div></div>
+<div class="phone"><div class="bar">추천 결과</div><div class="pane"><p class="sub">12월 5일 방문</p><h3 class="event">어린이 공예 교실</h3><p class="meta">실내에서 직접 만들기를 체험할 수 있어요.</p>${after?'<div class="notice"><strong>나이 기준 확인 필요</strong>주최 측 안내에는 8세로만 표시돼 있어요.</div>':''}</div></div></section>`;
+document.getElementById('pair').innerHTML=show(false)+show(true);
+</script>
+</html>

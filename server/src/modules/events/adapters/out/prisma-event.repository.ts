@@ -82,6 +82,7 @@ export class PrismaEventRepository implements EventRepositoryPort {
       ageMaxMonths: event.ageMaxMonths ?? undefined,
       ageYearMin: event.ageYearMin ?? undefined,
       ageYearMax: event.ageYearMax ?? undefined,
+      ageYearBasis: event.ageYearBasis as BabyrooEvent['ageYearBasis'],
       elemGradeMin: event.elemGradeMin ?? undefined,
       elemGradeMax: event.elemGradeMax ?? undefined,
       indoor: event.indoor ?? undefined,
