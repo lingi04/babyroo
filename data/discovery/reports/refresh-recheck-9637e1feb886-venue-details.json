@@ -1,0 +1,308 @@
+{
+  "baseline_commit": "60e19968fab489be3f4c7596f995fc5a842b687a",
+  "updates": [
+    {
+      "id": "discovery-05fc74a3d5c243dbc0718be7",
+      "identity": {
+        "source": "external:www.sejongpac.or.kr",
+        "source_event_id": "05fc74a3d5c243dbc0718be7",
+        "csv_sequence": 252
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": true
+        },
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "nursing_room": {
+          "before": null,
+          "after": true
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [
+            "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요."
+          ],
+          "after": [
+            "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요.",
+            "세종문화회관은 단차 없는 출입 동선과 엘리베이터가 있으며 유아차 대여가 가능합니다. 수유실은 중앙계단 2층 아이들세상 인근입니다.",
+            "세종로 공영주차장을 이용할 수 있고 공연 관객은 주차 할인 대상입니다. 주차장이 혼잡할 수 있습니다.",
+            "객석은 공연 30분 전부터 입장 가능하며 10분 전까지 입장을 권장합니다. 세종문화회관 예매 취소·변경은 관람 전날 17시까지이며, 당일 취소·변경·환불은 불가합니다."
+          ]
+        }
+      },
+      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+      "reviewed_urls": [
+        "https://www.seouldanurim.net/attractions/D/TOURINFOTYPE2/40057"
+      ],
+      "review": "공연별 안내에서 입장·취소 규정을, 서울다누림에서 시설 접근성을 확인."
+    },
+    {
+      "id": "discovery-83f1620860592cbe1c4cdeb5",
+      "identity": {
+        "source": "external:www.jfac.or.kr",
+        "source_event_id": "83f1620860592cbe1c4cdeb5",
+        "csv_sequence": 256
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": true
+        },
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "nursing_room": {
+          "before": null,
+          "after": true
+        },
+        "reservation_required": {
+          "before": null,
+          "after": true
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "사전 예매가 필요합니다. 국민생활관 지하 1층 주차장은 공연 관람객 무료 정산이 가능하나 공간이 협소합니다.",
+            "유아차는 1층 경사로로 진입해 지하 1층 로비 티켓부스 주변에 보관할 수 있습니다. 수유실과 기저귀 교환대는 지하 1층 어린이 화장실 옆에 있습니다."
+          ]
+        }
+      },
+      "source_url": "https://www.jfac.or.kr/site/child/childProgram/view?pgIdx=372",
+      "reviewed_urls": [
+        "https://www.jfac.or.kr/site/child/content/location",
+        "https://www.jfac.or.kr/site/child/content/auditorium_guide",
+        "https://www.jfac.or.kr/site/main/content/access_info",
+        "https://nol.yanolja.com/ticket/products/26015484"
+      ],
+      "review": "사전 예매 필수는 운영자 확인; 나머지는 아이들극장 시설 안내."
+    },
+    {
+      "id": "discovery-74eb611ab04986b6f376f9cc",
+      "identity": {
+        "source": "external:www.sejongpac.or.kr",
+        "source_event_id": "74eb611ab04986b6f376f9cc",
+        "csv_sequence": 257
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": true
+        },
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "nursing_room": {
+          "before": null,
+          "after": true
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [
+            "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요."
+          ],
+          "after": [
+            "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요.",
+            "세종문화회관은 단차 없는 출입 동선과 엘리베이터가 있으며 유아차 대여가 가능합니다. 수유실은 중앙계단 2층 아이들세상 인근입니다.",
+            "세종로 공영주차장을 이용할 수 있고 공연 관객은 주차 할인 대상입니다. 주차장이 혼잡할 수 있습니다.",
+            "공연 시작 후에는 안내원 안내에 따라 입장합니다. 세종문화회관 예매 취소·변경 및 환불 조건은 이 공연의 공식 예매 안내를 확인해 주세요."
+          ]
+        }
+      },
+      "source_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
+      "reviewed_urls": [
+        "https://www.seouldanurim.net/attractions/D/TOURINFOTYPE2/40057",
+        "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200004&performIdx=37726"
+      ],
+      "review": "공용 시설 정보만 공유하고, 입장·취소 조건은 해당 공연 안내를 사용."
+    },
+    {
+      "id": "seoul-culture-bdb26fa2d83e",
+      "identity": {
+        "source": "seoul_culture",
+        "source_event_id": "160290",
+        "csv_sequence": 258
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": true
+        },
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "nursing_room": {
+          "before": null,
+          "after": true
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "공연 장소는 중랑구립정보도서관 4층 강당입니다. 유아차는 단차 없는 출입구와 엘리베이터로 이동할 수 있으며, 대여 없이 직접 지참해야 합니다.",
+            "수유실은 1층 유아자료실에 있습니다. 도서관 공식 안내상 주차는 휴관일을 제외하고 무료입니다.",
+            "도서관 어린이자료실 일반 운영은 평일 09:00~18:00, 주말 09:00~17:00입니다. 매월 둘째·넷째 월요일, 일요일을 제외한 법정공휴일 및 5월 1일은 휴관합니다. 공연 시간과는 별도입니다."
+          ]
+        }
+      },
+      "source_url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160290&menuNo=200110",
+      "reviewed_urls": [
+        "https://www.jungnanglib.seoul.kr/jnlib/index.do",
+        "https://www.jungnanglib.seoul.kr/jnlib/contents/40043/contents.do",
+        "https://www.jungnanglib.seoul.kr/jnlib/menu/10171/contents/40022/contents.do",
+        "https://www.jungnanglib.seoul.kr/jnlib/menu/10170/contents/40047/contents.do"
+      ],
+      "review": "유아차 이동·대여 정보는 운영자 제공. 수유실·무료 주차·도서관 시간은 공식 시설 안내. 공연 예약 조건은 미확정."
+    },
+    {
+      "id": "discovery-d0a7e6aa008acd1e018bafb6",
+      "identity": {
+        "source": "external:www.museum.go.kr",
+        "source_event_id": "d0a7e6aa008acd1e018bafb6",
+        "csv_sequence": 259
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": true
+        },
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "nursing_room": {
+          "before": null,
+          "after": true
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "어린이박물관은 09:30~17:20, 80분씩 5회차로 운영하며 무료 온라인 예약제입니다. 1월 1일·설날·추석 및 지정일은 휴관합니다.",
+            "전시실은 5~9세가 주 대상이며 입장 제한은 아닙니다. 5세 미만 동반 시 각별히 주의해 주세요. 36개월 이하 기준은 별도 데굴데굴놀이터에 적용됩니다.",
+            "어린이박물관에 유아차 보관소가 있으며, 수유실은 본관 상설전시실 1층 기념품점 맞은편에 있습니다. 국립중앙박물관 유료 주차장을 이용할 수 있습니다."
+          ]
+        }
+      },
+      "source_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+      "reviewed_urls": [
+        "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0103000000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0104040000.do",
+        "https://mvcm.museum.go.kr/MUSEUM/contents/M0105000000.do?menuId=accessibility"
+      ],
+      "review": "5~9세는 관람 권장 대상이라 연령 제한 컬럼 미변경. 유아차는 보관소 확인이며 전시실 반입을 단정하지 않음."
+    },
+    {
+      "id": "discovery-117f6b85d4af9732ab01d135",
+      "identity": {
+        "source": "external:facility.ticketlink.co.kr",
+        "source_event_id": "117f6b85d4af9732ab01d135",
+        "csv_sequence": 260
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": true
+        },
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "reservation_required": {
+          "before": null,
+          "after": false
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [
+            "12개월 미만은 입장할 수 없습니다. 어린이와 성인 모두 1인 1티켓이며 미취학 어린이의 보호자 동반을 권장합니다.",
+            "지정 좌석 없이 이동하는 60분 공연입니다. 어두운 구간과 특수효과가 있어 시각·청각 자극에 민감한 어린이는 유의해 주세요.",
+            "현장 구매는 잔여석이 있을 때 공연 50분 전부터 가능합니다. 원하는 회차의 예약·판매 여부를 확인해 주세요.",
+            "월·화 공연 없음. 수 11:30, 목·금·공휴일 11:30/14:30, 토·일 11:30/14:30/16:30. 12/16·23·30과 12/24·25는 추가 회차가 있어 공식 일자별 시간표를 확인해 주세요.",
+            "1차 예매 안내는 2027-01-31 공연까지이며 전체 공연은 2027-03-28까지입니다."
+          ],
+          "after": [
+            "12개월 미만은 입장할 수 없습니다. 어린이와 성인 모두 1인 1티켓이며 미취학 어린이의 보호자 동반을 권장합니다.",
+            "지정 좌석 없이 이동하는 60분 공연입니다. 어두운 구간과 특수효과가 있어 시각·청각 자극에 민감한 어린이는 유의해 주세요.",
+            "현장 구매는 잔여석이 있을 때 공연 50분 전부터 가능합니다. 원하는 회차의 예약·판매 여부를 확인해 주세요.",
+            "월·화 공연 없음. 수 11:30, 목·금·공휴일 11:30/14:30, 토·일 11:30/14:30/16:30. 12/16·23·30과 12/24·25는 추가 회차가 있어 공식 일자별 시간표를 확인해 주세요.",
+            "1차 예매 안내는 2027-01-31 공연까지이며 전체 공연은 2027-03-28까지입니다.",
+            "사전 예매를 권장합니다. 영등포아트스퀘어 시설은 유아차 반입이 가능하나 공연 동선 안의 반입은 현장에 확인해 주세요. 자체 주차장은 없고 타임스퀘어 또는 인근 공영주차장을 이용할 수 있습니다."
+          ]
+        }
+      },
+      "source_url": "https://facility.ticketlink.co.kr/help/notice/66238",
+      "reviewed_urls": [
+        "https://ydpartsquare.com/%EC%98%A4%EC%8B%9C%EB%8A%94-%EA%B8%B8",
+        "https://ydpartsquare.com/%EC%9A%B4%EC%98%81-%EC%95%88%EB%82%B4",
+        "https://nol.yanolja.com/ticket/products/26015158",
+        "https://ticketimage.interpark.com/Play/ITM/Data/Modify/2026/10/2026102010175466.jpg"
+      ],
+      "review": "공식 예매처 이미지: “공연 당일 현장 판매는 예매 마감 후 잔여석에 한해 해당 공연 50분 전부터 판매합니다.” 사전예약 필수와 구분; 기존 현장 판매 안내 유지."
+    },
+    {
+      "id": "discovery-1368581bd84639764ed13139",
+      "identity": {
+        "source": "external:craftmuseum.seoul.go.kr",
+        "source_event_id": "1368581bd84639764ed13139",
+        "csv_sequence": 261
+      },
+      "fields": {
+        "parking": {
+          "before": null,
+          "after": false
+        },
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "visit_notes": {
+          "before": [
+            "무료이며 어린이박물관 온라인 사전예약 후 교육동 1층에서 예약을 확인합니다. 보호자와 어린이 등 모든 이용자가 예약해야 합니다.",
+            "확인한 2026년 주간 회차는 보호자 동반 연나이 3~9세를 기준으로 하며, 형제자매 동반 예외가 있습니다. 연령은 고정 월령이 아니므로 방문할 회차의 출생연도 기준과 증빙을 확인해 주세요.",
+            "확인한 주간 운영은 화~일 10:00/13:10/14:50/16:30부터 80분입니다. 미래 회차의 운영·잔여석과 2027년 연령 기준은 공식 예약 화면에서 확인해 주세요.",
+            "3층은 보호자와 어린이 모두 양말을 착용해 주세요. 박물관 주차는 장애인 공간만 운영합니다."
+          ],
+          "after": [
+            "무료이며 어린이박물관 온라인 사전예약 후 교육동 1층에서 예약을 확인합니다. 보호자와 어린이 등 모든 이용자가 예약해야 합니다.",
+            "확인한 2026년 주간 회차는 보호자 동반 연나이 3~9세를 기준으로 하며, 형제자매 동반 예외가 있습니다. 연령은 고정 월령이 아니므로 방문할 회차의 출생연도 기준과 증빙을 확인해 주세요.",
+            "확인한 주간 운영은 화~일 10:00/13:10/14:50/16:30부터 80분입니다. 미래 회차의 운영·잔여석과 2027년 연령 기준은 공식 예약 화면에서 확인해 주세요.",
+            "3층은 보호자와 어린이 모두 양말을 착용해 주세요. 박물관 주차는 장애인 공간만 운영합니다.",
+            "서울공예박물관 어린이박물관은 화~일 10:00~17:50에 운영하며 월요일·1월 1일·지정일은 휴관합니다. 일반 차량은 외부 주차장을 이용해 주세요. 관람 대상은 어린이박물관 공식 안내와 방문 회차의 예약 조건을 함께 확인해 주세요."
+          ]
+        }
+      },
+      "source_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+      "reviewed_urls": [
+        "https://craftmuseum.seoul.go.kr/chimsm/introduce"
+      ],
+      "review": "공예박물관 자체 일반 주차 없음(장애인용만 운영). 기존 무료·사전예약·보호자 동반 및 2026년 회차별 연령 안내 유지. 2027년 기준 미확인."
+    }
+  ]
+}

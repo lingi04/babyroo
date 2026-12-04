@@ -1,0 +1,107 @@
+{
+  "baseline_commit": "55184cbf7bdce87793b963640a2c5e2c1dfd9fe2",
+  "baseline_flag": "Omitted in the catalog on reviewed rows; the database column has a NOT NULL TRUE default. No production read.",
+  "updates": [
+    {
+      "id": "nfm-kids-856f90572864",
+      "identity": {
+        "source": "nfm_kids",
+        "source_event_id": "education-13909",
+        "csv_sequence": 3
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        }
+      },
+      "reason": "연령과 일정: 프로그램별 출생연도와 화·목 13:50, 공휴일 제외를 반영 완료.",
+      "evidence_urls": [
+        "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909&pageIndex=1&subType=I"
+      ]
+    },
+    {
+      "id": "discovery-83f1620860592cbe1c4cdeb5",
+      "identity": {
+        "source": "external:www.jfac.or.kr",
+        "source_event_id": "83f1620860592cbe1c4cdeb5",
+        "csv_sequence": 256
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        }
+      },
+      "reason": "예약: 운영자 확인으로 사전 예매 필수 반영. 실시간 잔여석을 확정하지 않음.",
+      "evidence_urls": [
+        "https://nol.yanolja.com/ticket/products/26015484"
+      ]
+    },
+    {
+      "id": "discovery-d0a7e6aa008acd1e018bafb6",
+      "identity": {
+        "source": "external:www.museum.go.kr",
+        "source_event_id": "d0a7e6aa008acd1e018bafb6",
+        "csv_sequence": 259
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        }
+      },
+      "reason": "연령: 5~9세는 권장 대상. 공식 개인예약은 36개월 미만도 예약할 수 있음을 명시하며, 성인 보호자와 어린이의 동반 입장 조건을 적용. 숫자 연령 제한으로 변환하지 않음.",
+      "evidence_urls": [
+        "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do?schM=child&act=intro"
+      ]
+    },
+    {
+      "id": "discovery-117f6b85d4af9732ab01d135",
+      "identity": {
+        "source": "external:facility.ticketlink.co.kr",
+        "source_event_id": "117f6b85d4af9732ab01d135",
+        "csv_sequence": 260
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        }
+      },
+      "reason": "예약: 공식 예매처 안내에 잔여석 현장 판매 명시. 사전 예매 비필수 반영 완료.",
+      "evidence_urls": [
+        "https://nol.yanolja.com/ticket/products/26015158",
+        "https://ticketimage.interpark.com/Play/ITM/Data/Modify/2026/10/2026102010175466.jpg"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "discovery-05fc74a3d5c243dbc0718be7",
+      "reason": "일반 약관과 일부 할인 데이티켓 외에 일반 관객의 공연별 현장 판매 조건 미확정.",
+      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320"
+    },
+    {
+      "id": "discovery-0a10016b02f715da5917c5ed",
+      "reason": "해당 전시와 기간에 적용되는 입장 또는 예약 연령 미확정.",
+      "source_url": "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1"
+    },
+    {
+      "id": "discovery-74eb611ab04986b6f376f9cc",
+      "reason": "공동주최 공연의 별도 사전 예매·현장 판매 조건 미확정.",
+      "source_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1"
+    },
+    {
+      "id": "seoul-culture-bdb26fa2d83e",
+      "reason": "공연이 종료됐으나 주최 측의 현장 참여 조건은 미확정. 종료와 검증 완료를 구분.",
+      "source_url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160290&menuNo=200110"
+    },
+    {
+      "id": "discovery-1368581bd84639764ed13139",
+      "reason": "2027년 적용 회차별 입장 연령 및 예외 미확정.",
+      "source_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199"
+    }
+  ]
+}

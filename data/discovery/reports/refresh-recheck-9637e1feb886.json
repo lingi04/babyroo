@@ -1,0 +1,912 @@
+{
+  "baseline": "9637e1feb8866358dfda2f2e560816f13ebe8862",
+  "changes": [
+    {
+      "id": "nfm-kids-856f90572864",
+      "fields": {
+        "summary": {
+          "before": "상설전시 유물과 빛공해를 주제로 미션을 수행하는 전시 연계 교육입니다. 세부 프로그램별 출생연도 조건이 있으며 상설전 4회차 예약자를 대상으로 13:40 현장 접수합니다.",
+          "after": "어린이박물관 상설전시 연계 체험입니다. 2020~2021년생 유물 찾기는 5월 7일까지, 2017~2019년생 빛공해 미션은 12월 31일까지 운영한다고 안내합니다. 상설전 4회차 예약자를 대상으로 13:40에 현장 접수합니다."
+        },
+        "evidence_urls": {
+          "before": null,
+          "after": [
+            "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909&pageIndex=1&subType=I"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nfm-kids-ce2dc366a355",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://www.nfm.go.kr/kids/main.do"
+          ],
+          "after": [
+            "https://www.nfm.go.kr/kids/main.do",
+            "https://www.nfm.go.kr/home/subIndex/1196.do"
+          ]
+        }
+      }
+    },
+    {
+      "id": "namu-46cfe0b823d7",
+      "fields": {
+        "stroller_friendly": {
+          "before": null,
+          "after": true
+        },
+        "evidence_urls": {
+          "before": [
+            "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+            "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2"
+          ],
+          "after": [
+            "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+            "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2",
+            "https://namu.sdm.go.kr/web/main/bbs/participation_faq/list"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nfm-kids-929f262e1ec3",
+      "fields": {
+        "evidence_urls": {
+          "before": null,
+          "after": [
+            "https://www.nfm.go.kr/user/eduPlan/home/85/dataView.do?eduPlanIdx=3005"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-ecb08e737059b0e653dab24e",
+      "fields": {
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "needs_recheck": {
+          "before": null,
+          "after": false
+        }
+      }
+    },
+    {
+      "id": "discovery-c407d73d3456faf50075cc29",
+      "fields": {
+        "indoor": {
+          "before": null,
+          "after": true
+        },
+        "evidence_urls": {
+          "before": [
+            "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881"
+          ],
+          "after": [
+            "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881",
+            "https://www.seoul.go.kr/seoulgallery/eng/index.do"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-05fc74a3d5c243dbc0718be7",
+      "fields": {
+        "age_year_min": {
+          "before": null,
+          "after": 7
+        },
+        "age_year_basis": {
+          "before": null,
+          "after": "unspecified"
+        },
+        "age_min_months": {
+          "before": 84,
+          "after": null
+        },
+        "evidence_urls": {
+          "before": [
+            "https://classicbiz.kr/View.aspx?No=4324920"
+          ],
+          "after": [
+            "https://classicbiz.kr/View.aspx?No=4324920",
+            "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-83f1620860592cbe1c4cdeb5",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://dongnemudae.com/p/PF304831"
+          ],
+          "after": [
+            "https://dongnemudae.com/p/PF304831",
+            "https://popga.co.kr/content/magazine/648"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-74eb611ab04986b6f376f9cc",
+      "fields": {
+        "age_year_min": {
+          "before": null,
+          "after": 4
+        },
+        "age_year_basis": {
+          "before": null,
+          "after": "unspecified"
+        },
+        "age_min_months": {
+          "before": 48,
+          "after": null
+        },
+        "evidence_urls": {
+          "before": [
+            "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200004&performIdx=37726",
+            "https://sejongpac.or.kr/portal/main/contents.do?menuNo=200352"
+          ],
+          "after": [
+            "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200004&performIdx=37726",
+            "https://sejongpac.or.kr/portal/main/contents.do?menuNo=200352",
+            "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726"
+          ]
+        }
+      }
+    },
+    {
+      "id": "seoul-culture-bdb26fa2d83e",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852"
+          ],
+          "after": [
+            "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852",
+            "https://www.jnfac.or.kr/app/show/view/17556"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-d0a7e6aa008acd1e018bafb6",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do",
+            "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+            "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do"
+          ],
+          "after": [
+            "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do",
+            "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+            "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+            "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-1368581bd84639764ed13139",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+            "https://craftmuseum.seoul.go.kr/chimsm/introduce"
+          ],
+          "after": [
+            "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+            "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+            "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110"
+          ]
+        }
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "nfm-kids-856f90572864",
+      "source_url": "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "국립민속박물관 13909 2026 박물관 선생님의 전시이야기 6세 10세 만 나이 17~19년생 13:50"
+        ],
+        "reviewed_urls": [
+          "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909&pageIndex=1&subType=I",
+          "https://www.nfm.go.kr/kids/main.do"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "[2026년 전시몰입 프로그램] 박물관 선생님의 전시이야기\n교육기간2026-02-26 ~ 2026-12-31",
+      "completion": {
+        "price": "참가비 : 무료",
+        "booking": "참여 방법 : 어린이박물관 상설전 4회차 예약자\n* 현장 접수 시간(13:40) 상설전시1, 2 동시 접수 진행",
+        "venue": "교육장소 : 어린이박물관 상설전시실 1, 2 전시장 내\n교육문의 : 박물관교육과 02)3704-4513, 4541, 4510, 4540\n교육내용 :\n교육내용 - 교육명, 장소/시간, 날짜, 활동 내용으로 구분하여 보여주는 표\n교육명 | 장소/시간 | 날짜 | 활동 내용\n<달토끼와 산토끼>속\n숨어 있는 유물을 찾아라!\n(20~21년생) | 상설전시 1층/2층\n13:50\n(화, 목) | 2월 26일\n~ 5월 7일 |\n상설전시 연계교육\n전시 관련 유물소개\n미션수행을 통한 전시 이해\n총총!\n별이 빛나는 밤\n(17~19년생) | 2월 26일\n~12월 31일 |\n상설전시 연계교육\n빛공해의 의미 이해\n미션수행을 통한 전시 이해\n교육 관련 사진\n|\n상설전시1 | 상설전시2\n[ 교육 접수 시 유의사항 ]\n교육대상 연령은 교육의 난이도에 따라 맞춰졌으며 교육 대상이 아닌 어린이는 참여가 어렵습니다.\n‘박물관 선생님의 전시 이야기’ 교육 운영 시 사진 촬영은 교육 홍보 및 관내 자료로 활용될 수 있으며 미동의 시 교육 참여가 어렵습니다.\n목록\n교육을 2회 이상 불참하셔서\n60일간 교육을 예약할 수 없습니다.\n※ 불참 내역은 [교육 신청현황] 메뉴에서 확인할 수 있습니다.\n확인\n이전에 교육을 1회 불참하셨습니다.\n1회 더 불참 시 60일간 교육을 예약할 수 없습니다.\n※ 불참 내역은 [교육 신청현황] 메뉴에서 확인할 수 있습니다.\n확인\n오늘 하루 그만 보기\n개인정보처리방침\n영상정보처리기기 운영·관리 방침\n클린신고센터\n저작권정책\n누리집 지도\n관련사이트\n국립민속박물관 본관\n국립민속박물관 파주\n한국민속대백과사전\n민속현장조사\n한국문화상자\n국제저널무형유산\n국립민속박물관회\n[03045] 서울특별시 종로구 삼청로 37",
+        "description": {
+          "url": "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909&pageIndex=1&subType=I",
+          "quote": "총총!\n별이 빛나는 밤\n(17~19년생) | 2월 26일\n~12월 31일 |\n상설전시 연계교육\n빛공해의 의미 이해\n미션수행을 통한 전시 이해"
+        }
+      },
+      "supporting_pages": {
+        "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909&pageIndex=1&subType=I": "[2026년 전시몰입 프로그램] 박물관 선생님의 전시이야기\n교육기간2026-02-26 ~ 2026-12-31"
+      },
+      "missing": [
+        "age",
+        "schedule"
+      ],
+      "rejected": [],
+      "fields": {
+        "summary": {
+          "value": "어린이박물관 상설전시 연계 체험입니다. 2020~2021년생 유물 찾기는 5월 7일까지, 2017~2019년생 빛공해 미션은 12월 31일까지 운영한다고 안내합니다. 상설전 4회차 예약자를 대상으로 13:40에 현장 접수합니다.",
+          "quote": "참여 방법 : 어린이박물관 상설전 4회차 예약자\n* 현장 접수 시간(13:40) 상설전시1, 2 동시 접수 진행\n참가비 : 무료\n교육장소 : 어린이박물관 상설전시실 1, 2 전시장 내\n교육문의 : 박물관교육과 02)3704-4513, 4541, 4510, 4540\n교육내용 :\n교육내용 - 교육명, 장소/시간, 날짜, 활동 내용으로 구분하여 보여주는 표\n교육명 | 장소/시간 | 날짜 | 활동 내용\n<달토끼와 산토끼>속\n숨어 있는 유물을 찾아라!\n(20~21년생) | 상설전시 1층/2층\n13:50\n(화, 목) | 2월 26일\n~ 5월 7일 |\n상설전시 연계교육\n전시 관련 유물소개\n미션수행을 통한 전시 이해\n총총!\n별이 빛나는 밤\n(17~19년생) | 2월 26일\n~12월 31일 |\n상설전시 연계교육\n빛공해의 의미 이해\n미션수행을 통한 전시 이해"
+        }
+      }
+    },
+    {
+      "id": "nfm-kids-ce2dc366a355",
+      "source_url": "https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000003",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "국립민속박물관 어린이박물관 전시 관람 예약 연령 제한 12세 영아 내 친구 도깨비 총총 별이 빛나는 밤 공식"
+        ],
+        "reviewed_urls": [
+          "https://www.nfm.go.kr/kids/nfmkid/exhibition/selectReserveView.do",
+          "https://www.nfm.go.kr/home/subIndex/1196.do"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "국립민속박물관 어린이박물관은 무료입니다.",
+      "completion": {
+        "price": "무료 관람입니다.\n(1인당 1일 1회 관람, 재입장 불가)",
+        "booking": "개인관람\n전시장 내에서는 안전사고 예방을 위해 보호자와 어린이가 함께 이동해 주시기 바랍니다.\n홈페이지를 통해 사전 예약하신 분만 입장할 수 있습니다.",
+        "venue": "[03045] 서울특별시 종로구 삼청로 37\n어린이박물관 관람안내",
+        "schedule": "관람시간\n01월 ~ 12월09:30 ~ 16:50\n입장료\n무료 관람입니다.\n(1인당 1일 1회 관람, 재입장 불가)\n휴관일\n매년 1월 1일\n임시 휴관일(2026. 7. 7.) ▶ 관련 안내 보기\n설 당일, 추석 당일",
+        "description": {
+          "url": "https://www.nfm.go.kr/home/subIndex/1196.do",
+          "quote": "내 친구 도깨비\n기간: 2026. 6. 30. ~ 2028. 5. 14.\n장소: 어린이박물관 상설전시1\n상세보기새 창으로 열기\n상설전시2\n총총! 별이 빛나는 밤\n기간: 2024. 10. 30. ~ 2027. 5. 16.\n장소: 어린이박물관 상설전시2"
+        }
+      },
+      "supporting_pages": {
+        "https://www.nfm.go.kr/home/subIndex/1196.do": "어린이박물관 전시\n인쇄",
+        "https://www.nfm.go.kr/kids/nfmkid/exhibition/selectReserveView.do": "어린이박물관은 홈페이지를 통해 매일 오전 9시에 2주 내의 예약이 가능합니다."
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "namu-46cfe0b823d7",
+      "source_url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "서대문자연사박물관 개인관람 입장 연령 제한 모든 연령 나이 제한 site:namu.sdm.go.kr"
+        ],
+        "reviewed_urls": [
+          "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "https://namu.sdm.go.kr/web/main/bbs/participation_faq/list"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "관람료 | 관람안내 | 관람안내 | 서대문자연사박물관",
+      "completion": {
+        "price": "관람료 테이블 표이며 구분, 금액(개인, 단체), 비고, 정보를 포함\n구분 | 금액 | 비고\n(만 나이로 적용)\n개인 | 단체(20명 이상)\n어린이 | 3,000원 | 2,400원 | 5~12세\n청소년·군인 | 4,000원 | 3,200원 | 13~18세 하사 이하 군인(전투경찰, 의무경찰, 경비교도 포함)\n어른 | 7,000원 | 5,600원 | 19~64세\n영유아·노인 | 무료 | 무료 | 4세 이하 및 65세 이상",
+        "booking": "현재 입장권 사전 예매는 불가하며, 현장 예매만 가능합니다.",
+        "venue": "서울시 서대문구 연희로32길 51(연희동) 03718",
+        "schedule": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+          "quote": "3월~10월 | 평일 | 09:00 ~ 18:00 | 17시까지 가능\n토요일·공휴일 | 09:00 ~ 19:00 | 18시까지 가능\n11월~2월 | 평일 | 09:00 ~ 17:00 | 16시까지 가능\n토요일·공휴일 | 09:00 ~ 18:00 | 17시까지 가능\n휴관안내\n서대문자연사박물관 휴관일은 매주 월요일과 1월1일, 설날, 추석 당일입니다.\n단, 월요일이 공휴일이면 다음날 휴관합니다."
+        },
+        "description": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2",
+          "quote": "중앙홀 | 398.16㎡ | 안내데스크, 대형 공룡전시물\n인간과 자연관 | 489.3㎡ | 생태계, 생산자, 소비자, 분해자, 기후변화, 멸종위기종(총 6개 전시 섹션)\n생명진화관 | 1,068.6㎡ | 생명의 기원과 탄생, 고생대, 중생대, 신생대, 해양포유류, 육/해상 다양성, 한국의 상어(총 8개 섹션)\n지구환경관 | 528.62㎡ | 우주의 시작, 우주의 역사, 태양계, 역동하는 지구, 지질현상, 동굴 속 탐험, 광물, 암석, 한반도 30억년 이야기(총 9개 섹션)"
+        }
+      },
+      "supporting_pages": {
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time": "관람시간 | 관람안내 | 관람안내 | 서대문자연사박물관",
+        "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2": "시설 소개 | 박물관 소개 | 박물관 소개 | 서대문자연사박물관",
+        "https://namu.sdm.go.kr/web/main/bbs/participation_faq/list": "서대문자연사박물관은 서울 시내에서 공룡 전시를 관람할 수 있는 자연사박물관입니다."
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {
+        "stroller_friendly": {
+          "value": true,
+          "url": "https://namu.sdm.go.kr/web/main/bbs/participation_faq/list",
+          "quote": "유모차, 휠체어로 관람이 가능한가요?\nA.\n엘리베이터로 이동이 가능하며 지하 나무홀 이용이 불가합니다.(나무홀 지하 중층위치)"
+        }
+      }
+    },
+    {
+      "id": "nfm-kids-929f262e1ec3",
+      "source_url": "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13916",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "국립민속박물관 어린이박물관 2026 문화나눔 얼쑤 좋다 탈춤 한마당 13916 교육 일정 8월 9월 10월 11월"
+        ],
+        "reviewed_urls": [
+          "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13916&pageIndex=1&subType=I",
+          "https://www.nfm.go.kr/user/eduPlan/home/85/dataView.do?eduPlanIdx=3005"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "[2026년 문화나눔] 얼쑤 좋다! 탈춤 한마당\n교육기간2026-08-19 ~ 2026-12-31",
+      "completion": {
+        "age": "대상 : 초·중·고등 특수학급(장애 어린이), 장애인, 노인 단체",
+        "price": "참 가 비 : 무료",
+        "venue": "교육장소 : 박물관 / 신청 기관",
+        "description": {
+          "url": "https://www.nfm.go.kr/user/eduPlan/home/85/dataView.do?eduPlanIdx=3005",
+          "quote": "<한국인의 일 년> 상설전시연계 교육\n강강술래 주제교육: 박물관 속 탈춤 체험\n한국 연희의 대표적인 놀이인 탈춤을 이해하고 탈의 종류와 춤을 체험하며 즐기는 교육"
+        }
+      },
+      "supporting_pages": {
+        "https://www.nfm.go.kr/user/eduPlan/home/85/dataView.do?eduPlanIdx=3005": "[2026년 문화나눔] 얼쑤 좋다! 탈춤 한마당",
+        "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13916&pageIndex=1&subType=I": "[2026년 문화나눔] 얼쑤 좋다! 탈춤 한마당"
+      },
+      "missing": [
+        "booking",
+        "schedule"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "namu-80d7d26e11d1",
+      "source_url": "https://namu.sdm.go.kr/web/main/exhibition/event/current/view",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "서대문자연사박물관 극한 식물 2026 10 1 2027 6 20 관람 대상 연령 요금 예약 전시 관람시간"
+        ],
+        "reviewed_urls": [
+          "https://namu.sdm.go.kr/web/main/exhibition/event/current/view",
+          "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+          "https://scienceine.com/news/n7a0bb922f9",
+          "https://www.scicenter.or.kr/bbs/board.php?bo_table=member_news&wr_id=16177&page=3"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "Verified this edition and the museum’s general admission fee, walk-up ticketing and hours. Fee bands are not admission age limits; no explicit exhibition-specific eligibility was verified."
+      },
+      "identity_quote": "극한 식물 Extreme Plants\n전시명\n극한 식물 Extreme Plants\n전시장소\n2층 기획전시실\n전시구분\n기획전시\n전시기간\n2026-10-01 ~ 2027-06-20",
+      "completion": {
+        "price": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "quote": "관람료 테이블 표이며 구분, 금액(개인, 단체), 비고, 정보를 포함\n구분\n금액\n비고\n(만 나이로 적용)\n개인\n단체(20명 이상)\n어린이\n3,000원\n2,400원\n5~12세\n청소년·군인\n4,000원\n3,200원\n13~18세 하사 이하 군인(전투경찰, 의무경찰, 경비교도 포함)\n어른\n7,000원\n5,600원\n19~64세\n영유아·노인\n무료\n무료\n4세 이하 및 65세 이상"
+        },
+        "booking": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "quote": "현재 입장권 사전 예매는 불가하며, 현장 예매만 가능합니다."
+        },
+        "venue": "서울시 서대문구 연희로32길 51(연희동) 03718",
+        "schedule": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+          "quote": "서대문자연사박물관의 관람시간은 평일과 공휴일, 계절에 따라 다르게 운영됩니다.\n방문하시기 전에 아래 관람시간을 확인하시기 바랍니다.\n관람시간 안내 : 구분,관람시간,매표 및 입장마감시간으로 나타낸 표\n구분\n관람시간\n매표 및 입장마감 시간\n3월~10월\n평일\n09:00 ~ 18:00\n17시까지 가능\n토요일·공휴일\n09:00 ~ 19:00\n18시까지 가능\n11월~2월\n평일\n09:00 ~ 17:00\n16시까지 가능\n토요일·공휴일\n09:00 ~ 18:00\n17시까지 가능\n휴관안내\n서대문자연사박물관 휴관일은 매주 월요일과 1월1일, 설날, 추석 당일입니다.\n단, 월요일이 공휴일이면 다음날 휴관합니다."
+        },
+        "description": "이번 전시에서는 극한의 크기\n·\n시간\n·\n환경\n·\n생존술이라는\n네 가지 이야기를 따라 극한 식물들을 만나 보려 합니다\n.\n거대한 식물 모형과 썩은 고기 냄새를 풍기는 꽃의 냄새 체험을 통해\n그 모습을 가까이에서 느껴 보세요\n."
+      },
+      "supporting_pages": {
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee": "현재 입장권 사전 예매는 불가하며, 현장 예매만 가능합니다.\n아래 관람료 확인후, 방문 부탁드립니다.\n관람료 테이블 표이며 구분, 금액(개인, 단체), 비고, 정보를 포함\n구분\n금액\n비고\n(만 나이로 적용)\n개인\n단체(20명 이상)",
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time": "휴관안내\n서대문자연사박물관 휴관일은 매주 월요일과 1월1일, 설날, 추석 당일입니다.\n단, 월요일이 공휴일이면 다음날 휴관합니다.\n개인정보처리방침\n서울시 서대문구 연희로32길 51(연희동) 03718"
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "namu-01933f33b291",
+      "source_url": "https://namu.sdm.go.kr/web/main/exhibition/special/current/view",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "서대문자연사박물관 갯벌 생명이 드러나는 시간의 땅 2026 11 10 2027 3 28 관람 연령 대상 요금 예약",
+          "\"갯벌\" \"생명이 드러나는 시간의 땅\" \"서대문자연사박물관\" 전시 2026"
+        ],
+        "reviewed_urls": [
+          "https://namu.sdm.go.kr/web/main/exhibition/special/current/view",
+          "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+          "https://www.sdm.go.kr/culture/attraction/sub2040.do"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "Verified this edition and the museum’s general admission fee, walk-up ticketing and hours. Fee bands are not admission age limits; no explicit exhibition-specific eligibility was verified."
+      },
+      "identity_quote": "갯벌, 생명이 드러나는 시간의 땅\n전시명\n갯벌, 생명이 드러나는 시간의 땅\n전시장소\n1층 특별전시실\n전시구분\n특별전시\n전시기간\n2026-11-10 ~ 2027-03-28",
+      "completion": {
+        "price": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "quote": "관람료 테이블 표이며 구분, 금액(개인, 단체), 비고, 정보를 포함\n구분\n금액\n비고\n(만 나이로 적용)\n개인\n단체(20명 이상)\n어린이\n3,000원\n2,400원\n5~12세\n청소년·군인\n4,000원\n3,200원\n13~18세 하사 이하 군인(전투경찰, 의무경찰, 경비교도 포함)\n어른\n7,000원\n5,600원\n19~64세\n영유아·노인\n무료\n무료\n4세 이하 및 65세 이상"
+        },
+        "booking": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+          "quote": "현재 입장권 사전 예매는 불가하며, 현장 예매만 가능합니다."
+        },
+        "venue": "서울시 서대문구 연희로32길 51(연희동) 03718",
+        "schedule": {
+          "url": "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+          "quote": "서대문자연사박물관의 관람시간은 평일과 공휴일, 계절에 따라 다르게 운영됩니다.\n방문하시기 전에 아래 관람시간을 확인하시기 바랍니다.\n관람시간 안내 : 구분,관람시간,매표 및 입장마감시간으로 나타낸 표\n구분\n관람시간\n매표 및 입장마감 시간\n3월~10월\n평일\n09:00 ~ 18:00\n17시까지 가능\n토요일·공휴일\n09:00 ~ 19:00\n18시까지 가능\n11월~2월\n평일\n09:00 ~ 17:00\n16시까지 가능\n토요일·공휴일\n09:00 ~ 18:00\n17시까지 가능\n휴관안내\n서대문자연사박물관 휴관일은 매주 월요일과 1월1일, 설날, 추석 당일입니다.\n단, 월요일이 공휴일이면 다음날 휴관합니다."
+        },
+        "description": "갯벌은 하루에 두 번, 밀물이 되면 바닷물에 덮이고 썰물이 되면 땅으로 드러나는 공간이다.\n갯벌은 육상과 해양, 두 생태계가 만나는 전이지대로 생물다양성이 풍부하며\n퇴적물 내 유기물이 축적된 탄소 저장고이다.\n이번 전시를 통해 생태계의 보고이자 기후 위기 시대의 희망인 갯벌이 갖는 중요성을 알아보고\n자연과 인간의 지속 가능한 공존을 모색해보자."
+      },
+      "supporting_pages": {
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee": "현재 입장권 사전 예매는 불가하며, 현장 예매만 가능합니다.\n아래 관람료 확인후, 방문 부탁드립니다.\n관람료 테이블 표이며 구분, 금액(개인, 단체), 비고, 정보를 포함\n구분\n금액\n비고\n(만 나이로 적용)\n개인\n단체(20명 이상)",
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time": "휴관안내\n서대문자연사박물관 휴관일은 매주 월요일과 1월1일, 설날, 추석 당일입니다.\n단, 월요일이 공휴일이면 다음날 휴관합니다.\n개인정보처리방침\n서울시 서대문구 연희로32길 51(연희동) 03718"
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-ecb08e737059b0e653dab24e",
+      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "2026 12 2 12 27 세종문화회관 크리스마스 캐럴 M씨어터 시놉시스 2021년 예매 주소 공연",
+          "site:sejongpac.or.kr \"크리스마스 캐럴\" \"2026.12.02\" \"세종대로 175\" 공연 예매 세종M씨어터"
+        ],
+        "reviewed_urls": [
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
+          "https://www.sejongpac.or.kr/portal/bbs/B0000065/view.do?nttId=50066&menuNo=200568&pageIndex=1",
+          "https://www.sejongpac.or.kr/portal/main/contents.do?menuNo=200357",
+          "https://ticket.yes24.com/Perf/56551",
+          "https://www.sejongpac.or.kr/portal/bbs/B0000063/view.do?nttId=50239&menuNo=200568&pageIndex=1"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "The organizer’s audition notice confirms the same stage production and supplies its synopsis; audition eligibility is not audience eligibility. The Korean audience rule is the explicit 2021-or-earlier birth cohort with documentary proof, not a fixed month bound. Same-day options depend on remaining seats; current seat availability was not checked. YES24’s live fetch returned a bot block."
+      },
+      "identity_quote": "공연일정\n26 세종시즌\n크리스마스 캐럴\n프로그램북 보기\n관심공연\nEN\n공연일정 중 공연에 대한 정보 테이블로 기간, 장소, 시간 및 세부일정 정보를 제공합니다.\n기간\n장소\n시간 및 세부일정\n기간\n2026.12.02(수)\n                        ~ 2026.12.27(일)\n장소\n세종M씨어터",
+      "completion": {
+        "age": "(2021년 포함 이전 출생자)",
+        "price": "티켓\nR석\n80,000원\nS석\n60,000원",
+        "booking": "③ 방문 예매 서비스\n1. 서비스플라자 (운영시간 10:00~20:00 연중무휴, 점심시간 13:00~14:00) 고객은 세종라운지에 위치한 서비스플라자를 직접 방문하여 티켓 예매할 수 있으며, 전화(콜센터)나 인터넷으로 예매한 티켓을 발권할 수 있습니다. 또한 세종문화티켓을 통해 티켓을 예매한 경우에 한하여 티켓 예매에 필요한 변경이나 환불 등 전반적인 업무 처리가 가능합니다.\n2. 공연장 매표소는 대극장, M씨어터, S씨어터, 체임버홀, 꿈의숲아트센터 등에 위치하고 있으며, 공연 시작 1시간 30분 전부터 인터미션까지 운영합니다. 단, 인터미션이 없는 공연은 공연시작 후 30분까지 운영하고, 고객은 공연장 매표소에서 전화나 인터넷, 모바일로 예매한 당일 공연 티켓을 발권할 수 있으며, 당일 공연의 잔여 좌석이 남아있을 경우 바로 티켓을 구매할 수 있습니다. 디지털티켓의 경우 고객이 직접 온라인으로 발권할 수 있습니다.",
+        "venue": "재단법인 세종문화회관 서울특별시 종로구 세종대로 175 (세종로) (우)03172",
+        "schedule": "기간\n2026.12.02(수)\n                        ~ 2026.12.27(일)\n장소\n세종M씨어터\n위치보기\n시간\n12.02(수)\n1회차    19:30\n12.03(목)\n1회차    19:30\n12.04(금)\n1회차    19:30\n12.05(토)\n1회차    15:00\n2회차    19:00\n12.06(일)\n1회차    15:00\n12.08(화)\n1회차    19:30\n12.09(수)\n1회차    19:30\n12.10(목)\n1회차    19:30\n12.11(금)\n1회차    19:30\n12.12(토)\n1회차    15:00\n2회차    19:00\n12.13(일)\n1회차    15:00\n12.15(화)\n1회차    19:30\n12.16(수)\n1회차    19:30\n12.17(목)\n1회차    19:30\n12.18(금)\n1회차    19:30\n12.19(토)\n1회차    15:00\n2회차    19:00\n12.20(일)\n1회차    15:00\n12.22(화)\n1회차    19:30\n12.23(수)\n1회차    19:30\n12.24(목)\n1회차    19:30\n12.25(금)\n1회차    15:00\n2회차    19:00\n12.26(토)\n1회차    15:00\n2회차    19:00\n12.27(일)\n1회차    15:00",
+        "description": {
+          "url": "https://www.sejongpac.or.kr/portal/bbs/B0000065/view.do?nttId=50066&menuNo=200568&pageIndex=1",
+          "quote": "뮤지컬\n<\n크리스마스 캐럴\n>\n은 찰스 디킨스의 동명 소설을 원작으로\n,\n크리스마스 이브에 과거\n·\n현재\n·\n미래를 마주한 스크루지가 회복과 용서\n,\n연대의 의미를 깨닫게 되는 이야기를 그린 작품입니다\n."
+        }
+      },
+      "supporting_pages": {
+        "https://www.sejongpac.or.kr/portal/bbs/B0000065/view.do?nttId=50066&menuNo=200568&pageIndex=1": "1.\n공연개요\n-\n공연명\n:\n뮤지컬\n<\n크리스마스 캐럴\n>\n-\n공연일정\n: 2026.12.2(\n수\n) ~ 2026.12.27(\n일\n)\n-\n장소\n:\n세종문화회관\nM\n씨어터"
+      },
+      "missing": [],
+      "rejected": [],
+      "fields": {
+        "indoor": {
+          "value": true,
+          "quote": "4. M씨어터 시설안내\n- M씨어터 매표소 및 키오스크는 M씨어터 로비 1층에 위치합니다.\n- 무인 물품보관함은 M씨어터 로비 1층에 마련되어 있습니다.\n- 객석 2층으로 올라가는 엘리베이터가 없으니 예매 시 참고 부탁드립니다."
+        }
+      }
+    },
+    {
+      "id": "discovery-c407d73d3456faf50075cc29",
+      "source_url": "https://mediahub.seoul.go.kr/archives/2020092",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "서울탐험대 내친구서울관 2026 11 20 2027 2 28 전시 관람 나이 제한 일요일 무료 서울시",
+          "\"서울탐험대\" \"누구나\" site:seoul.go.kr 2026 전시 내친구서울관",
+          "\"100만여 명 찾은 내친구서울관\" \"서울탐험대\" 누구나 2026 전시 보도자료 서울시",
+          "site:opengov.seoul.go.kr \"서울탐험대\" 2026 내친구서울관 100만",
+          "site:seoul.go.kr/seoulgallery \"서울탐험대\" \"11월 20일 OPEN 안내\" 881"
+        ],
+        "reviewed_urls": [
+          "https://mediahub.seoul.go.kr/archives/2020092",
+          "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881",
+          "https://koreagenda.com/ko/events/event-2026-f02a56",
+          "https://www.seoul.go.kr/seoulgallery",
+          "https://www.seoul.go.kr/seoulgallery/eng/index.do"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "Official exhibition and gallery pages establish visit conditions, including the gallery’s Sunday and holiday closures. The 6-to-elementary requirement belongs to a separate workshop, not this exhibition. A third-party listing says all ages, but no explicit exhibition admission age rule was verified from the organizer."
+      },
+      "identity_quote": "내친구서울관 기획전시 ‘서울탐험대’\n○ 일시 : 2026. 11. 20 ~ 2027. 2. 28 월~목 9:00~19:00 금~토 9:00~21:00\n※ 사전예약 없이 참여 가능\n○ 장소 : 서울 중구 세종대로 110 서울시청 지하 1층 내친구서울관\n○ 관람료 : 무료",
+      "completion": {
+        "price": "○ 관람료 : 무료",
+        "booking": "※ 사전예약 없이 참여 가능",
+        "venue": "○ 장소 : 서울 중구 세종대로 110 서울시청 지하 1층 내친구서울관",
+        "schedule": {
+          "url": "https://www.seoul.go.kr/seoulgallery/eng/index.do",
+          "quote": "Visiting Hours and Admission Fee\nVisiting Hours\n(Mon-Thu) 09:00 ~ 19:00\n(Fri-Sat) 09:00 ~ 21:00\n*Public Holidays:09:00 ~ 18:00\n*Closed: Sundays, Jan 1, Lunar New Year & Chuseok Day"
+        },
+        "description": "③함께 만드는 서울\n에서는 서울을 대표하는 건물의 생김새를 살펴보고 블록으로 직접 랜드마크를 만들어 본다.\n④서울을 맞춰봐\n구간에서는 아이와 부모가 서울의 자연과 역사, 일상에 관한 퀴즈를 함께 푼다. 질문을 읽고 답을 예상한 뒤 정답을 직접 확인하는 방식이다.\n미로의 마지막 구간인\n⑤서울에게 보내는 편지\n에서는 서울에 바라는 점을 적거나 가족과 친구에게 소개하고 싶은 서울의 모습을 엽서에 담는다."
+      },
+      "supporting_pages": {
+        "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881": "<서울탐험대> 전시 11월 20일 OPEN 안내\n2026-11-09\n2608\n[안내]\n일시: 26. 11. 20~\n장소: 서울시청 지하1층 내친구서울관 1/2관 사이 로비",
+        "https://www.seoul.go.kr/seoulgallery/eng/index.do": "Visiting Hours and Admission Fee\nVisiting Hours\n(Mon-Thu) 09:00 ~ 19:00\n(Fri-Sat) 09:00 ~ 21:00\n*Public Holidays:09:00 ~ 18:00\n*Closed: Sundays, Jan 1, Lunar New Year & Chuseok Day\nAdmission Fee\nFree"
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {
+        "indoor": {
+          "value": true,
+          "url": "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881",
+          "quote": "장소: 서울시청 지하1층 내친구서울관 1/2관 사이 로비"
+        }
+      }
+    },
+    {
+      "id": "discovery-05fc74a3d5c243dbc0718be7",
+      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "2026 12 5 송년 가족 음악회 산타가 된 도둑 세종문화회관 2019년생 입장권 현장 예매 세종대로 175",
+          "site:sejongpac.or.kr \"2019년 포함 이전 출생자\" \"송년 가족 음악회\" \"연 나이\" 2026 12월 5일"
+        ],
+        "reviewed_urls": [
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+          "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377",
+          "https://classicbiz.kr/View.aspx?No=4324920",
+          "https://ticket.yes24.com/Perf/56626",
+          "https://nol.yanolja.com/ticket/products/P0004457"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "Official birth cohort takes precedence over conflicting ticket-vendor age snippets; no named whole-year basis verified. The source describes ticketing and collection but does not establish that advance reservation is mandatory."
+      },
+      "identity_quote": "＜송년 가족 음악회＞ 추가 오픈 안내",
+      "completion": {
+        "age": "7세 이상 관람 가능\n(2019년 포함 이전 출생자)",
+        "price": "R석\n50,000원\nS석\n40,000원\nA석\n30,000원",
+        "schedule": "2026.12.05(토)\t세종대극장\n위치보기\n\t\n17:00",
+        "venue": {
+          "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377",
+          "quote": "공연장명\n세종문화회관 세종대극장\n주소\n서울특별시 종로구 세종대로 175 세종문화회관"
+        },
+        "description": {
+          "url": "https://classicbiz.kr/View.aspx?No=4324920",
+          "quote": "이영만 서울시합창단 단장의 지휘 아래 서울시합창단과 서울시소년소녀합창단이 함께 무대에 올라 정통 캐럴부터 창작 칸타타까지 전 세대가 함께 즐길 수 있는 합창 레퍼토리를 선보인다."
+        }
+      },
+      "supporting_pages": {
+        "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377": "송년 가족 음악회\n\n기간\n2026-12-05~2026-12-05 (예정)",
+        "https://classicbiz.kr/View.aspx?No=4324920": "세종문화회관 서울시합창단은 오는 12월 5일(토) 세종문화회관 대극장에서 ‘송년 가족 음악회’를 개최한다."
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {
+        "age_year_min": {
+          "value": 7,
+          "quote": "7세 이상 관람 가능\n(2019년 포함 이전 출생자)"
+        },
+        "age_year_basis": {
+          "value": "unspecified",
+          "quote": "7세 이상 관람 가능\n(2019년 포함 이전 출생자)"
+        },
+        "age_min_months": {
+          "value": null,
+          "quote": "7세 이상 관람 가능\n(2019년 포함 이전 출생자)"
+        }
+      }
+    },
+    {
+      "id": "discovery-0a10016b02f715da5917c5ed",
+      "source_url": "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "2026 DIMA 아기 매머드 디마와 함께하는 빙하기 탐험 서울백제어린이박물관 관람 연령 누구나 주소 올림픽로 424",
+          "서울백제어린이박물관 2026 12월 주말 공휴일 상설전시 12월 2026 모든 연령 36개월 서울백제어린이박물관 관람 모집 예약"
+        ],
+        "reviewed_urls": [
+          "https://baekjemuseum.seoul.go.kr/dreamvillage/index.jsp",
+          "https://mediahub.seoul.go.kr/archives/2020125",
+          "https://etfcal.com/programs/S240429112658694635",
+          "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240429112658694635",
+          "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240429112658694635&locale=ko"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "The museum’s age-specific notice is for the separate kids cafe. A third-party calendar identifies a family audience for December permanent-gallery weekend sessions, not a verified exhibition-wide age cutoff. The official linked booking page timed out in the browser and the extract showed an earlier booking period, so it was not used. The museum home also notes a Monday public-holiday exception and January 1 closure; the city article reports regular hours."
+      },
+      "identity_quote": "[전시안내] 서울백제어린이박물관 특별전 <DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험> 개막 안내",
+      "completion": {
+        "description": "서울백제어린이박물관은 아기 매머드 '디마'와 함께 빙하기의 자연을 탐험하는 특별전시를 선보입니다.",
+        "booking": "- 특별전 《DIMA》는 별도 예약 없이 상설전시 입장과 함께 관람하실 수 있습니다.\n\n \n\n  • 평일: 자율관람\n\n  • 주말 및 공휴일: 회차별 관람(사전예약 및 현장접수)\n\n  ※주말 및 공휴일은 상설전시 사전예약을 권장합니다.",
+        "venue": "서울특별시 송파구 올림픽로 424 서울백제어린이박물관",
+        "price": {
+          "url": "https://mediahub.seoul.go.kr/archives/2020125",
+          "quote": "○ 관람료 : 무료"
+        },
+        "schedule": {
+          "url": "https://mediahub.seoul.go.kr/archives/2020125",
+          "quote": "○ 기간 : 2026. 11. 17. ~ 2027. 3. 7.\n○ 관람시간 : 화~금요일 9:00~18:00 , 주말·공휴일 9:30~17:30(상설전시는 사전예약)\n※매주 월요일 휴관"
+        }
+      },
+      "supporting_pages": {
+        "https://mediahub.seoul.go.kr/archives/2020125": "서울백제어린이박물관 특별전 ‘DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험’\n○ 기간 : 2026. 11. 17. ~ 2027. 3. 7."
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-83f1620860592cbe1c4cdeb5",
+      "source_url": "https://www.jfac.or.kr/site/child/childProgram/view?pgIdx=372",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "2026 산타찾기 아이들극장 12월 4 25 예매 필수 현장 티켓 입장 줄거리 종로 성균관로 91 예매처 NOL"
+        ],
+        "reviewed_urls": [
+          "https://nol.yanolja.com/ticket/products/26015484",
+          "https://dongnemudae.com/p/PF304831",
+          "https://popga.co.kr/content/magazine/648"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "Official organizer and NOL agree December 4 is a group-only performance, not general-purchase availability; December 5–6 have no performances. NOL browser capture was a short stub, but web extraction supplied advance-sales cutoff and on-site ticket pickup; neither establishes a general requirement to book in advance."
+      },
+      "identity_quote": "아이들극장 연말공연 <산타찾기>\n기간\t2026-12-04(Fri) ~ 2026-12-25(Fri)",
+      "completion": {
+        "age": "36개월 이상",
+        "price": "가격\t30,000\n부가비용\t없음",
+        "venue": "(03066) 서울시 종로구 성균관로 91 아이들극장(혜화동 1-21)",
+        "schedule": "기간\t2026-12-04(Fri) ~ 2026-12-25(Fri)\n장소\t\n아이들극장\n가격\t30,000\n부가비용\t없음\n관람등급\t36개월 이상\n문의\t02-2088-4290\n비고\t금 19:30 , 크리스마스이브 19:30, 토·일·크리스마스 13:00 / 16:00\n※단, 12월 5일(토), 6일(일) 공연없음\n※12월 4일(금) 공연은 단체 관람으로 인해 예매가 마감되었습니다.",
+        "description": {
+          "url": "https://popga.co.kr/content/magazine/648",
+          "quote": "아이들은 극장에 들어서는 순간부터 요정들과 함께 이야기에 참여할 수 있어요. 이야기를 따라가는 동안 밴드의 라이브 연주에도 귀 기울여 보세요. 자동차 경적과 지하철 소리처럼 익숙한 도시의 소리가 무대에서 음악으로 바뀌는 재미를 발견할 수 있답니다."
+        }
+      },
+      "supporting_pages": {
+        "https://popga.co.kr/content/magazine/648": "| 아이들극장 연말공연 〈산타찾기〉, 사라진 산타를 찾는 밴드 라이브 가족극"
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-74eb611ab04986b6f376f9cc",
+      "source_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "2026 유니버설발레단 호두까기인형 12월 17 30 4세 2022년 12월 31일 연 나이 예매 입장권 세종문화회관 세종대로 175"
+        ],
+        "reviewed_urls": [
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726",
+          "https://www.universalballet.com/kr/bbs/board.php?bo_table=perf&wr_id=906&sfl=wr_1&stx=2026-12",
+          "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200004&performIdx=37726",
+          "https://sejongpac.or.kr/portal/main/contents.do?menuNo=200352"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "Official detailed listing states 2022-born children are included and requires age documentation for children. No named age basis or mandatory advance booking verified. The announcement’s 종료 is for the ticket-opening notice, not performance availability. The saved ticket URL extract returned generic terms only; the official program URL with the same performance ID provided the actual performance details."
+      },
+      "identity_quote": "제목\t유니버설발레단 <호두까기인형> 티켓 오픈 안내\n티켓오픈일\t2026년 10월 15일(목) 14:00\n티켓오픈회차\t2026년 12월 17일(목) ~ 2026년 12월 30일(수)",
+      "completion": {
+        "age": "4세 이상(2022년 12월 31일 이전 출생자)",
+        "price": "티켓가격 : VIP석 14만원ㅣ R석 12만원ㅣ S석 9만원ㅣA석 6만원ㅣB석 3만원",
+        "description": "왕자가 된 호두까기인형과 클라라는 눈송이 요정들의 축복 속에 사슴 썰매를 타고 환상의 나라로 여행을 떠난다.",
+        "schedule": {
+          "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726",
+          "quote": "2026.12.17(목) ~ 2026.12.30(수)\t세종대극장\n위치보기\n\t\n12.17(목)\n1회차    19:30\n12.18(금)\n1회차    19:30\n12.19(토)\n1회차    14:00\n2회차    18:00\n12.20(일)\n1회차    14:00\n2회차    18:00\n12.22(화)\n1회차    19:30\n12.23(수)\n1회차    19:30\n12.24(목)\n1회차    19:30\n12.25(금)\n1회차    14:00\n2회차    18:00\n12.26(토)\n1회차    14:00\n2회차    18:00\n12.27(일)\n1회차    14:00\n2회차    18:00\n12.29(화)\n1회차    19:30\n12.30(수)\n1회차    19:30\n일정 더보기"
+        },
+        "venue": "재단법인 세종문화회관 서울특별시 종로구 세종대로 175 (세종로) (우)03172"
+      },
+      "supporting_pages": {
+        "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726": "2026 유니버설발레단 ＜호두까기인형＞"
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {
+        "age_year_min": {
+          "value": 4,
+          "quote": "4세 이상(2022년 12월 31일 이전 출생자)"
+        },
+        "age_year_basis": {
+          "value": "unspecified",
+          "quote": "4세 이상(2022년 12월 31일 이전 출생자)"
+        },
+        "age_min_months": {
+          "value": null,
+          "quote": "4세 이상(2022년 12월 31일 이전 출생자)"
+        }
+      }
+    },
+    {
+      "id": "seoul-culture-bdb26fa2d83e",
+      "source_url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160290&menuNo=200110",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "고래바위에서 기다려 2026 12월 2일 중랑구립정보도서관 중랑문화재단 예매 36개월",
+          "\"고래바위에서 기다려\" \"2026\" site:jnfac.or.kr OR site:jnlib.sen.go.kr OR site:culture.seoul.go.kr",
+          "site:jnfac.or.kr \"고래바위에서 기다려\" \"12. 2\"",
+          "중랑구립정보도서관 오시는길 신내로15길 197 중랑문화재단 강당 도서관"
+        ],
+        "reviewed_urls": [
+          "https://www.jnfac.or.kr/app/show/view/17556",
+          "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852",
+          "https://stheater.or.kr/perform-ad/?bmode=view&idx=175879612",
+          "https://naver.me/5reXrzG4",
+          "https://map.naver.com/p/entry/place/1100296901"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "[중랑문화재단] 2026 찾아가는 유랑극단 [고래바위에서 기다려]\n장소\n중랑구립정보도서관 4층 강당\n기간\n2026-12-02 ~ 2026-12-02",
+      "completion": {
+        "age": "관람연령 : 36개월 이상",
+        "price": "관 람 료 : 전석 무료",
+        "venue": {
+          "url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852",
+          "quote": "- 장소: 중랑구립정보도서관 강당\n- 위치 : 서울시 중랑구 신내로15길 197, 중랑구립정보도서관"
+        },
+        "schedule": {
+          "url": "https://www.jnfac.or.kr/app/show/view/17556",
+          "quote": "관람일정\t2026-12-02 16:00 ~ 2026-12-02 17:00"
+        },
+        "description": "배우들이 무대에 누워 펼치는 색다른 넌버벌 연극 <고래바위에서 기다려>! 구불구불한 골판지와 종이 오브제, 블랙라이트가 만나 하얀 스크린 위에 바다와 고래 뱃속, 상상의 세계가 펼쳐집니다."
+      },
+      "supporting_pages": {
+        "https://www.jnfac.or.kr/app/show/view/17556": "2026 찾아가는 유랑극단 「고래바위에서 기다려」",
+        "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852": "- 장소: 중랑구립정보도서관 강당\n- 위치 : 서울시 중랑구 신내로15길 197, 중랑구립정보도서관"
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-d0a7e6aa008acd1e018bafb6",
+      "source_url": "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "국립중앙박물관 어린이박물관 새롭게 관찰해요 아하 발견과 공감 입장 연령 제한 36개월 5세",
+          "site:museum.go.kr \"새롭게 관찰해요\" \"5세\" 어린이박물관 제한 아하 발견과 공감",
+          "site:museum.go.kr \"어린이박물관은 온라인\" \"5세~9세\" 이용안내 C0102000000"
+        ],
+        "reviewed_urls": [
+          "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do",
+          "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+          "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+          "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "아하! 발견과 공감\n새롭게 관찰해요\n기간\t2021-12-15 ~ 현재",
+      "completion": {
+        "price": {
+          "url": "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do",
+          "quote": "Free (Reservation required)"
+        },
+        "booking": {
+          "url": "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+          "quote": "현장 발권은 불가능하며, 어린이박물관 입구에서 모바일 티켓 확인 후 입장하실 수 있습니다."
+        },
+        "venue": {
+          "url": "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do",
+          "quote": "어린이박물관 주소\n\n위치\n\n04383 서울 특별시 용산구 서빙고로 137(용산동6가 168-6)"
+        },
+        "schedule": {
+          "url": "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+          "quote": "2026년 8월 18일(화)부터 이용시간 안내 - 회차, 시간, 예약 정원(개인 및 단체) 정보 제공\n회차\t시간\t예약 정원\n(개인 및 단체)\n1회\t9:30~10:50 (80분)\t320명\n2회\t11:00~12:20 (80분)\t320명\n3회\t13:00~14:20 (80분)\t320명\n4회\t14:30~15:50 (80분)\t320명\n5회\t16:00~17:20 (80분)\t320명"
+        },
+        "description": "매일 보는 것처럼 익숙한 것을 새롭게 보려면 어떻게 해야 할까요? 망원경이나 돋보기처럼 렌즈를 이용할 수도 있고, 특별한 빛을 이용할 수도 있어요."
+      },
+      "supporting_pages": {
+        "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do": "어린이박물관 주소\n\n위치\n\n04383 서울 특별시 용산구 서빙고로 137(용산동6가 168-6)",
+        "https://www.museum.go.kr/CHILD/contents/C0102000000.do": "어린이박물관은 온라인(on-line) 예약제로 운영합니다.",
+        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do": "어린이박물관은 온라인(on-line)으로 예약하여 무료로 관람하실 수 있습니다.",
+        "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do": "Online reservation is required to enter the Children’s Museum."
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-117f6b85d4af9732ab01d135",
+      "source_url": "https://facility.ticketlink.co.kr/help/notice/66238",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "아기상어 쿵짝쿵짝 뮤지컬 in 영등포 2026 12 02 2027 03 28 전석 80000 현장 구매 50분 티켓링크",
+          "\"아기상어 쿵짝쿵짝 뮤지컬 in 영등포\" \"현장\" \"50분\" 2026 2027",
+          "\"1760721\" \"아기상어 쿵짝쿵짝 뮤지컬 in 영등포\" 네이버 예약 영등포아트스퀘어"
+        ],
+        "reviewed_urls": [
+          "https://booking.naver.com/booking/12/bizes/1760721?theme=place&service-target=map-pc&lang=ko&area=bmp&map-search=1",
+          "https://www.ticketlink.co.kr/product/66422",
+          "https://tketlink.dn.toastoven.net/ticketlink-cdn/errors/browser-guide.html",
+          "https://nol.yanolja.com/ticket/products/26015158",
+          "https://www.dongneevent.com/events/61694"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "<아기상어 쿵짝쿵짝 뮤지컬 in 영등포> 1차 티켓오픈 안내",
+      "completion": {
+        "age": "12개월 이상",
+        "price": "전석 80,000원",
+        "venue": {
+          "url": "https://booking.naver.com/booking/12/bizes/1760721?theme=place&service-target=map-pc&lang=ko&area=bmp&map-search=1",
+          "quote": "서울특별시 영등포구 영중로 15 타임스퀘어 타임스퀘어 내 B2\n홈페이지\n1588-7890\n복사\n예매\n소개\n2026.12.02 ~ 2027.03.28\n영등포아트스퀘어"
+        },
+        "schedule": "공연 기간 : 2026년 12월 02일(수) – 2027년 01월 31일(일)\n\n\n \n\n \n\n공연정보\n\n공연 기간 : 2026년 12월 02일(수) ~ 2027년 03월 28일(일)\n\n공연 시간 : 수 11시 30분\n\n                    목,금 및 공휴일 11시 30분, 14시 30분 / 토,일 11시 30분, 14시 30분, 16시30분 / 월,화 공연 없음\n\n                    단, 12/16(수), 12/23(수), 12/30(수) 11시 30분, 14시 30분 공연\n\n                    12/24(목), 12/25(금) 11시 30분, 14시 30분, 16시 30분 공연",
+        "description": "아기상어와 소중한 아지트 곳곳을 함께 탐험하며 완성하는\n\n진짜 인터랙티브 뮤지컬!\n\n \n\n관객들의 움직임이 리듬이 되고,\n\n멜로디가 되어 가장 특별한 하모니를 만들어요.\n\n \n\n우리의 소리가 오늘의 음악이 되는\n\n세상 하나뿐인 사운드 플레이 뮤지컬!"
+      },
+      "supporting_pages": {
+        "https://booking.naver.com/booking/12/bizes/1760721?theme=place&service-target=map-pc&lang=ko&area=bmp&map-search=1": "<아기상어 쿵짝쿵짝 뮤지컬 in 영등포>"
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-1368581bd84639764ed13139",
+      "source_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "서울공예박물관 나무의 비밀 2026 2027 무료 연나이 3~9세 어린이박물관 2027 예약",
+          "site:craftmuseum.seoul.go.kr 어린이박물관 \"2027년 이용기준\" \"나무의 비밀\" 예약",
+          "site:culture.seoul.go.kr \"나무의 비밀\" \"160085\" 서울공예박물관 무료",
+          "나무의 비밀 소목장세미 서울공예박물관 \"2026-11-03\" \"2027-09-19\" 서울문화포털"
+        ],
+        "reviewed_urls": [
+          "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+          "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+          "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+          "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/list/1"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "《나무의 비밀》 - 소목장세미와 만나는 나무공예\n\n《나무의 비밀》 - 소목장세미와 만나는 나무공예\n11월 3일, 소목장세미 작가와 함께 하는 《나무의 비밀》이 찾아옵니다! 🪵✨\n\n나무에는 어떤 비밀이 숨어 있을까요? 🌳\n\n나무는 저마다 색과 무늬가 다르고, 손으로 만져 보면 모두 다른 느낌이 있어요.\n어떤 나무에서는 은은한 향기도 나지요.\n\n소목장세미 작가는 전통 목공 기술을 바탕으로 \n아직 세상에 없는 새로운 가구를 상상하고 만들어요. \n\n이번 전시에서는 작가의 작품을 가족·친구들과 함께\n👀 보고, 👐 만지고, 🏃 움직이며 온몸으로 경험할 수 있어요.\n\n익숙했던 나무가 새롭게 느껴지는 시간!\n\n작품을 하나씩 만나며 우리가 미처 몰랐던 나무의 비밀을 발견해 보세요.🌳🔎\n\n\n※ 전시는 어린이박물관 관람예약을 통해 관람 및 체험이 가능합니다.\n\n🔗\n어린이박물관 [개인관람] 예약하러 가기\n\n\n전시구분, 전시기간, 전시장소(으)로 구성된 전시 안내 테이블\n전시구분\t기획전시\n전시기간\t2026.11.03 ~ 2027.09.19",
+      "completion": {
+        "price": {
+          "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+          "quote": "요금\n무료"
+        },
+        "booking": "※ 전시는 어린이박물관 관람예약을 통해 관람 및 체험이 가능합니다.",
+        "venue": "전시장소\t교육동, 기타장소  3층 어린이박물관\n\n전시유형\n\n어린이공예\n\n전시소재\n\n나무와 칠\n\n이전\n다음\n1 / 8\n이전\n 목록으로\ntop\n글자\n크기\n글자크기 확대\n글자크기 축소\n관람 및 이용\n관람안내\n박물관 지도\n전시해설\n예약하기\n전시\n상설전시\n기획전시\n온라인전시\n프로그램\n프로그램 일정\n프로그램 신청\n과거 프로그램\n자료모음\n소장자료\n탐색안내\n소장품\n학술정보\nSeMoCA출판\nSeMoCA공예지식\n어린이박물관\n소개\n관람\n프로그램\n공예도서실\n도서실안내\n도서\n데이지파일\nSeMoCA디지털\n온라인전시\nSeMoCA영상\n소개\n박물관 소개\n건립부지 역사\n조직\n소식\n기증 및 후원\n대관안내\n공모전\n소개\n개인정보 처리방침 이용약관 저작권정책 이메일 무단 수집 거부\n유튜브\n인스타그램\n네이버 블로그\n페이스북\n관련사이트\n서울시립미술관\n서울역사박물관\n한성백제박물관\n서울문화포털\n서울시관광정보사이트\n국립중앙박물관\n문화체육관광부 문화포털\nGO\n\n030-61 서울특별시 종로구 율곡로3길 4 (안국동)",
+        "schedule": {
+          "url": "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+          "quote": "매주 화~일요일, 일일 4회차 (10:00/ 13:10/ 14:50/ 16:30부터 80분간 이용)\n* 기관 단체관람 및 특별 프로그램 운영시간에는 개인관람 예약을 접수하지 않습니다. 예약 상세페이지를 참고해주세요."
+        },
+        "description": "이번 전시에서는 작가의 작품을 가족·친구들과 함께\n👀 보고, 👐 만지고, 🏃 움직이며 온몸으로 경험할 수 있어요."
+      },
+      "supporting_pages": {
+        "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110": "[서울공예박물관 어린이박물관] 《나무의 비밀》 - 소목장세미와 만나는 나무공예\n장소\n교육동, 기타장소 3층 어린이박물관\n기간\n2026-11-03 ~ 2027-09-19",
+        "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204": "나무의 비밀 - 소목장 세미와 함께하는 나무공예",
+        "https://craftmuseum.seoul.go.kr/chimsm/introduce": "서울공예박물관 어린이박물관"
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    }
+  ]
+}

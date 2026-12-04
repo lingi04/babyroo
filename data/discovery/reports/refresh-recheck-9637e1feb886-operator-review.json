@@ -1,0 +1,149 @@
+{
+  "baseline_commit": "bd24232be21e5d71a7ff74baf176d6ee0afd2ff4",
+  "review_source": "Operator instructions in the PR #11 review thread; source_url identifies the matched catalog record.",
+  "needs_recheck_before": "The PR baseline omits this property on these rows; TRUE is the DB default. This is not a live DB read. The SQL accepts TRUE or the already-applied FALSE.",
+  "updates": [
+    {
+      "id": "nfm-kids-ce2dc366a355",
+      "identity": {
+        "source": "nfm_kids",
+        "source_event_id": "admission",
+        "csv_sequence": 9
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "연령 제한은 없으며 유아부터 초등학교 3학년까지 관람을 권장합니다. 기존 보호자 동반 조건은 적용됩니다."
+          ]
+        },
+        "age_min_months": {
+          "before": 0,
+          "after": null
+        },
+        "age_max_months": {
+          "before": 144,
+          "after": null
+        }
+      },
+      "source_url": "https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000003",
+      "operator_review": "운영자 확인: 권장 연령을 입장 제한과 분리. 기존 보호자 동반 조건은 유지."
+    },
+    {
+      "id": "namu-46cfe0b823d7",
+      "identity": {
+        "source": "namu",
+        "source_event_id": "admission",
+        "csv_sequence": 11
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "입장 연령 제한은 없으며, 만 4세 이하 영유아는 무료입니다."
+          ]
+        },
+        "age_min_months": {
+          "before": 0,
+          "after": null
+        },
+        "age_max_months": {
+          "before": 155,
+          "after": null
+        }
+      },
+      "source_url": "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+      "operator_review": "운영자 확인: 연령 제한 없음. 공식 요금표와 기존 price_text에 만 4세 이하 무료가 이미 반영되어 있음."
+    },
+    {
+      "id": "nfm-kids-929f262e1ec3",
+      "identity": {
+        "source": "nfm_kids",
+        "source_event_id": "education-13916",
+        "csv_sequence": 193
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        }
+      },
+      "source_url": "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13916",
+      "operator_review": "운영자 검토: 이미 지난 8월 회차의 공지 간 불일치는 방문 안내를 위한 재확인 대상으로 보지 않음. 기존 사전 신청 안내와 12월 추가 회차 안내는 유지."
+    },
+    {
+      "id": "namu-80d7d26e11d1",
+      "identity": {
+        "source": "namu",
+        "source_event_id": "exhibition-event-current-093c6972ccf7f560217d",
+        "csv_sequence": 218
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
+          ]
+        }
+      },
+      "source_url": "https://namu.sdm.go.kr/web/main/exhibition/event/current/view",
+      "operator_review": "운영자 확인: 박물관 일반 관람 기준 적용."
+    },
+    {
+      "id": "namu-01933f33b291",
+      "identity": {
+        "source": "namu",
+        "source_event_id": "exhibition-special-current-238a5e5c5f1091737301",
+        "csv_sequence": 219
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
+          ]
+        }
+      },
+      "source_url": "https://namu.sdm.go.kr/web/main/exhibition/special/current/view",
+      "operator_review": "운영자 확인: 박물관 일반 관람 기준 적용."
+    },
+    {
+      "id": "discovery-c407d73d3456faf50075cc29",
+      "identity": {
+        "source": "external:mediahub.seoul.go.kr",
+        "source_event_id": "c407d73d3456faf50075cc29",
+        "csv_sequence": 251
+      },
+      "fields": {
+        "needs_recheck": {
+          "before": true,
+          "after": false
+        },
+        "visit_notes": {
+          "before": [],
+          "after": [
+            "전시 입장 연령 제한은 없으며, 활동지는 유아용과 초등학생용으로 나뉩니다."
+          ]
+        }
+      },
+      "source_url": "https://mediahub.seoul.go.kr/archives/2020092",
+      "operator_review": "운영자 확인: 전시 자체와 별도 수업의 참여 연령을 구분."
+    }
+  ]
+}
