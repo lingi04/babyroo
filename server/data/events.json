@@ -7981,7 +7981,6 @@
       "csv_sequence": 260,
       "reservation_status": "unknown",
       "tags": [],
-      "publication_status": "draft",
       "created_at": null,
       "updated_at": null,
       "evidence_urls": [
@@ -8035,7 +8034,6 @@
       "csv_sequence": 261,
       "reservation_status": "unknown",
       "tags": [],
-      "publication_status": "draft",
       "created_at": null,
       "updated_at": null,
       "evidence_urls": [
