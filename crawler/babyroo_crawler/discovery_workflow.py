@@ -297,8 +297,21 @@ def refresh(root: Path, feeder=None, max_age_days=8, native_collector=None, toda
                 review["extractions"][index] = {**outcome, "status": "excluded",
                     "reasons": sorted(set([*outcome.get("reasons", []), "event_ended"]))}
     profile_reports = [row for row in profile_reports if row["id"] not in expired_ids]
+    # Track unresolved matches across runs without producing another identical report.
+    refreshed_pairs = {identity(row) for row in incoming if identity(row)}
+    refreshed_ids = {row["id"] for row in incoming}
+    touched = {row["id"] for row in merged if row["id"] in refreshed_ids or identity(row) in refreshed_pairs}
+    issues = {row["id"]: row for row in old_review.get("venue_profile_issues", [])
+              if row["id"] not in touched and row["id"] not in expired_ids}
+    issues.update({
+        row["id"]: {"id": row["id"], "reason": row.get("reason", "venue_amenities_require_review"),
+                    "review_carried_fields": row["review_carried_fields"]}
+        for row in profile_reports if row.get("reason") or row["review_carried_fields"]
+    })
+    if issues or "venue_profile_issues" in review:
+        review["venue_profile_issues"] = [issues[key] for key in sorted(issues)]
     catalog_changed = merged != baseline["events"]
-    if not catalog_changed and review == old_review and identities == old_identities and not profile_reports:
+    if not catalog_changed and review == old_review and identities == old_identities:
         return {"changed": False, "added": 0, "updated": 0, "incomplete_native": len(incomplete)}
     payload = {**baseline, "count": len(merged), "events": merged}
     if catalog_changed:

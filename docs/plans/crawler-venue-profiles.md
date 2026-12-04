@@ -31,5 +31,12 @@ Maintain one reviewed venue profile file, seeded from permanent outings in `serv
 |---|---|---|---|---|---|
 | Plan | Main | grill-with-docs | gpt-6.2-sol | Unknown | Runtime metadata. Reviewed permanent event markers, profile seed counts, shared-address examples and refresh/recheck paths. |
 | Review the plan | profile_plan_review | None | Unknown | Unknown | Independently identified database drift, stale inherited facts after venue changes, accepted-recheck boundaries and legacy stroller evidence. Added explicit guards and verification criteria. |
-| Implement | Main | Pending | Pending | Pending | Pending |
-| Verify | Independent verifier | Pending | Pending | Pending | Pending |
+| Implement | Main | Codex Hyper | gpt-6.2-sol | Unknown | Runtime metadata. Seeded eight venue profiles and implemented both job integrations, provenance, review reporting, and guarded SQL. |
+| Implement | profile_sql_review | Codex Hyper | Unknown | Unknown | Read-only investigation of replay, ownership, live database drift, and source normalization. |
+| Verify | verify_venue_profiles | Codex Hyper | Unknown | Unknown | Independently reproduced and confirmed the fix for an event's new parking closure overriding its inherited availability. |
+| Verify | Main | Codex Hyper | gpt-6.2-sol | Unknown | Runtime metadata. Ran the crawler suite and disposable PostgreSQL checks for replay, venue moves, and atomic conflict rejection. |
+
+
+## Implementation results
+
+Eight profiles were seeded from the nine amenity-bearing permanent rows. The two Children’s Museum names share a profile, and storage-only or rental-only source notes did not supply a positive stroller access flag. A local catalog dry run found 31 exact matches, including 22 dated records. Seven would receive field updates if all matches were submitted to enrichment before date filtering. Actual jobs process their current eligible input. The profile file is tracked and can be reviewed independently of job output.

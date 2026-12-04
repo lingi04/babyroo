@@ -54,6 +54,8 @@ class VenueProfiles:
         self.aliases = {}
         self.events = {}
         self.profiles = {}
+        self.names = set()
+        self.addresses = set()
         if (not isinstance(payload, dict) or set(payload) != {"schema_version", "profiles"}
                 or type(payload["schema_version"]) is not int or payload["schema_version"] != 1
                 or not isinstance(payload["profiles"], list)):
@@ -102,6 +104,8 @@ class VenueProfiles:
             if key in self.aliases:
                 raise ValueError(f"{profile_id}: duplicate venue alias {key}")
             self.aliases[key] = profile_id
+            self.names.add(key[0])
+            self.addresses.add(key[1])
         for event_id in profile["event_ids"]:
             if not isinstance(event_id, str) or not event_id.strip() or event_id in self.events:
                 raise ValueError(f"{profile_id}: missing or duplicate event ID")
@@ -123,8 +127,14 @@ class VenueProfiles:
 
     def enrich(self, previous, current, observed):
         """Mutate a merged row and describe any venue-profile effects and SQL guards."""
-        matched = self.match(current)
         prior_sources = previous.get(PROVENANCE, {})
+        if not self.profiles and not prior_sources:
+            return None
+        matched = self.match(current)
+        name, address = location(current)
+        unresolved = matched is None and (
+            name in self.names or address in self.addresses or current.get("id") in self.events
+        )
         sources = {}
         fields_to_guard = set()
         removed = []
@@ -134,6 +144,7 @@ class VenueProfiles:
         )
         for flag, detail in AMENITY_PAIRS:
             flag_changed = flag in observed and current.get(flag) != previous.get(flag)
+            event_claims_detail = detail in observed and flag not in observed
             for key in (flag, detail):
                 entry = prior_sources.get(key)
                 if not inherited(previous, key):
@@ -142,7 +153,7 @@ class VenueProfiles:
                     if current.get(key) != previous.get(key):
                         fields_to_guard.update((flag, detail))
                     continue
-                incompatible = key == detail and flag_changed
+                incompatible = (key == detail and flag_changed) or (key == flag and event_claims_detail)
                 if incompatible or (identity_changed and entry["profile_id"] != matched):
                     current.pop(key, None)
                     fields_to_guard.update((flag, detail))
@@ -179,7 +190,7 @@ class VenueProfiles:
             key for key in AMENITY_FIELDS if location_changed and previous
             and not inherited(previous, key) and key not in observed and not blank(current.get(key))
         )
-        if not filled and not removed and not legacy and not fields_to_guard:
+        if not filled and not removed and not legacy and not fields_to_guard and not unresolved:
             return None
         return {
             "profile_id": matched,
@@ -188,4 +199,5 @@ class VenueProfiles:
             "review_carried_fields": legacy,
             "evidence_urls": profile["evidence_urls"] if profile and filled else [],
             "guard_fields": sorted(fields_to_guard),
+            **({"reason": "venue_profile_match_unconfirmed"} if unresolved else {}),
         }
