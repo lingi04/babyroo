@@ -6069,9 +6069,9 @@
       "reservation_required": true,
       "reservation_status": "unknown",
       "guardian_required": true,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "24개월이하",
         "보호자동반",
@@ -6083,7 +6083,16 @@
       "last_checked_at": "2026-11-26",
       "created_at": "2026-08-16 03:19:47.344",
       "updated_at": "2026-08-16 03:19:47.344",
-      "needs_recheck": false
+      "needs_recheck": false,
+      "evidence_urls": [
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0103000000",
+        "https://korean.visitseoul.net/area/SeoulBaekjeChildrensMuseum/KOPeenv2i",
+        "https://mediahub.seoul.go.kr/archives/2018417",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23594&pg=1&cpage=1"
+      ],
+      "visit_notes": [
+        "박물관에 수유실이 있으며 유모차를 대여할 수 있습니다. 차량은 올림픽공원 북2문 쪽 P4 주차장을 이용해 주세요."
+      ]
     },
     {
       "id": "seoul-kids-cafe-69389f1c3ff3",
@@ -7642,17 +7651,17 @@
       "category": "exhibition",
       "ends_at": "2027-03-07",
       "guardian_required": null,
-      "indoor": null,
+      "indoor": true,
       "locality": "송파구",
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "price_text": "무료",
       "price_type": "free",
       "region": "서울",
       "reservation_required": false,
       "reservation_status": "unknown",
       "starts_at": "2026-11-17",
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "summary": "서울백제어린이박물관은 아기 매머드 '디마'와 함께 빙하기의 자연을 탐험하는 특별전시를 선보입니다.\n\n오늘날과 달리 빙하기의 땅은 춥고 건조했습니다. 거대한 자연 속에는 얼음과 진흙이 곳곳에 펼쳐져 있었고, 그 안에서 다양한 생명들이 살아갔습니다. \n\n오랜 시간이 흐른 지금, 우리는 어떻게 빙하기의 모습을 알 수 있을까요?\n\n \n\n이번 전시에서는 백제인들이 이 땅에 터를 잡기 훨씬 전, 자연과 생명이 함께 살아가던 빙하기로 거슬러 올라갑니다. \n\n땅속에 남겨진 매머드의 흔적을 따라가며 당시의 환경과 생태를 살펴보고, 매머드가 들려주는 이야기를 만나봅니다.\n\n\n이제 탐험 대원이 되어 아기 매머드 디마와 함께 빙하기로 떠나볼까요? 특별전은 별도 예약 없이 상설전시 입장과 함께 관람합니다. 평일은 자율관람, 주말·공휴일은 회차별 관람으로 상설전 사전예약을 권장하며 현장접수도 가능합니다.",
       "tags": [],
       "title": "DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험",
@@ -7669,15 +7678,22 @@
       "visit_notes": [
         "특별전 별도 예약은 없지만 상설전시 입장 조건이 적용됩니다. 주말·공휴일은 회차별 사전예약 또는 현장접수이며 사전예약을 권장합니다.",
         "화~금 09:00~18:00, 주말·공휴일 09:30~17:30. 매주 월요일 휴관합니다.",
-        "장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요."
+        "장소는 올림픽로 424 서울백제어린이박물관입니다. 한성백제박물관 본관과 구분해 주세요.",
+        "박물관에 수유실이 있으며 유모차를 대여할 수 있습니다. 차량은 올림픽공원 북2문 쪽 P4 주차장을 이용해 주세요."
       ],
       "visit_policy": {
         "version": 1,
         "booking": "separate_admission"
       },
       "evidence_urls": [
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
         "https://mediahub.seoul.go.kr/archives/2020125",
-        "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200008"
+        "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200008",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0102000000",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0103000000",
+        "https://korean.visitseoul.net/area/SeoulBaekjeChildrensMuseum/KOPeenv2i",
+        "https://mediahub.seoul.go.kr/archives/2018417",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23594&pg=1&cpage=1"
       ]
     },
     {
@@ -7931,7 +7947,7 @@
       "reservation_required": false,
       "guardian_required": null,
       "stroller_friendly": true,
-      "nursing_room": null,
+      "nursing_room": true,
       "parking": true,
       "title": "아기상어 쿵짝쿵짝 뮤지컬 in 영등포",
       "venue_name": "영등포아트스퀘어",
@@ -7951,7 +7967,8 @@
         "현장 구매는 잔여석이 있을 때 공연 50분 전부터 가능합니다. 원하는 회차의 예약·판매 여부를 확인해 주세요.",
         "월·화 공연 없음. 수 11:30, 목·금·공휴일 11:30/14:30, 토·일 11:30/14:30/16:30. 12/16·23·30과 12/24·25는 추가 회차가 있어 공식 일자별 시간표를 확인해 주세요.",
         "1차 예매 안내는 2027-01-31 공연까지이며 전체 공연은 2027-03-28까지입니다.",
-        "사전 예매를 권장합니다. 영등포아트스퀘어 시설은 유아차 반입이 가능하나 공연 동선 안의 반입은 현장에 확인해 주세요. 자체 주차장은 없고 타임스퀘어 또는 인근 공영주차장을 이용할 수 있습니다."
+        "사전 예매를 권장합니다. 영등포아트스퀘어 시설은 유아차 반입이 가능하나 공연 동선 안의 반입은 현장에 확인해 주세요. 자체 주차장은 없고 타임스퀘어 또는 인근 공영주차장을 이용할 수 있습니다.",
+        "수유는 공연장이 있는 타임스퀘어 건물 지하 1층 유아휴게실에서 할 수 있습니다."
       ],
       "visit_policy": {
         "version": 1,
@@ -7968,7 +7985,8 @@
       "created_at": null,
       "updated_at": null,
       "evidence_urls": [
-        "https://booking.naver.com/booking/12/bizes/1760721?theme=place&service-target=map-pc&lang=ko&area=bmp&map-search=1"
+        "https://booking.naver.com/booking/12/bizes/1760721?theme=place&service-target=map-pc&lang=ko&area=bmp&map-search=1",
+        "https://www.timessquare.co.kr/web/www/amenities"
       ],
       "needs_recheck": false
     },
@@ -7980,7 +7998,7 @@
       "reservation_required": true,
       "guardian_required": true,
       "stroller_friendly": null,
-      "nursing_room": null,
+      "nursing_room": true,
       "parking": false,
       "title": "《나무의 비밀》 - 소목장세미와 만나는 나무공예",
       "venue_name": "서울공예박물관 어린이박물관",
@@ -7999,7 +8017,8 @@
         "확인한 2026년 주간 회차는 보호자 동반 연나이 3~9세를 기준으로 하며, 형제자매 동반 예외가 있습니다. 연령은 고정 월령이 아니므로 방문할 회차의 출생연도 기준과 증빙을 확인해 주세요.",
         "확인한 주간 운영은 화~일 10:00/13:10/14:50/16:30부터 80분입니다. 미래 회차의 운영·잔여석과 2027년 연령 기준은 공식 예약 화면에서 확인해 주세요.",
         "3층은 보호자와 어린이 모두 양말을 착용해 주세요. 박물관 주차는 장애인 공간만 운영합니다.",
-        "서울공예박물관 어린이박물관은 화~일 10:00~17:50에 운영하며 월요일·1월 1일·지정일은 휴관합니다. 일반 차량은 외부 주차장을 이용해 주세요. 관람 대상은 어린이박물관 공식 안내와 방문 회차의 예약 조건을 함께 확인해 주세요."
+        "서울공예박물관 어린이박물관은 화~일 10:00~17:50에 운영하며 월요일·1월 1일·지정일은 휴관합니다. 일반 차량은 외부 주차장을 이용해 주세요. 관람 대상은 어린이박물관 공식 안내와 방문 회차의 예약 조건을 함께 확인해 주세요.",
+        "수유실은 교육동 4층과 전시3동 1층에 있습니다."
       ],
       "visit_policy": {
         "version": 1,
@@ -8023,7 +8042,8 @@
         "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
         "https://craftmuseum.seoul.go.kr/chimsm/introduce",
         "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
-        "https://mediahub.seoul.go.kr/archives/2019942"
+        "https://mediahub.seoul.go.kr/archives/2019942",
+        "https://craftmuseum.seoul.go.kr/preview/facilities"
       ]
     },
     {
@@ -8722,17 +8742,17 @@
       "category": "class",
       "ends_at": "2026-12-11",
       "guardian_required": true,
-      "indoor": null,
+      "indoor": true,
       "locality": "송파구",
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "price_text": "무료",
       "price_type": "free",
       "region": "서울",
       "reservation_required": true,
       "reservation_status": "unknown",
       "starts_at": "2026-12-01",
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "summary": "두 사관의 시선으로 전시실을 탐색하고 우리 가족만의 새해 달력을 만듭니다. 초등학생과 직계가족 보호자 1명 이상이 함께 참석해야 하며, 교육 하루 전 13:00까지 가족사진 2장을 제출하도록 안내합니다.",
       "tags": [],
       "title": "특별전 연계 교육 <기록으로 보는 우리 가족 이야기>",
@@ -8747,9 +8767,15 @@
       "updated_at": null,
       "last_checked_at": "2026-12-01",
       "evidence_urls": [
-        "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261109140548424901&currentPage=1"
+        "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261109140548424901&currentPage=1",
+        "https://baekjemuseum.seoul.go.kr/m/contents.jsp?mpid=SMM0101000000",
+        "https://baekjemuseum.seoul.go.kr/contents.jsp?mpid=SBM0109000000",
+        "https://baekjemuseum.seoul.go.kr/m/board/index.jsp?boardid=SBM0501000000&cpage=15&d_s_que=&mmode=content&mpid=SMM0501000000&pid=21284&skin=board&strsearch="
       ],
-      "needs_recheck": false
+      "needs_recheck": false,
+      "visit_notes": [
+        "한성백제박물관 본관에서 유모차를 무료로 대여할 수 있습니다. 지하 1층에 아기쉼터(수유실)가 있고, 지하 2·3층 유료 주차장을 이용할 수 있습니다."
+      ]
     }
   ],
   "generated_at": "2026-12-01"
