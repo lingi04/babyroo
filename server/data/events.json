@@ -95,8 +95,8 @@
       "source_event_id": "admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 144,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "무료",
       "price_type": "free",
@@ -121,6 +121,10 @@
       "evidence_urls": [
         "https://www.nfm.go.kr/kids/main.do",
         "https://www.nfm.go.kr/home/subIndex/1196.do"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "연령 제한은 없으며 유아부터 초등학교 3학년까지 관람을 권장합니다. 기존 보호자 동반 조건은 적용됩니다."
       ]
     },
     {
@@ -177,8 +181,8 @@
       "source_event_id": "admission",
       "starts_at": "1970-01-01",
       "ends_at": "9999-12-31",
-      "age_min_months": 0,
-      "age_max_months": 155,
+      "age_min_months": null,
+      "age_max_months": null,
       "indoor": true,
       "price_text": "개인: 만 5~12세 3,000원, 만 13~18세 4,000원, 만 19~64세 7,000원, 만 4세 이하·65세 이상 무료(별도 감면·면제 있음)",
       "price_type": "paid",
@@ -202,6 +206,10 @@
         "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
         "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2",
         "https://namu.sdm.go.kr/web/main/bbs/participation_faq/list"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "입장 연령 제한은 없으며, 만 4세 이하 영유아는 무료입니다."
       ]
     },
     {
@@ -6997,7 +7005,8 @@
       "visit_notes": [
         "단체 사전 신청: 인터넷 선착순 접수 → 전화로 접수 확인 → 참가신청서 이메일 제출.",
         "공식 신청 페이지에 표시된 추가 회차: 2026년 12월 10일 09:00~11:30, 12월 17일 10:00~12:00. 접수 및 잔여 자리 여부는 신청 페이지에서 확인하세요."
-      ]
+      ],
+      "needs_recheck": false
     },
     {
       "title": "극한 식물 Extreme Plants",
@@ -7035,6 +7044,10 @@
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
         "https://namu.sdm.go.kr/web/main/contents/guide_info_time"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
       ]
     },
     {
@@ -7073,6 +7086,10 @@
       "evidence_urls": [
         "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
         "https://namu.sdm.go.kr/web/main/contents/guide_info_time"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
       ]
     },
     {
@@ -7566,6 +7583,10 @@
       "evidence_urls": [
         "https://www.seoul.go.kr/seoulgallery/www/bbs/view.do?key=2509020018&pstSn=881",
         "https://www.seoul.go.kr/seoulgallery/eng/index.do"
+      ],
+      "needs_recheck": false,
+      "visit_notes": [
+        "전시 입장 연령 제한은 없으며, 활동지는 유아용과 초등학생용으로 나뉩니다."
       ]
     },
     {
