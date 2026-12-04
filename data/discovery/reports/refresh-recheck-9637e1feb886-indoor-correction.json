@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "7969b6433c2811a48b31e6c4f87839631750e407",
+  "updates": [
+    {
+      "id": "nfm-kids-856f90572864",
+      "identity": {
+        "source": "nfm_kids",
+        "source_event_id": "education-13909",
+        "csv_sequence": 3
+      },
+      "fields": {
+        "indoor": {
+          "before": null,
+          "after": true
+        }
+      },
+      "evidence_urls": [
+        "https://www.nfm.go.kr/kids/nfmkid/education/selectEducation.do?e_seq=13909"
+      ],
+      "review": "Operator correction; the program is held in the indoor permanent exhibition halls."
+    }
+  ]
+}
