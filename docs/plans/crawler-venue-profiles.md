@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Maintain one reviewed venue profile file, seeded from permanent outings in `server/data/events.json`. Both permanent and dated events can receive known amenities from the same confirmed location. Parents see useful venue details while event-specific restrictions retain priority.
+Maintain one reviewed venue profile file seeded from reusable facts in permanent and dated outings in `server/data/events.json`. Both permanent and dated events can receive known amenities from the same confirmed location. Parents see useful venue details while event-specific restrictions retain priority.
 
 ## Format and seed
 
@@ -40,3 +40,8 @@ Maintain one reviewed venue profile file, seeded from permanent outings in `serv
 ## Implementation results
 
 Eight profiles were seeded from the nine amenity-bearing permanent rows. The two Children’s Museum names share a profile, and storage-only or rental-only source notes did not supply a positive stroller access flag. A local catalog dry run found 31 exact matches, including 22 dated records. Seven would receive field updates if all matches were submitted to enrichment before date filtering. Actual jobs process their current eligible input. The profile file is tracked and can be reviewed independently of job output.
+
+
+### Dated catalog expansion
+
+The registry now has 14 profiles. Six were added from dated outings at Sejong Center, 아이들극장, Jungnang Library, Yeongdeungpo Art Square, Seoul Museum of Craft Art and the Hanseong Baekje Museum main building. The DIMA exhibition supplied a second exact alias and evidence for the existing 서울백제어린이박물관 profile. Reusable parking locations, building access, storage, rentals and nursing room locations were drawn from the reviewed catalog. Performance parking discounts, auditorium-specific elevator restrictions and ticket rules remain event facts.

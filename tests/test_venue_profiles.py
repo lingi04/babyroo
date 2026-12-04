@@ -34,10 +34,25 @@ class VenueProfileTest(unittest.TestCase):
     def test_reviewed_seed_keeps_museum_stroller_access_unknown(self):
         profiles = VenueProfiles.load(Path(__file__).resolve().parents[1])
         museum = profiles.profiles["national-museum-korea-children"]
-        self.assertEqual(len(profiles.profiles), 8)
         self.assertEqual(len(museum["aliases"]), 2)
         self.assertNotIn("stroller_friendly", museum["amenities"])
         self.assertIn("stroller_details", museum["amenities"])
+
+    def test_dated_events_supply_reusable_venue_facts_and_aliases(self):
+        profiles = VenueProfiles.load(Path(__file__).resolve().parents[1])
+        catalog_path = Path(__file__).resolve().parents[1] / "server/data/events.json"
+        rows = {row["id"]: row for row in json.loads(catalog_path.read_text())["events"]}
+        self.assertEqual(profiles.match(rows["discovery-ecb08e737059b0e653dab24e"]), "sejong-center")
+        sejong = profiles.profiles["sejong-center"]["amenities"]
+        self.assertEqual(sejong["parking_details"], "세종로 공영주차장 이용 가능")
+        self.assertNotIn("stroller_friendly", sejong)
+        self.assertEqual(profiles.match(rows["discovery-0a10016b02f715da5917c5ed"]),
+                         "seoul-baekje-museum-kids-cafe")
+        self.assertEqual(profiles.match(rows["discovery-5b58d241759c1c355477f9a5"]),
+                         "hanseong-baekje-museum-main")
+        craft = profiles.profiles["seoul-museum-of-craft-art-children"]["amenities"]
+        self.assertIs(craft["parking"], False)
+        self.assertIn("장애인", craft["parking_details"])
 
     def test_requires_exact_alias_or_an_explicit_compatible_event_id(self):
         profiles = VenueProfiles(registry())
