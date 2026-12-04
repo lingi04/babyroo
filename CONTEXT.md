@@ -51,3 +51,6 @@ The age system an organizer uses for a year-based participation requirement. It 
 
 **Confirmed school information**:
 A parent-reported school status and, when applicable, elementary grade for a particular school year. The answer establishes grade eligibility only within that school year.
+
+**Venue profile**:
+Reviewed amenity information for a specific visitor location. Multiple outings can take place at the same location and share its amenities. An outing's own conditions apply when access differs for that outing.
