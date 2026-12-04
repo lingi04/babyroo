@@ -6,6 +6,16 @@ export type BabyrooEvent = {
   title: string;
   venueName: string;
   venueDetail?: string;
+  address?: string;
+  operatingHoursText?: string;
+  strollerDetails?: string;
+  nursingRoomDetails?: string;
+  parkingDetails?: string;
+  strollerFriendly?: boolean;
+  nursingRoom?: boolean;
+  parking?: boolean;
+  visitNotes?: string[];
+  visitPolicy?: unknown;
   imageUrl?: string;
   locality: string;
   region: string;

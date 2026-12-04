@@ -35,6 +35,10 @@ export type AdminEvent = {
   title: string;
   venueName: string | null;
   venueDetail: string | null;
+  operatingHoursText: string | null;
+  strollerDetails: string | null;
+  nursingRoomDetails: string | null;
+  parkingDetails: string | null;
   address: string | null;
   imageUrl: string | null;
   locality: string | null;

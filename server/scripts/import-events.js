@@ -2,7 +2,7 @@ const { readFileSync } = require('fs');
 const { resolve } = require('path');
 const { config: loadEnvFile } = require('dotenv');
 const { PrismaNeon } = require('@prisma/adapter-neon');
-const { PrismaClient } = require('../src/generated/prisma/client');
+const { Prisma, PrismaClient } = require('../src/generated/prisma/client');
 
 loadEnvFile({ path: '.env.development.local' });
 loadEnvFile({ path: '.env.local' });
@@ -83,6 +83,32 @@ function structuredEligibility(event) {
   return eligibility;
 }
 
+function visitorGuide(event) {
+  const data = {};
+  const fields = {
+    operating_hours_text: 'operatingHoursText',
+    stroller_details: 'strollerDetails',
+    nursing_room_details: 'nursingRoomDetails',
+    parking_details: 'parkingDetails',
+  };
+  for (const [column, key] of Object.entries(fields)) {
+    if (!Object.hasOwn(event, column)) continue;
+    const value = event[column];
+    if (value !== null && typeof value !== 'string') throw new Error(`Invalid ${column} on ${event.id}`);
+    data[key] = value?.trim() || null;
+  }
+  if (Object.hasOwn(event, 'visit_notes')) {
+    if (!Array.isArray(event.visit_notes) || !event.visit_notes.every(note => typeof note === 'string')) {
+      throw new Error(`Invalid visit_notes on ${event.id}`);
+    }
+    data.visitNotes = event.visit_notes;
+  }
+  if (Object.hasOwn(event, 'visit_policy')) {
+    data.visitPolicy = event.visit_policy ?? Prisma.DbNull;
+  }
+  return data;
+}
+
 function toEventData(event, csvSequence) {
   return {
     id: event.id,
@@ -105,6 +131,7 @@ function toEventData(event, csvSequence) {
     ageMinMonths: optionalNumber(event.age_min_months),
     ageMaxMonths: optionalNumber(event.age_max_months),
     ...structuredEligibility(event),
+    ...visitorGuide(event),
     indoor: optionalBoolean(event.indoor),
     priceText: nullable(event.price_text),
     priceType: requiredText(event.price_type, 'unknown'),

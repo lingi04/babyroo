@@ -12,12 +12,13 @@ from crawler.babyroo_crawler.age_eligibility import AGE_FIELDS, age_value_valid,
 from crawler.babyroo_crawler.dates import PERMANENT_END, PERMANENT_START
 from crawler.babyroo_crawler.db_sql import generate_sql
 from crawler.discovery.extraction_schema import (
-    BOOLEAN_FIELDS, CATEGORIES, FACT_FIELDS, INTEGER_FIELDS, TEXT_FIELDS,
+    BOOLEAN_FIELDS, CATEGORIES, FACT_FIELDS, INTEGER_FIELDS, TEXT_FIELDS, VISITOR_GUIDE_FIELDS,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawler"))
 from babyroo_crawler.discovery_workflow import validate_events
 from babyroo_crawler.normalize import parse_age_min_months, parse_age_max_months
+from crawler.discovery.extracted_events import supported_boolean
 
 DATE_FIELDS = {"starts_at", "ends_at"}
 COMPLETION = {"age", "price", "booking", "venue", "schedule", "description"}
@@ -205,6 +206,14 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                                                {"age_min_months", "age_max_months"}))
             if not replaces_inferred_months and (not valid_value(field, value)
                                                   or (field in AGE_FIELDS and derived.get(field) != value)):
+                rejected.append(field)
+                continue
+            if field in VISITOR_GUIDE_FIELDS and value is not None and (
+                    not value.strip() or value.strip() not in observation["quote"]):
+                rejected.append(field)
+                continue
+            if field == "stroller_friendly" and not supported_boolean(
+                    field, value, observation["quote"]):
                 rejected.append(field)
                 continue
             previous = old.get(field)

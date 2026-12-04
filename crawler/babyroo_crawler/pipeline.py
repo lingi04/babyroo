@@ -24,7 +24,8 @@ def reject_reviewed_conditions(events: list[dict]) -> None:
     """
     for event in events:
         if any(field in record for record in (event, event.get("payload") or {})
-               for field in ("visit_notes", "visit_policy")):
+               for field in ("visit_notes", "visit_policy", "operating_hours_text",
+                             "stroller_details", "nursing_room_details", "parking_details")):
             raise ValueError("Cannot regenerate reviewed visit conditions here; use the discovery workflow.")
 
 

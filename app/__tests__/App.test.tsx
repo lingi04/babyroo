@@ -1616,6 +1616,11 @@ test('Explore combines categories and shows age, venue and booking facts on each
         venueName: '놀이 박물관',
         category: 'museum',
         reservationRequired: false,
+        nursingRoom: true,
+        parking: false,
+        strollerDetails: '보관소 있음',
+        priceType: 'paid',
+        priceText: '어린이 4,000원',
       },
       {
         ...event,
@@ -1635,7 +1640,7 @@ test('Explore combines categories and shows age, venue and booking facts on each
         accessibilityLabel: 'Toggle explore event type ' + name,
       });
     const card = (title: string) =>
-      root.findByProps({ accessibilityLabel: 'Open ' + title });
+      root.findByProps({ accessibilityLabel: 'Open ' + title + (title === '놀이 박물관 관람' ? '. 수유실' : '') });
     expect(category('이벤트').props.accessibilityState.selected).toBe(true);
     expect(category('상설 전시').props.accessibilityState.selected).toBe(true);
     expect(
@@ -1653,9 +1658,14 @@ test('Explore combines categories and shows age, venue and booking facts on each
     expect(
       card('놀이 박물관 관람').findAllByProps({ children: '예약 필요' }),
     ).toHaveLength(0);
+    expect(card('놀이 박물관 관람').findByProps({ children: '수유실' })).toBeTruthy();
+    expect(card('놀이 박물관 관람').findAllByProps({ children: '주차' })).toHaveLength(0);
+    expect(card('놀이 박물관 관람').findAllByProps({ children: '유모차' })).toHaveLength(0);
+    expect(card('놀이 박물관 관람').findAllByProps({ children: '어린이 4,000원' })).toHaveLength(0);
+    expect(card('놀이 박물관 관람').findByProps({ children: '유료 · 실내' })).toBeTruthy();
     await ReactTestRenderer.act(() => category('상설 전시').props.onPress());
     expect(
-      root.findAllByProps({ accessibilityLabel: 'Open 놀이 박물관 관람' }),
+      root.findAllByProps({ accessibilityLabel: 'Open 놀이 박물관 관람. 수유실' }),
     ).toHaveLength(0);
     await ReactTestRenderer.act(() =>
       category('서울형 키즈카페').props.onPress(),

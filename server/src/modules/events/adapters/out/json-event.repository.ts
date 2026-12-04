@@ -10,6 +10,16 @@ type PublishedEvent = {
   title: string;
   venue_name?: string | null;
   venue_detail?: string | null;
+  address?: string | null;
+  operating_hours_text?: string | null;
+  stroller_details?: string | null;
+  nursing_room_details?: string | null;
+  parking_details?: string | null;
+  stroller_friendly?: boolean | null;
+  nursing_room?: boolean | null;
+  parking?: boolean | null;
+  visit_notes?: string[] | null;
+  visit_policy?: unknown | null;
   image_url?: string | null;
   locality?: string | null;
   region?: string | null;
@@ -80,6 +90,16 @@ export class JsonEventRepository implements EventRepositoryPort {
       elemGradeMin: event.elem_grade_min ?? undefined,
       elemGradeMax: event.elem_grade_max ?? undefined,
       indoor: event.indoor ?? undefined,
+      address: event.address ?? undefined,
+      operatingHoursText: event.operating_hours_text ?? undefined,
+      strollerDetails: event.stroller_details ?? undefined,
+      nursingRoomDetails: event.nursing_room_details ?? undefined,
+      parkingDetails: event.parking_details ?? undefined,
+      strollerFriendly: event.stroller_friendly ?? undefined,
+      nursingRoom: event.nursing_room ?? undefined,
+      parking: event.parking ?? undefined,
+      visitNotes: event.visit_notes ?? undefined,
+      visitPolicy: event.visit_policy ?? undefined,
       priceText: event.price_text ?? undefined,
       priceType: event.price_type ?? 'unknown',
       reservationRequired: event.reservation_required ?? undefined,

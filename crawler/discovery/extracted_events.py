@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from babyroo_crawler.age_eligibility import AGE_FIELDS, invalid_age_fields, parse_eligibility
 from discovery_official import is_official
 from .extraction_schema import (FACT_FIELDS, TEXT_FIELDS, INTEGER_FIELDS, BOOLEAN_FIELDS,
-    CATEGORIES, PERMANENT_START, PERMANENT_END, BundleError, canonical_url, resolve_quote)
+    CATEGORIES, VISITOR_GUIDE_FIELDS, PERMANENT_START, PERMANENT_END, BundleError, canonical_url, resolve_quote)
 
 
 def text_key(value):
@@ -34,11 +34,11 @@ def supported_boolean(key, value, quote):
         "indoor": (r"실내|indoor", r"실외|야외|outdoor"),
         "parking": (r"주차\s*(?:(?:장|시설|공간)\s*)?(?:가능|있|제공|무료|유료|운영)", r"주차\s*(?:(?:장|시설|공간)\s*)?(?:은|는|이|가)?\s*(?:불가|불가능|없|금지|미제공|미운영)"),
         "nursing_room": (r"수유실\s*(?:있|운영|제공|설치|이용|안내)", r"수유실\s*(?:은|는|이|가)?\s*(?:없|미설치|미운영|이용\s*불가)"),
-        "stroller_friendly": (r"유모차\s*(?:(?:이용|반입|동반)\s*)?(?:가능|허용|대여|지원)", r"유모차\s*(?:(?:이용|반입|동반)\s*)?(?:불가|금지)"),
+        "stroller_friendly": (r"(?:유모차|유아차)\s*(?:이용|반입|동반)\s*(?:가능|허용)", r"(?:유모차|유아차)\s*(?:이용|반입|동반)\s*(?:불가|금지)"),
         "guardian_required": (r"(?:보호자|양육자)\s*동반\s*(?:필수|해야|의무)", r"(?:보호자|양육자)\s*(?:없이|동반\s*불필요)"),
         "reservation_required": (r"(?:사전\s*)?예약\s*(?:필수|해야|의무)|예약제", r"예약\s*(?:없이|불필요|없음)|현장\s*자유\s*입장"),
     }
-    subjects = {"indoor": r"실내|indoor", "parking": "주차", "nursing_room": "수유실", "stroller_friendly": "유모차",
+    subjects = {"indoor": r"실내|indoor", "parking": "주차", "nursing_room": "수유실", "stroller_friendly": "유모차|유아차",
                 "guardian_required": "보호자|양육자", "reservation_required": "예약"}
     negative_pattern = (r"(?:" + subjects[key] + r")\s*(?:(?:장|시설|공간|동반)\s*)?(?:은|는|이|가)?\s*"
                         r"(?:(?:운영|제공|설치|이용|반입|동반|허용|가능|필수|안내)\s*)?"
@@ -125,6 +125,12 @@ def validate_proposal(proposal, bundle):
             reasons.append("unsupported_boolean_derivation:" + key)
     for key in ("title", "venue_name", "venue_detail", "address", "region", "locality", "price_text"):
         if defaults[key] and key in evidence and text_key(defaults[key]) not in text_key(evidence[key]["quote"]):
+            reasons.append("unsupported_literal_value:" + key)
+    for key in VISITOR_GUIDE_FIELDS:
+        value = defaults[key]
+        if not value or not value.strip():
+            defaults.pop(key)
+        elif key in evidence and (not text_key(value) or text_key(value) not in text_key(evidence[key]["quote"])):
             reasons.append("unsupported_literal_value:" + key)
     if defaults["price_type"] in {"free", "paid"} and "price_type" in evidence:
         context = " ".join((evidence["price_type"]["quote"], defaults.get("price_text") or ""))

@@ -95,3 +95,8 @@ For a job explicitly authorized to submit, add
 `--github-repo lingi04/babyroo --submit` to this invocation. Run the helper once
 for the whole manifest. Report the selection count, update count, unresolved
 outcomes and PR URL or skip reason. Leave merging and SQL application to a human.
+
+Use optional `operating_hours_text`, `stroller_details`, `nursing_room_details`, and `parking_details`
+for source-quoted visitor information. Preserve the venue or event scope and any conditions on use.
+Stroller storage and rental may support `stroller_details`. Set `stroller_friendly` only when
+the source establishes whether visitors can bring or use a stroller on the relevant route.

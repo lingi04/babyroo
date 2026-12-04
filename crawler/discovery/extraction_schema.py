@@ -17,7 +17,8 @@ from crawler.babyroo_crawler.dates import PERMANENT_START, PERMANENT_END
 ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,100}\Z")
 KINDS = {"dated_event", "permanent_venue", "uncertain"}
 OUTCOMES = {"extracted", "fetch_failed", "needs_review", "budget_deferred"}
-TEXT_FIELDS = {"title", "venue_name", "venue_detail", "address", "locality", "region",
+VISITOR_GUIDE_FIELDS = {"operating_hours_text", "stroller_details", "nursing_room_details", "parking_details"}
+TEXT_FIELDS = VISITOR_GUIDE_FIELDS | {"title", "venue_name", "venue_detail", "address", "locality", "region",
                "category", "starts_at", "ends_at", "price_text", "price_type",
                "reservation_status", "summary", "age_year_basis"}
 INTEGER_FIELDS = AGE_BOUNDS

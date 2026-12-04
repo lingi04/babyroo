@@ -12,11 +12,19 @@ from unittest.mock import patch
 from babyroo_crawler.discovery_workflow import refresh, SOURCES
 from crawler.discovery.google_alerts import sample
 from crawler.discovery.extraction_schema import BundleError, Limits, validate_bundle, PERMANENT_START, PERMANENT_END
-from crawler.discovery.extracted_events import adapt_extractions
+from crawler.discovery.extracted_events import adapt_extractions, supported_boolean
 from crawler.discovery.extraction_queue import build_queue, candidate_id
 from test_discovery_workflow import event
 
 TODAY = date(2026, 11, 23)
+
+
+class StrollerEvidenceTest(unittest.TestCase):
+    def test_storage_and_rental_do_not_establish_stroller_admission(self):
+        self.assertFalse(supported_boolean("stroller_friendly", True, "유아차 보관소 있음"))
+        self.assertFalse(supported_boolean("stroller_friendly", True, "유모차 대여 가능"))
+        self.assertTrue(supported_boolean("stroller_friendly", True, "유아차 반입 가능"))
+        self.assertTrue(supported_boolean("stroller_friendly", False, "유모차 반입 불가"))
 
 
 def fixture(root, kind="permanent_venue", fields=None, edition=None, source_id=None, url="https://spring-museum.example/admission"):

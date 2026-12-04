@@ -296,3 +296,8 @@ times or venue hours, and `activity_description` for a substantive exact excerpt
 describing what visitors experience. Include that excerpt in the verified summary.
 Use the ordinary evidence reference shape. Report missing visit information from
 the refresh outcome. A confirmed no-reservation policy satisfies booking status.
+
+Use optional `operating_hours_text`, `stroller_details`, `nursing_room_details`, and `parking_details`
+for source-quoted visitor information. Preserve the venue or event scope and any conditions on use.
+Stroller storage and rental may support `stroller_details`. Set `stroller_friendly` only when
+the source establishes whether visitors can bring or use a stroller on the relevant route.
