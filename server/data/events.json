@@ -7023,7 +7023,7 @@
       "age_max_months": null,
       "guardian_required": null,
       "price_type": "paid",
-      "price_text": "박물관 관람료 적용",
+      "price_text": "개인 관람료(만 나이): 4세 이하·65세 이상 무료, 5~12세 3,000원, 13~18세 4,000원, 19~64세 7,000원",
       "reservation_required": false,
       "reservation_status": "unknown",
       "indoor": true,
@@ -7048,7 +7048,7 @@
       ],
       "needs_recheck": false,
       "visit_notes": [
-        "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
+        "나이에 상관없이 관람할 수 있어요. 사전 예매는 받지 않으며, 입장권은 박물관 현장에서 발권해 주세요."
       ]
     },
     {
@@ -7065,7 +7065,7 @@
       "age_max_months": null,
       "guardian_required": null,
       "price_type": "paid",
-      "price_text": "박물관 관람료 적용",
+      "price_text": "개인 관람료(만 나이): 4세 이하·65세 이상 무료, 5~12세 3,000원, 13~18세 4,000원, 19~64세 7,000원",
       "reservation_required": false,
       "reservation_status": "unknown",
       "indoor": true,
@@ -7090,7 +7090,7 @@
       ],
       "needs_recheck": false,
       "visit_notes": [
-        "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
+        "나이에 상관없이 관람할 수 있어요. 사전 예매는 받지 않으며, 입장권은 박물관 현장에서 발권해 주세요."
       ]
     },
     {

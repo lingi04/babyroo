@@ -1,0 +1,57 @@
+{
+  "baseline_commit": "46ff4063fbc2c5f574ee1536c2e3379b3d33c8c1",
+  "updates": [
+    {
+      "id": "namu-80d7d26e11d1",
+      "identity": {
+        "source": "namu",
+        "source_event_id": "exhibition-event-current-093c6972ccf7f560217d",
+        "csv_sequence": 218
+      },
+      "fields": {
+        "price_text": {
+          "before": "박물관 관람료 적용",
+          "after": "개인 관람료(만 나이): 4세 이하·65세 이상 무료, 5~12세 3,000원, 13~18세 4,000원, 19~64세 7,000원"
+        },
+        "visit_notes": {
+          "before": [
+            "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
+          ],
+          "after": [
+            "나이에 상관없이 관람할 수 있어요. 사전 예매는 받지 않으며, 입장권은 박물관 현장에서 발권해 주세요."
+          ]
+        }
+      },
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee"
+      ],
+      "review": "기존 운영자 확인으로 연령 제한 없음 유지. 공식 관람료 표의 만 나이별 개인 요금과 현장 발권 안내를 직접 표기."
+    },
+    {
+      "id": "namu-01933f33b291",
+      "identity": {
+        "source": "namu",
+        "source_event_id": "exhibition-special-current-238a5e5c5f1091737301",
+        "csv_sequence": 219
+      },
+      "fields": {
+        "price_text": {
+          "before": "박물관 관람료 적용",
+          "after": "개인 관람료(만 나이): 4세 이하·65세 이상 무료, 5~12세 3,000원, 13~18세 4,000원, 19~64세 7,000원"
+        },
+        "visit_notes": {
+          "before": [
+            "전시 자체의 별도 연령 제한은 없으며, 서대문자연사박물관 관람 기준을 따릅니다."
+          ],
+          "after": [
+            "나이에 상관없이 관람할 수 있어요. 사전 예매는 받지 않으며, 입장권은 박물관 현장에서 발권해 주세요."
+          ]
+        }
+      },
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee"
+      ],
+      "review": "기존 운영자 확인으로 연령 제한 없음 유지. 공식 관람료 표의 만 나이별 개인 요금과 현장 발권 안내를 직접 표기."
+    }
+  ]
+}
