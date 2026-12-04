@@ -8420,45 +8420,6 @@
       "needs_recheck": false
     },
     {
-      "title": "【제3강】 2026 노벨화학상 해설",
-      "category": "experience",
-      "starts_at": "2026-12-03",
-      "ends_at": "2026-12-03",
-      "region": "서울",
-      "locality": "서대문구",
-      "venue_name": "서대문자연사박물관",
-      "venue_detail": "1층 시청각실",
-      "address": "서울시 서대문구 연희로32길 51",
-      "age_min_months": null,
-      "age_max_months": null,
-      "guardian_required": null,
-      "price_type": "paid",
-      "price_text": "12,000원, 연간회원(일반) 10,000원, 연간회원(서대문구민) 8,000원. 수급자 가구·국가유공자·한부모가족·등록장애인·만 65세 이상은 수강료 면제(전화 신청).",
-      "reservation_required": true,
-      "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
-      "tags": [
-        "실내",
-        "예약필요"
-      ],
-      "summary": "● 강연 내용 2026년 노벨 화학상은 비대칭 합성의 비선형 효과와 자가촉매반응을 발견한 카강과 소아이에게 수여되었습니다.이번 강의에서는 거울상 분자의 작은 불균형이 한쪽의 압도적 우세로 증폭되는 원리를 설명합니다.분자의 입체 구조가 약효와 부작용을 좌우하는 이유를 살펴보고,이러한 발견이 안전하고 효과적인 의약품 개발에 미친 영향과 생명의 기원을 이해하는 데 갖는 의미를 소개합니다. ● 강연자 : 배한용 교수(성균관대 화학과) 유기화학·촉매 분야 연구자로, 성균관대학교에서 화학 학사·석사·박사학위를 취득한 뒤 2015~2019년 독일 막스플랑크연구소에서 2021년 노벨화학상 수상자 벤저민 리스트(Benjamin List) 교수와 박사후연구원으로 연구했다. 이후 UNIST 조교수를 거쳐 성균관대학교 화학과에서 조교수와 부교수를 역임하며 균일촉매, 비대칭 합성, 유기반응 설계 및 지속 가능 촉매를 연구하고 있다.",
-      "source": "namu",
-      "source_url": "https://namu.sdm.go.kr/web/main/education/science/view?epIdx=26258",
-      "source_event_id": "education-science-26258-2026-12-03-1",
-      "id": "namu-7bb7a35d4d38",
-      "csv_sequence": 272,
-      "created_at": null,
-      "updated_at": null,
-      "last_checked_at": "2026-12-01",
-      "evidence_urls": [
-        "https://namu.sdm.go.kr/web/main/contents/guide_directions_subway"
-      ],
-      "needs_recheck": false
-    },
-    {
       "title": "【생물다양성 증진을 위한 정기강좌】동물 vs 식물",
       "category": "experience",
       "starts_at": "2026-12-04",
