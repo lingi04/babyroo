@@ -8082,10 +8082,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8118,10 +8118,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8154,10 +8154,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8190,10 +8190,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8226,10 +8226,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8262,10 +8262,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8301,10 +8301,10 @@
       "price_text": "40,000원, 연간회원(일반) 32,000원, 연간회원(서대문구민) 26,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8340,10 +8340,10 @@
       "price_text": "60,000원, 연간회원(일반) 48,000원, 연간회원(서대문구민) 39,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8379,10 +8379,10 @@
       "price_text": "80,000원, 연간회원(일반) 64,000원, 연간회원(서대문구민) 52,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8496,10 +8496,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8535,10 +8535,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8574,10 +8574,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8613,10 +8613,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8652,10 +8652,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
@@ -8691,10 +8691,10 @@
       "price_text": "16,000원, 연간회원(일반) 11,000원, 연간회원(서대문구민) 10,000원",
       "reservation_required": true,
       "reservation_status": "available",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "실내",
         "예약필요"
