@@ -7596,17 +7596,17 @@
       "category": "performance",
       "ends_at": "2026-12-05",
       "guardian_required": null,
-      "indoor": null,
+      "indoor": true,
       "locality": "종로구",
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "price_text": "R석 50,000원 S석 40,000원 A석 30,000원",
       "price_type": "paid",
       "region": "서울",
       "reservation_required": null,
       "reservation_status": "unknown",
       "starts_at": "2026-12-05",
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "summary": "서울시합창단·소년소녀합창단이 함께하는 세대 공감 연말 합창 무대입니다. 2019년생 및 이전 출생자만 관람할 수 있습니다.",
       "tags": [],
       "title": "송년 가족 음악회",
@@ -7627,7 +7627,10 @@
       "age_year_min": 7,
       "age_year_basis": "unspecified",
       "visit_notes": [
-        "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요."
+        "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요.",
+        "세종문화회관은 단차 없는 출입 동선과 엘리베이터가 있으며 유아차 대여가 가능합니다. 수유실은 중앙계단 2층 아이들세상 인근입니다.",
+        "세종로 공영주차장을 이용할 수 있고 공연 관객은 주차 할인 대상입니다. 주차장이 혼잡할 수 있습니다.",
+        "객석은 공연 30분 전부터 입장 가능하며 10분 전까지 입장을 권장합니다. 세종문화회관 예매 취소·변경은 관람 전날 17시까지이며, 당일 취소·변경·환불은 불가합니다."
       ]
     },
     {
@@ -7750,17 +7753,17 @@
       "category": "performance",
       "ends_at": "2026-12-25",
       "guardian_required": null,
-      "indoor": null,
+      "indoor": true,
       "locality": "종로구",
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "price_text": "30,000원",
       "price_type": "paid",
       "region": "서울",
-      "reservation_required": null,
+      "reservation_required": true,
       "reservation_status": "unknown",
       "starts_at": "2026-12-04",
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "summary": "선물 공장에서 산타가 사라지자 여섯 요정이 사람들 세상으로 찾아 나섭니다. 도시의 소리와 요정들의 모험을 밴드 신나는섬의 라이브 연주로 들려주는 가족극입니다.",
       "tags": [],
       "title": "아이들극장 연말공연 <산타찾기>",
@@ -7777,6 +7780,10 @@
       "evidence_urls": [
         "https://dongnemudae.com/p/PF304831",
         "https://popga.co.kr/content/magazine/648"
+      ],
+      "visit_notes": [
+        "사전 예매가 필요합니다. 국민생활관 지하 1층 주차장은 공연 관람객 무료 정산이 가능하나 공간이 협소합니다.",
+        "유아차는 1층 경사로로 진입해 지하 1층 로비 티켓부스 주변에 보관할 수 있습니다. 수유실과 기저귀 교환대는 지하 1층 어린이 화장실 옆에 있습니다."
       ]
     },
     {
@@ -7786,17 +7793,17 @@
       "category": "performance",
       "ends_at": "2026-12-30",
       "guardian_required": null,
-      "indoor": null,
+      "indoor": true,
       "locality": "종로구",
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "price_text": "VIP석 140,000원 R석 120,000원 S석 90,000원 A석 60,000원 B석 30,000원",
       "price_type": "paid",
       "region": "서울",
       "reservation_required": null,
       "reservation_status": "unknown",
       "starts_at": "2026-12-17",
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "summary": "왕자가 된 호두까기인형과 클라라는 눈송이 요정들의 축복 속에 사슴 썰매를 타고 환상의 나라로 여행을 떠난다. 초콜릿, 사탕 등 과자를 의인화한 세계 각국의 개성있는 민속춤이 펼쳐진다.",
       "tags": [],
       "title": "유니버설발레단 <호두까기인형>",
@@ -7818,7 +7825,10 @@
       "age_year_min": 4,
       "age_year_basis": "unspecified",
       "visit_notes": [
-        "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요."
+        "세종문화티켓 일반 약관상 당일 잔여석이 있으면 공연장 매표소에서 구매할 수 있습니다. 이 공연의 현장 판매 및 잔여석은 공연장에 확인하세요.",
+        "세종문화회관은 단차 없는 출입 동선과 엘리베이터가 있으며 유아차 대여가 가능합니다. 수유실은 중앙계단 2층 아이들세상 인근입니다.",
+        "세종로 공영주차장을 이용할 수 있고 공연 관객은 주차 할인 대상입니다. 주차장이 혼잡할 수 있습니다.",
+        "공연 시작 후에는 안내원 안내에 따라 입장합니다. 세종문화회관 예매 취소·변경 및 환불 조건은 이 공연의 공식 예매 안내를 확인해 주세요."
       ]
     },
     {
@@ -7838,10 +7848,10 @@
       "price_text": "무료",
       "reservation_required": null,
       "reservation_status": "closed",
-      "indoor": null,
-      "stroller_friendly": null,
-      "nursing_room": null,
-      "parking": null,
+      "indoor": true,
+      "stroller_friendly": true,
+      "nursing_room": true,
+      "parking": true,
       "tags": [
         "무료"
       ],
@@ -7857,6 +7867,11 @@
       "evidence_urls": [
         "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852",
         "https://www.jnfac.or.kr/app/show/view/17556"
+      ],
+      "visit_notes": [
+        "공연 장소는 중랑구립정보도서관 4층 강당입니다. 유아차는 단차 없는 출입구와 엘리베이터로 이동할 수 있으며, 대여 없이 직접 지참해야 합니다.",
+        "수유실은 1층 유아자료실에 있습니다. 도서관 공식 안내상 주차는 휴관일을 제외하고 무료입니다.",
+        "도서관 어린이자료실 일반 운영은 평일 09:00~18:00, 주말 09:00~17:00입니다. 매월 둘째·넷째 월요일, 일요일을 제외한 법정공휴일 및 5월 1일은 휴관합니다. 공연 시간과는 별도입니다."
       ]
     },
     {
@@ -7866,17 +7881,17 @@
       "category": "exhibition",
       "ends_at": "9999-12-31",
       "guardian_required": true,
-      "indoor": null,
+      "indoor": true,
       "locality": "용산구",
-      "nursing_room": null,
-      "parking": null,
+      "nursing_room": true,
+      "parking": true,
       "price_text": "무료",
       "price_type": "free",
       "region": "서울",
       "reservation_required": true,
       "reservation_status": "unknown",
       "starts_at": "1970-01-01",
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "summary": "망원경이나 돋보기, 특별한 빛을 이용해 익숙한 사물을 새로운 방식으로 살펴봐요. 망원경이나 돋보기처럼 렌즈를 이용할 수도 있고, 특별한 빛을 이용할 수도 있어요. 별자리 영상과 해시계, 문화유산 확대 퍼즐과 X선 체험으로 관찰 도구의 쓰임을 살펴봅니다.",
       "tags": [],
       "title": "아하! 발견과 공감: 새롭게 관찰해요",
@@ -7895,18 +7910,23 @@
         "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
         "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
         "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do"
+      ],
+      "visit_notes": [
+        "어린이박물관은 09:30~17:20, 80분씩 5회차로 운영하며 무료 온라인 예약제입니다. 1월 1일·설날·추석 및 지정일은 휴관합니다.",
+        "전시실은 5~9세가 주 대상이며 입장 제한은 아닙니다. 5세 미만 동반 시 각별히 주의해 주세요. 36개월 이하 기준은 별도 데굴데굴놀이터에 적용됩니다.",
+        "어린이박물관에 유아차 보관소가 있으며, 수유실은 본관 상설전시실 1층 기념품점 맞은편에 있습니다. 국립중앙박물관 유료 주차장을 이용할 수 있습니다."
       ]
     },
     {
       "venue_detail": "타임스퀘어 지하 2층",
       "age_min_months": 12,
       "age_max_months": null,
-      "indoor": null,
-      "reservation_required": null,
+      "indoor": true,
+      "reservation_required": false,
       "guardian_required": null,
-      "stroller_friendly": null,
+      "stroller_friendly": true,
       "nursing_room": null,
-      "parking": null,
+      "parking": true,
       "title": "아기상어 쿵짝쿵짝 뮤지컬 in 영등포",
       "venue_name": "영등포아트스퀘어",
       "address": "서울특별시 영등포구 영중로 15",
@@ -7924,7 +7944,8 @@
         "지정 좌석 없이 이동하는 60분 공연입니다. 어두운 구간과 특수효과가 있어 시각·청각 자극에 민감한 어린이는 유의해 주세요.",
         "현장 구매는 잔여석이 있을 때 공연 50분 전부터 가능합니다. 원하는 회차의 예약·판매 여부를 확인해 주세요.",
         "월·화 공연 없음. 수 11:30, 목·금·공휴일 11:30/14:30, 토·일 11:30/14:30/16:30. 12/16·23·30과 12/24·25는 추가 회차가 있어 공식 일자별 시간표를 확인해 주세요.",
-        "1차 예매 안내는 2027-01-31 공연까지이며 전체 공연은 2027-03-28까지입니다."
+        "1차 예매 안내는 2027-01-31 공연까지이며 전체 공연은 2027-03-28까지입니다.",
+        "사전 예매를 권장합니다. 영등포아트스퀘어 시설은 유아차 반입이 가능하나 공연 동선 안의 반입은 현장에 확인해 주세요. 자체 주차장은 없고 타임스퀘어 또는 인근 공영주차장을 이용할 수 있습니다."
       ],
       "visit_policy": {
         "version": 1,
@@ -7948,12 +7969,12 @@
       "venue_detail": "교육동 3층 어린이박물관",
       "age_min_months": null,
       "age_max_months": null,
-      "indoor": null,
+      "indoor": true,
       "reservation_required": true,
       "guardian_required": true,
       "stroller_friendly": null,
       "nursing_room": null,
-      "parking": null,
+      "parking": false,
       "title": "《나무의 비밀》 - 소목장세미와 만나는 나무공예",
       "venue_name": "서울공예박물관 어린이박물관",
       "address": "서울특별시 종로구 율곡로3길 4",
@@ -7970,7 +7991,8 @@
         "무료이며 어린이박물관 온라인 사전예약 후 교육동 1층에서 예약을 확인합니다. 보호자와 어린이 등 모든 이용자가 예약해야 합니다.",
         "확인한 2026년 주간 회차는 보호자 동반 연나이 3~9세를 기준으로 하며, 형제자매 동반 예외가 있습니다. 연령은 고정 월령이 아니므로 방문할 회차의 출생연도 기준과 증빙을 확인해 주세요.",
         "확인한 주간 운영은 화~일 10:00/13:10/14:50/16:30부터 80분입니다. 미래 회차의 운영·잔여석과 2027년 연령 기준은 공식 예약 화면에서 확인해 주세요.",
-        "3층은 보호자와 어린이 모두 양말을 착용해 주세요. 박물관 주차는 장애인 공간만 운영합니다."
+        "3층은 보호자와 어린이 모두 양말을 착용해 주세요. 박물관 주차는 장애인 공간만 운영합니다.",
+        "서울공예박물관 어린이박물관은 화~일 10:00~17:50에 운영하며 월요일·1월 1일·지정일은 휴관합니다. 일반 차량은 외부 주차장을 이용해 주세요. 관람 대상은 어린이박물관 공식 안내와 방문 회차의 예약 조건을 함께 확인해 주세요."
       ],
       "visit_policy": {
         "version": 1,
