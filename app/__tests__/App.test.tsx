@@ -10,6 +10,7 @@ import App from '../App';
 import { RemoteRecommendationService } from '../src/recommendation/RemoteRecommendationService';
 import * as recommendationNotifications from '../src/notifications/useRecommendationNotifications';
 import type { RecommendationSession } from '../src/recommendation/types';
+import * as quoteModule from '../src/recommendation/useRecommendationQuote';
 import * as babyrooApi from '../src/api/babyrooApi';
 import { BabyrooEvent, eventsNewestFirst } from '../src/data/events';
 import { currentUser, User } from '../src/data/user';
@@ -48,7 +49,9 @@ const completeUser: User = {
   activeChildIds: ['child-001'],
 };
 
+const paidQuote = {token: 'test', revision: 0, price: {available: 30, expectedCost: 10, pendingSessionId: null, nextResetAt: '2027-01-01T15:00:00Z'}, available: 30};
 beforeEach(async () => {
+  jest.spyOn(quoteModule, 'useRecommendationQuote').mockReturnValue({quote: paidQuote, failed: false, refresh: jest.fn()});
   await AsyncStorage.clear();
   await saveAuthSession(testAuthSession);
   await saveUser(completeUser);
@@ -191,7 +194,7 @@ test('retains failed history without a duplicate panel and retries original inpu
     expect(root.findByProps({children:'추천 요청 실패'})).toBeTruthy();
     expect(root.findAllByProps({children:'조건에 맞춰 고른 후보 0개'})).toHaveLength(0);
     expect(root.findByProps({children:'이번 요청에는 크레딧이 사용되지 않았어요.'})).toBeTruthy();
-    const retry=root.findByProps({accessibilityLabel:'다시 시도, 추천 완료 시 10 크레딧 사용'});
+    const retry=root.findByProps({accessibilityLabel:'다시 시도, 10 크레딧으로 추천받기'});
     await ReactTestRenderer.act(()=>{retry.props.onPress();retry.props.onPress();});
     expect(createRequest).toHaveBeenCalledTimes(1);
     expect(createRequest).toHaveBeenCalledWith(expect.objectContaining({
@@ -207,12 +210,12 @@ test('retains failed history without a duplicate panel and retries original inpu
     try {
       createRequest.mockRejectedValueOnce(new Error('network unavailable'));
       await ReactTestRenderer.act(()=>row.props.onPress());
-      await ReactTestRenderer.act(()=>root.findByProps({accessibilityLabel:'다시 시도, 추천 완료 시 10 크레딧 사용'}).props.onPress());
+      await ReactTestRenderer.act(()=>root.findByProps({accessibilityLabel:'다시 시도, 10 크레딧으로 추천받기'}).props.onPress());
       expect(createRequest).toHaveBeenCalledTimes(2);
       expect(alert).toHaveBeenCalledWith('추천 요청 실패','network unavailable');
       createRequest.mockResolvedValueOnce({...failedRecommendation,id:'retry-after-error',status:'loading',error:undefined});
       await ReactTestRenderer.act(()=>row.props.onPress());
-      await ReactTestRenderer.act(()=>root.findByProps({accessibilityLabel:'다시 시도, 추천 완료 시 10 크레딧 사용'}).props.onPress());
+      await ReactTestRenderer.act(()=>root.findByProps({accessibilityLabel:'다시 시도, 10 크레딧으로 추천받기'}).props.onPress());
       expect(createRequest).toHaveBeenCalledTimes(3);
     } finally {alert.mockRestore();}
   } finally {
@@ -280,7 +283,7 @@ test.each(['nonretryable','missing-child','legacy-child'])('failed detail handle
       expect(root.findByProps({ children: '선택한 답변' })).toBeTruthy();
       expect(root.findByProps({ children: '무료 위주' })).toBeTruthy();
     }
-    const retries=root.findAllByProps({accessibilityLabel:'다시 시도, 추천 완료 시 10 크레딧 사용'});
+    const retries=root.findAllByProps({accessibilityLabel:'다시 시도, 10 크레딧으로 추천받기'});
     if(scenario==='nonretryable') {
       expect(retries).toHaveLength(0);
     } else {
@@ -299,12 +302,13 @@ test.each(['nonretryable','missing-child','legacy-child'])('failed detail handle
 });
 
 test.each([
-  {records: [], label: '추천 시작하기'},
-  {records: ['past'], label: '추천 시작하기'},
-  {records: ['past', 'past'], label: '추천 시작하기'},
-  {records: ['past', 'current'], label: '다시 추천받기'},
-  {records: ['current', 'current'], label: '다시 추천받기'},
-])('recommendation action is $label for $records', async ({records,label}) => {
+  {records: [], cost: 0, balance: 0, label: '오늘 무료로 추천받기'},
+  {records: ['past'], cost: 10, balance: 9, label: '크레딧 충전하기'},
+  {records: ['current'], cost: 10, balance: 10, label: '10 크레딧으로 추천받기'},
+])('recommendation action is $label for $records', async ({records,cost,balance,label}) => {
+  jest.mocked(quoteModule.useRecommendationQuote).mockReturnValue({
+    quote: {...paidQuote, available: balance, price: {...paidQuote.price, expectedCost: cost}}, failed: false, refresh: jest.fn(),
+  });
   await saveAuthSession({...testAuthSession,apiAccessToken:'cta-test-token'});
   const sessions: RecommendationSession[] = records.map((record,index)=>({
     id: String(index), userId: completeUser.id, selectedChildIds: completeUser.activeChildIds,
@@ -318,7 +322,7 @@ test.each([
   let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
   try {
     await ReactTestRenderer.act(()=>{renderer=ReactTestRenderer.create(<App/>);});
-    expect(renderer!.root.findByProps({accessibilityLabel:'Request recommendation'})
+    expect(renderer!.root.findByProps({accessibilityLabel:label})
       .findByProps({children:label})).toBeTruthy();
   } finally {
     await ReactTestRenderer.act(()=>renderer?.unmount());
@@ -801,7 +805,7 @@ test('completes eight UI questions and submits the edited interest', async () =>
     });
     await ReactTestRenderer.act(() => {
       renderer!.root
-        .findByProps({ accessibilityLabel: 'Request recommendation' })
+        .findByProps({ accessibilityLabel: '10 크레딧으로 추천받기' })
         .props.onPress();
     });
     expect(
@@ -900,7 +904,7 @@ test('moves backward in the recommendation question flow', async () => {
 
   await ReactTestRenderer.act(() => {
     renderer!.root
-      .findByProps({ accessibilityLabel: 'Request recommendation' })
+      .findByProps({ accessibilityLabel: '10 크레딧으로 추천받기' })
       .props.onPress();
   });
 

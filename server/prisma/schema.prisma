@@ -282,6 +282,14 @@ model RecommendationSession {
   answers                  Json
   preferences              Json
   results                  Json
+  startedAt                DateTime? @map("started_at")
+  expectedCost             Int?     @map("expected_cost")
+  requestKey               String?  @map("request_key")
+  requestHash              String?  @map("request_hash")
+  claimDay                 String?  @map("claim_day")
+  @@unique([userId, claimDay])
+  @@unique([userId, requestKey])
+  @@index([userId, status, createdAt])
   creditCost               Int      @default(0) @map("credit_cost")
   status                   String
   error                    Json?

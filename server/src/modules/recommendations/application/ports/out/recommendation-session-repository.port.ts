@@ -5,6 +5,10 @@ export const RECOMMENDATION_SESSION_REPOSITORY_PORT = Symbol(
 );
 
 export interface RecommendationSessionRepositoryPort {
+  claim(userId: string, day: string): Promise<{ id: string; status: string } | null>;
+  undispatched(userId: string, before: Date): Promise<{ id: string }[]>;
+  start(userId: string, id: string): Promise<boolean>;
+  expired(userId: string, before: Date): Promise<RecommendationSession[]>;
   create(session: RecommendationSession): Promise<RecommendationSession>;
   update(
     session: RecommendationSession,

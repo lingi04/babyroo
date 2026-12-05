@@ -1,4 +1,14 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, Post, Res, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Inject,
+  Param,
+  Post,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthGuard } from '../../../../common/auth.guard';
 import { CurrentUser, RequestUser } from '../../../../common/current-user.decorator';
 import {
@@ -32,7 +42,8 @@ export class RecommendationsController {
   async createSession(
     @CurrentUser() user: RequestUser,
     @Body() body: CreateRecommendationSessionInput,
-    @Res({ passthrough: true }) response: { setHeader(name: string, value: string): void },
+    @Res({ passthrough: true })
+    response: { setHeader(name: string, value: string): void },
   ) {
     const session = await this.createRecommendationSessionUseCase.createSession(user.id, body);
     response.setHeader('X-Recommendation-Session-Id', session.id);
@@ -41,6 +52,11 @@ export class RecommendationsController {
   @Get()
   listSessions(@CurrentUser() user: RequestUser) {
     return this.listRecommendationSessionsUseCase.listSessions(user.id);
+  }
+
+  @Get('pricing')
+  pricing(@CurrentUser() user: RequestUser) {
+    return this.createRecommendationSessionUseCase.pricing(user.id);
   }
 
   @Get(':sessionId')

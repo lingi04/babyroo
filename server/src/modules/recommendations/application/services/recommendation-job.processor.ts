@@ -3,26 +3,16 @@ import { debugLog } from '../../../../common/debug-log';
 import { ApplicationError } from '../../../../common/application-error';
 import { Logger } from '@nestjs/common';
 import { PushNotificationPort } from '../../../notifications/application/push-notification.port';
-import {
-  ConsumeRecommendationCreditUseCase,
-} from '../../../credits/application/ports/in/consume-recommendation-credit.use-case';
-import {
-  ListEventsUseCase,
-} from '../../../events/application/ports/in/list-events.use-case';
+import { ConsumeRecommendationCreditUseCase } from '../../../credits/application/ports/in/consume-recommendation-credit.use-case';
+import { ListEventsUseCase } from '../../../events/application/ports/in/list-events.use-case';
 import { resolveVisitDateRange, seoulDate } from '../../domain/recommendation-dates';
 import {
   RecommendationSession,
   RecommendationSessionError,
 } from '../../domain/recommendation.entity';
-import {
-  RecommendationEnginePort,
-} from '../ports/out/recommendation-engine.port';
-import {
-  RecommendationJob,
-} from '../ports/out/recommendation-job-dispatcher.port';
-import {
-  RecommendationSessionRepositoryPort,
-} from '../ports/out/recommendation-session-repository.port';
+import { RecommendationEnginePort } from '../ports/out/recommendation-engine.port';
+import { RecommendationJob } from '../ports/out/recommendation-job-dispatcher.port';
+import { RecommendationSessionRepositoryPort } from '../ports/out/recommendation-session-repository.port';
 
 export class RecommendationJobProcessor {
   constructor(
@@ -48,6 +38,12 @@ export class RecommendationJobProcessor {
       });
       return;
     }
+
+    if (
+      session.expectedCost !== undefined &&
+      !(await this.sessions.start(job.userId, job.sessionId))
+    )
+      return;
 
     let completedSession: RecommendationSession;
     try {
@@ -80,13 +76,16 @@ export class RecommendationJobProcessor {
       if (!(error instanceof ApplicationError) || error.code !== 'INSUFFICIENT_CREDITS') {
         throw error;
       }
-      savedSession = await this.sessions.update({
-        ...session,
-        status: 'failed',
-        results: [],
-        creditCost: 0,
-        error: recommendationJobError(error),
-      }, debit);
+      savedSession = await this.sessions.update(
+        {
+          ...session,
+          status: 'failed',
+          results: [],
+          creditCost: 0,
+          error: recommendationJobError(error),
+        },
+        debit,
+      );
     }
     if (!savedSession) return;
     debugLog('recommendations.job.completed', {
@@ -102,7 +101,10 @@ export class RecommendationJobProcessor {
         status: savedSession.status,
       });
     } catch {
-      Logger.warn(`Push delivery failed for recommendation ${savedSession.id}`, 'RecommendationJobProcessor');
+      Logger.warn(
+        `Push delivery failed for recommendation ${savedSession.id}`,
+        'RecommendationJobProcessor',
+      );
     }
   }
 
@@ -115,7 +117,8 @@ export class RecommendationJobProcessor {
       selectedChildCount: session.selectedChildrenSnapshot.length,
     });
     const today = seoulDate(session.createdAt);
-    const range = session.preferences.resolvedVisitRange ??
+    const range =
+      session.preferences.resolvedVisitRange ??
       resolveVisitDateRange(session.preferences.visitWindow, today);
     const events = await this.listEventsUseCase.listPublishedSnapshot({
       startsBefore: range?.end,
@@ -132,7 +135,7 @@ export class RecommendationJobProcessor {
     return {
       ...session,
       results,
-      creditCost: results.length > 0 ? RECOMMENDATION_CREDIT_COST : 0,
+      creditCost: results.length > 0 ? session.expectedCost ?? RECOMMENDATION_CREDIT_COST : 0,
       status: results.length > 0 ? 'success' : 'failed',
       error:
         results.length > 0
@@ -148,15 +151,24 @@ export class RecommendationJobProcessor {
 
 function recommendationJobError(error: unknown): RecommendationSessionError {
   if (error instanceof Error && error.message.includes('timed out')) {
-    return { code: 'timeout', message: 'Recommendation request timed out.', retryable: true };
+    return {
+      code: 'timeout',
+      message: 'Recommendation request timed out.',
+      retryable: true,
+    };
   }
 
-  if (
-    error instanceof ApplicationError &&
-    error.code === 'INSUFFICIENT_CREDITS'
-  ) {
-    return { code: 'insufficient_credits', message: 'Insufficient recommendation credits.', retryable: true };
+  if (error instanceof ApplicationError && error.code === 'INSUFFICIENT_CREDITS') {
+    return {
+      code: 'insufficient_credits',
+      message: 'Insufficient recommendation credits.',
+      retryable: true,
+    };
   }
 
-  return { code: 'llm_unavailable', message: 'Recommendation provider is unavailable.', retryable: true };
+  return {
+    code: 'llm_unavailable',
+    message: 'Recommendation provider is unavailable.',
+    retryable: true,
+  };
 }

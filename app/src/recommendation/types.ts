@@ -102,6 +102,7 @@ export type RecommendationQuestion = {
 };
 
 export type RecommendationRequest = {
+  expectedCost?: number;
   sessionId: string;
   userId: string;
   selectedChildIds: string[];

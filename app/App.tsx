@@ -5,6 +5,7 @@ import {
 } from './src/recommendation/questionnaire';
 import { QuestionnaireCard } from './src/recommendation/QuestionnaireCard';
 import { RECOMMENDATION_CREDIT_COST } from './src/recommendation/recommendationPricing';
+import { useRecommendationQuote } from './src/recommendation/useRecommendationQuote';
 import { RecommendationWelcome } from './src/recommendation/RecommendationWelcome';
 import { CurrentCrowdingCard } from './src/crowding/CurrentCrowdingCard';
 import { useFreshEvent } from './src/data/useFreshEvent';
@@ -414,6 +415,10 @@ function BabyrooApp() {
   const handleRetryStarted = useCallback(() => setRetryRequest(null), []);
   const [filterOpen, setFilterOpen] = useState(false);
   const [creditStatusOpen, setCreditStatusOpen] = useState(false);
+  const pricing = useRecommendationQuote(authSession?.apiAccessToken,
+    (tab === 'home' || !!selectedRecommendationSession) && !creditStatusOpen);
+  const refreshPricing = pricing.refresh;
+  const [retryPrice, setRetryPrice] = useState<number>();
   const [exploreFilters, setExploreFilters] = useState<ExploreFilters>(
     defaultExploreFilters,
   );
@@ -431,6 +436,7 @@ function BabyrooApp() {
     const session = await new RemoteRecommendationService({ accessToken }).getSession(sessionId);
     if (notificationAuthRef.current?.apiAccessToken !== accessToken) return;
     if (!session) throw new Error('Recommendation not found');
+    refreshPricing();
     setNotificationSession(session);
     setSelectedEvent(null);
     setSettingsOpen(false);
@@ -468,6 +474,8 @@ function BabyrooApp() {
             <HomeScreen
               active={tab === 'home'}
               notificationSession={notificationSession}
+              pricing={pricing}
+              retryPrice={retryPrice}
               retryRequest={retryRequest}
               onRetryStarted={handleRetryStarted}
               authSession={authSession}
@@ -630,6 +638,11 @@ function BabyrooApp() {
     const subscription = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
+        if (creditStatusOpen) {
+          setCreditStatusOpen(false);
+          refreshPricing();
+          return true;
+        }
         if (filterOpen) {
           setFilterOpen(false);
           return true;
@@ -661,12 +674,29 @@ function BabyrooApp() {
 
     return () => subscription.remove();
   }, [
-    filterOpen,
+    creditStatusOpen, refreshPricing, filterOpen,
     selectedEvent,
     selectedRecommendationSession,
     settingsOpen,
     tab,
   ]);
+
+  useEffect(() => {
+    const token = authSession?.apiAccessToken;
+    if (!token || selectedRecommendationSession?.status !== 'loading') return;
+    const service = new RemoteRecommendationService({accessToken: token});
+    let live = true;
+    const timer = setInterval(() => {
+      service.getSession(selectedRecommendationSession.id).then(session => {
+        if (live && session.status !== 'loading') {
+          setSelectedRecommendationSession(session);
+          setNotificationSession(session);
+          refreshPricing();
+        }
+      }).catch(() => {});
+    }, 10000);
+    return () => { live = false; clearInterval(timer); };
+  }, [authSession?.apiAccessToken, selectedRecommendationSession, refreshPricing]);
 
   const openDetail = (event: BabyrooEvent, previouslyLoaded = false) => {
     setSelectedEvent({ event, previouslyLoaded });
@@ -677,6 +707,7 @@ function BabyrooApp() {
   const closeDetail = () => setSelectedEvent(null);
 
   const openRecommendationDetail = (session: RecommendationSession) => {
+    refreshPricing();
     setSelectedRecommendationSession(session);
     setFilterOpen(false);
     setSettingsOpen(false);
@@ -1044,11 +1075,6 @@ function BabyrooApp() {
           onComplete={completeOnboarding}
           onSignOut={signOut}
         />
-      ) : creditStatusOpen && authSession ? (
-        <CreditStatusScreen
-          accessToken={authSession.apiAccessToken}
-          onBack={() => setCreditStatusOpen(false)}
-        />
       ) : settingsOpen ? (
         <SettingsScreen
           user={user}
@@ -1069,8 +1095,8 @@ function BabyrooApp() {
           <View
             style={styles.tabShell}
             testID="tab-shell"
-            accessibilityElementsHidden={Boolean(selectedRecommendationSession)}
-            importantForAccessibility={selectedRecommendationSession ? 'no-hide-descendants' : 'auto'}
+            accessibilityElementsHidden={creditStatusOpen || Boolean(selectedRecommendationSession)}
+            importantForAccessibility={creditStatusOpen || selectedRecommendationSession ? 'no-hide-descendants' : 'auto'}
           >
           <SwipeableTabs
             activeTab={tab}
@@ -1116,18 +1142,34 @@ function BabyrooApp() {
           ) : null}
           {selectedRecommendationSession ? (
             <RecommendationSessionDetail
-              covered={Boolean(selectedEvent)}
+              covered={creditStatusOpen || Boolean(selectedEvent)}
               bottomInset={bottomInset}
               events={events}
               session={selectedRecommendationSession}
               topInset={topInset}
               onBack={closeRecommendationDetail}
               onOpenEvent={openDetail}
+              retryLabel={quoteAction(pricing)}
+              retryDisabled={!pricing.quote && !pricing.failed}
               onRetry={() => {
+                if (!pricing.quote) { refreshPricing(); return; }
+                if (pricing.quote.price.pendingSessionId) {
+                  new RemoteRecommendationService({accessToken: authSession?.apiAccessToken})
+                    .getSession(pricing.quote.price.pendingSessionId).then(openRecommendationDetail).catch(pricing.refresh);
+                  return;
+                }
+                if (pricing.quote.available < pricing.quote.price.expectedCost) { setCreditStatusOpen(true); return; }
+                setRetryPrice(pricing.quote.price.expectedCost);
                 setRetryRequest(selectedRecommendationSession);
                 closeRecommendationDetail();
               }}
             />
+          ) : null}
+          {creditStatusOpen && authSession ? (
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.background, zIndex: 20 }]}>
+              <CreditStatusScreen accessToken={authSession.apiAccessToken}
+                onBack={() => { refreshPricing(); setCreditStatusOpen(false); }} />
+            </View>
           ) : null}
           {selectedEvent ? (
             <EventDetail
@@ -1477,7 +1519,15 @@ function OnboardingScreen({
   );
 }
 
+function quoteAction({quote, failed}: ReturnType<typeof useRecommendationQuote>) {
+  if (!quote) return failed ? '이용 조건 다시 확인하기' : '이용 조건 확인 중...';
+  if (quote.price.pendingSessionId) return '진행 중인 추천 보기';
+  if (quote.price.expectedCost === 0) return '오늘 무료로 추천받기';
+  return quote.available < quote.price.expectedCost ? '크레딧 충전하기' : `${quote.price.expectedCost} 크레딧으로 추천받기`;
+}
+
 function HomeScreen({
+  pricing, retryPrice,
   active,
   notificationSession,
   retryRequest,
@@ -1491,6 +1541,8 @@ function HomeScreen({
   onOpenSettings,
   bottomInset,
 }: {
+  pricing: ReturnType<typeof useRecommendationQuote>;
+  retryPrice?: number;
   active: boolean;
   notificationSession: RecommendationSession | null;
   retryRequest: RecommendationSession | null;
@@ -1525,10 +1577,7 @@ function HomeScreen({
     useState(0);
   const [returnToConfirmationAfterAnswer, setReturnToConfirmationAfterAnswer] =
     useState(false);
-  const [creditStatus, setCreditStatus] = useState<BabyrooCreditStatus | null>(
-    null,
-  );
-  const [creditStatusLoading, setCreditStatusLoading] = useState(true);
+  const submissionIdentity = useRef<{fingerprint: string; key: string} | null>(null);
   const [departureAddress, setDepartureAddress] = useState<
     UserHomeAddress | undefined
   >();
@@ -1591,59 +1640,12 @@ function HomeScreen({
         : [notificationSession, ...previous];
     });
   }, [notificationSession]);
-  const availableCredits = creditStatus?.balance.available ?? 0;
-  const hasLoadedCreditStatus = !creditStatusLoading && creditStatus !== null;
-  const shouldTopUpBeforeRecommendation =
-    hasLoadedCreditStatus && availableCredits < RECOMMENDATION_CREDIT_COST;
-  const hasCurrentRecommendation = visibleRecommendationSessions.some(
-    session => !isPastRecommendationSession(session, today),
-  );
-  let recommendationCtaLabel = hasCurrentRecommendation
-    ? '다시 추천받기'
-    : '추천 시작하기';
-
-  if (creditStatusLoading) {
-    recommendationCtaLabel = '크레딧 확인 중...';
-  } else if (shouldTopUpBeforeRecommendation) {
-    recommendationCtaLabel = '크레딧 충전하기';
-  }
+  const recommendationCtaLabel = quoteAction(pricing);
+  const quote = pricing.quote;
   const loadingRecommendationSessionIds = recommendationSessions
     .filter(session => session.status === 'loading')
     .map(session => session.id)
     .join('|');
-
-  useEffect(() => {
-    if (!authSession.apiAccessToken) {
-      setCreditStatus(null);
-      setCreditStatusLoading(false);
-      return;
-    }
-
-    let cancelled = false;
-    setCreditStatusLoading(true);
-
-    getCreditStatusFromBabyrooApi(authSession.apiAccessToken)
-      .then(nextCreditStatus => {
-        if (!cancelled) {
-          setCreditStatus(nextCreditStatus);
-        }
-      })
-      .catch(error => {
-        if (!cancelled) {
-          setCreditStatus(null);
-          console.warn('[Babyroo API] failed to load credit status', error);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setCreditStatusLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [authSession.apiAccessToken]);
 
   useEffect(() => {
     if (
@@ -1735,7 +1737,13 @@ function HomeScreen({
   }, [authSession.apiAccessToken, loadingRecommendationSessionIds]);
 
   const startRecommendationInterview = () => {
-    if (shouldTopUpBeforeRecommendation) {
+    if (!quote) { pricing.refresh(); return; }
+    if (quote.price.pendingSessionId) {
+      new RemoteRecommendationService({accessToken: authSession.apiAccessToken})
+        .getSession(quote.price.pendingSessionId).then(onOpenRecommendationDetail).catch(pricing.refresh);
+      return;
+    }
+    if (quote.available < quote.price.expectedCost) {
       onOpenCredits();
       return;
     }
@@ -1751,6 +1759,12 @@ function HomeScreen({
     answers: RecommendationAnswerMap,
     source?: RecommendationSession,
   ) => {
+    if (!quote || quote.price.pendingSessionId || (source && retryPrice !== quote.price.expectedCost)) {
+      pricing.refresh();
+      Alert.alert('추천 이용 조건을 다시 확인해 주세요.');
+      return;
+    }
+    if (quote.available < quote.price.expectedCost) { onOpenCredits(); return; }
     if (submissionLock.current) {
       return;
     }
@@ -1813,8 +1827,13 @@ function HomeScreen({
     });
 
     try {
+      const fingerprint = JSON.stringify([user.id, source?.id, requestChildren, answers, requestPreferences, quote.price.expectedCost]);
+      if (submissionIdentity.current?.fingerprint !== fingerprint) {
+        submissionIdentity.current = {fingerprint, key: `rec-${Date.now()}-${Math.random().toString(36).slice(2)}`};
+      }
       const createdSession = await recommendationService.createSession({
-        sessionId: `recommendation-${Date.now()}`,
+        expectedCost: quote.price.expectedCost,
+        sessionId: submissionIdentity.current.key,
         userId: user.id,
         selectedChildIds: source?.selectedChildIds ??
           requestChildren.map(child => child.id),
@@ -1829,6 +1848,7 @@ function HomeScreen({
         debug: __DEV__,
       });
 
+      submissionIdentity.current = null;
       setRecommendationSessions(previousSessions => [
         createdSession,
         ...previousSessions.filter(session => session.id !== createdSession.id),
@@ -1855,6 +1875,7 @@ function HomeScreen({
           : '추천 요청을 서버에 저장하지 못했습니다.',
       );
     } finally {
+      pricing.refresh();
       submissionLock.current = false;
       setCreatingRecommendationSession(false);
     }
@@ -1964,9 +1985,10 @@ function HomeScreen({
           ) : recommendationFlowStep === 'confirming' ? (
             <RecommendationConfirmationCard
               answers={recommendationAnswers}
-              creating={creatingRecommendationSession}
+              label={recommendationCtaLabel}
+              creating={creatingRecommendationSession || (!quote && !pricing.failed)}
               questions={recommendationQuestions}
-              onConfirm={() => requestRecommendation(recommendationAnswers)}
+              onConfirm={() => !quote || quote.price.pendingSessionId ? startRecommendationInterview() : requestRecommendation(recommendationAnswers)}
               onClose={() => setRecommendationFlowStep('idle')}
               onEditAnswer={editRecommendationAnswer}
             />
@@ -1977,8 +1999,9 @@ function HomeScreen({
                 name: child.nickname,
                 age: formatChildAge(child),
               }))}
+              hint={quote && !quote.price.pendingSessionId && quote.price.expectedCost > 0 ? '내일 다시 무료로 이용할 수 있어요.' : undefined}
               label={recommendationCtaLabel}
-              loading={creditStatusLoading}
+              loading={!quote && !pricing.failed}
               onStart={startRecommendationInterview}
               onEditChildren={onOpenSettings}
               onCredits={onOpenCredits}
@@ -2242,6 +2265,7 @@ function RecommendationAnswerSummary({
 }
 
 function RecommendationConfirmationCard({
+  label,
   answers,
   creating,
   onConfirm,
@@ -2250,6 +2274,7 @@ function RecommendationConfirmationCard({
   questions,
 }: {
   answers: RecommendationAnswerMap;
+  label: string;
   creating: boolean;
   onConfirm: () => void;
   onClose: () => void;
@@ -2271,7 +2296,7 @@ function RecommendationConfirmationCard({
         </Pressable>
       </View>
       <Text style={styles.settingsMeta}>
-        추천 결과를 받으면 {RECOMMENDATION_CREDIT_COST} 크레딧을 사용해요.
+        하루 첫 추천은 무료예요. 추가 추천은 완료 시 10 크레딧을 사용해요.
       </Text>
       <RecommendationAnswerSummary
         answers={answers}
@@ -2286,14 +2311,14 @@ function RecommendationConfirmationCard({
         ]}
         onPress={onConfirm}
         disabled={creating}
-        accessibilityLabel={`${RECOMMENDATION_CREDIT_COST} 크레딧으로 추천받기`}
+        accessibilityLabel={label}
         accessibilityRole="button"
         accessibilityState={{ disabled: creating, busy: creating }}
       >
         <Text style={styles.recommendationPrimaryButtonText}>
           {creating
             ? '추천 요청 생성 중...'
-            : `${RECOMMENDATION_CREDIT_COST} 크레딧으로 추천받기`}
+            : label}
         </Text>
       </Pressable>
     </View>
@@ -2351,7 +2376,8 @@ function RecommendationSessionCard({
   const visitLabel = range
     ? `방문 예정 ${formatVisitRange(range)}`
     : '방문일 미정';
-  const resultCount = isSuccess ? ` · 후보 ${session.results.length}곳` : '';
+  const recordedCost = session.credit.cost === 0 ? '무료' : `${session.credit.cost} 크레딧`;
+  const resultCount = isSuccess ? ` · 후보 ${session.results.length}곳 · ${recordedCost}` : '';
 
   return (
     <Pressable
@@ -2391,7 +2417,7 @@ function RecommendationSessionCard({
             </View>
           ) : null}
         </View>
-        <Text style={styles.recommendationHistoryMeta}>{conditions}</Text>
+        <Text style={styles.recommendationHistoryMeta}>{conditions}{isSuccess ? ` · ${recordedCost}` : ''}</Text>
         {session.status !== 'success' && (
           <Text style={styles.recommendationHistoryPreview} numberOfLines={2}>
             {isLoading
@@ -2414,10 +2440,13 @@ function RecommendationSessionCard({
 }
 
 function RecommendationFailureState({
+  label, disabled,
   errorCode,
   onRetry,
   retryable,
 }: {
+  label: string;
+  disabled: boolean;
   errorCode: RecommendationErrorCode;
   onRetry: () => void;
   retryable: boolean;
@@ -2437,12 +2466,13 @@ function RecommendationFailureState({
             style={[styles.primaryButton, styles.failureRetryButton]}
             onPress={onRetry}
             accessibilityRole="button"
-            accessibilityLabel={`다시 시도, 추천 완료 시 ${RECOMMENDATION_CREDIT_COST} 크레딧 사용`}
+            disabled={disabled}
+            accessibilityLabel={`다시 시도, ${label}`}
           >
             <Text style={styles.primaryButtonText}>다시 시도</Text>
           </Pressable>
           <Text style={[styles.emptyStateText, styles.failureCreditNotice]}>
-            추천 완료 시 {RECOMMENDATION_CREDIT_COST} 크레딧 사용
+            {label}
           </Text>
         </>
       ) : null}
@@ -2715,7 +2745,7 @@ function CreditStatusContent({
           <Text style={styles.creditBalanceUnit}> 크레딧</Text>
         </Text>
         <Text style={styles.settingsMeta}>
-          추천 결과를 받으면 {RECOMMENDATION_CREDIT_COST} 크레딧을 사용해요.
+          매일 첫 추천은 무료예요. 추가 추천은 완료 시 {RECOMMENDATION_CREDIT_COST} 크레딧을 사용해요.
         </Text>
       </View>
 
@@ -3600,6 +3630,7 @@ export function EventDetail({
 }
 
 function RecommendationSessionDetail({
+  retryLabel, retryDisabled,
   bottomInset,
   covered,
   events,
@@ -3610,6 +3641,8 @@ function RecommendationSessionDetail({
   topInset,
 }: {
   bottomInset: number;
+  retryLabel: string;
+  retryDisabled: boolean;
   covered: boolean;
   events: BabyrooEvent[];
   onBack: () => void;
@@ -3652,7 +3685,7 @@ function RecommendationSessionDetail({
             <Text style={styles.recommendationDetailBackText}>‹</Text>
           </Pressable>
           <Text style={styles.recommendationDetailTitle} accessibilityRole="header">
-            {session.status === 'failed' ? '추천 요청 실패' : '추천 결과'}
+            {session.status === 'loading' ? '추천 진행 중' : session.status === 'failed' ? '추천 요청 실패' : '추천 결과'}
           </Text>
         </View>
 
@@ -3671,8 +3704,10 @@ function RecommendationSessionDetail({
           </View>
         ) : null}
 
-        {session.status === 'failed' ? (
-          <RecommendationFailureState
+        {session.status === 'loading' ? (
+          <Text style={styles.emptyStateText}>추천할 장소를 찾고 있어요. 완료되면 지난 추천에서 확인할 수 있어요.</Text>
+        ) : session.status === 'failed' ? (
+          <RecommendationFailureState label={retryLabel} disabled={retryDisabled}
             errorCode={session.error?.code ?? 'unknown'}
             retryable={session.error?.retryable ?? true}
             onRetry={onRetry}

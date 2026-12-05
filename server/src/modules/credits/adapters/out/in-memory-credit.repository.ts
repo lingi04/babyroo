@@ -61,6 +61,21 @@ export class InMemoryCreditRepository implements CreditRepositoryPort {
     };
   }
 
+  reserve(userId: string, amount: number) {
+    const balance = this.ensureBalance(userId);
+    if (balance.available < amount) throw new ApplicationError('INSUFFICIENT_CREDITS', 'Not enough credits', 402);
+    this.balances.set(userId, balance.available - amount);
+  }
+
+  finishReservation(userId: string, amount: number, success: boolean, sessionId: string) {
+    if (success) {
+      this.ledger.push({ id: createId('credit'), userId, amount: -amount, reason: 'recommendation_session',
+        metadata: { recommendationSessionId: sessionId }, createdAt: new Date().toISOString() });
+    } else {
+      this.balances.set(userId, this.ensureBalance(userId).available + amount);
+    }
+  }
+
   async consume(userId: string, amount: number, reason: string): Promise<CreditBalance> {
     const balance = this.ensureBalance(userId);
     if (balance.available < amount) {

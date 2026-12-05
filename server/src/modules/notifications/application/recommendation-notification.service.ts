@@ -1,4 +1,3 @@
-import { RECOMMENDATION_CREDIT_COST } from '../../credits/domain/credit-pricing';
 import { Logger } from '@nestjs/common';
 import { PushDeliveryPort, PushNotification } from './push-delivery.port';
 import { PushDeviceRepository } from './push-device.repository';
@@ -21,7 +20,7 @@ export class RecommendationNotificationService implements PushNotificationPort {
         : '추천을 완료하지 못했어요',
       body: completion.status === 'success'
         ? '추천 결과가 저장됐어요. 앱에서 확인해 주세요.'
-        : `크레딧은 차감되지 않았어요. 다시 시도해 추천이 완료되면 ${RECOMMENDATION_CREDIT_COST} 크레딧을 사용해요.`,
+        : `크레딧은 차감되지 않았어요. 다시 시도하기 전에 이용 조건을 확인해 주세요.`,
       data: {
         type: 'recommendation_completed',
         userId: completion.userId,

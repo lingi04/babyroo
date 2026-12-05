@@ -6,6 +6,7 @@ type ChildSummary = { id: string; name: string; age: string };
 export function RecommendationWelcome({
   children,
   label,
+  hint,
   loading,
   onStart,
   onEditChildren,
@@ -13,6 +14,7 @@ export function RecommendationWelcome({
 }: {
   children: ChildSummary[];
   label: string;
+  hint?: string;
   loading: boolean;
   onStart: () => void;
   onEditChildren: () => void;
@@ -69,12 +71,13 @@ export function RecommendationWelcome({
         ]}
         disabled={loading}
         accessibilityRole="button"
-        accessibilityLabel="Request recommendation"
+        accessibilityLabel={label}
         accessibilityState={{ disabled: loading }}
         onPress={onStart}
       >
         <Text style={styles.startText}>{label}</Text>
       </Pressable>
+      {hint ? <Text style={styles.description}>{hint}</Text> : null}
       <Pressable
         style={styles.creditLink}
         onPress={onCredits}

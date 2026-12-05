@@ -105,6 +105,7 @@ export class RemoteRecommendationService implements RecommendationService {
       },
       accessToken: this.options.accessToken,
       body: {
+        ...(request.expectedCost !== undefined && {expectedCost: request.expectedCost, requestKey: request.sessionId}),
         selectedChildIds: request.selectedChildIds,
         selectedChildren:
           request.selectedChildren ?? this.options.selectedChildren,

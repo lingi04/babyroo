@@ -95,7 +95,7 @@ for (const status of ['success','failed','timeout']) {
     assert.equal(sent.title,status==='success'?'추천 요청이 완료됐어요':'추천을 완료하지 못했어요');
     if(status!=='success') {
       assert.match(sent.body,/크레딧은 차감되지 않았어요/);
-      assert.match(sent.body,/추천이 완료되면 10 크레딧/);
+      assert.match(sent.body,/이용 조건을 확인/);
     }
   });
 }

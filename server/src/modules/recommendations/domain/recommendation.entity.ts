@@ -37,12 +37,7 @@ export type RecommendationResult = {
 };
 
 export type RecommendationSessionError = {
-  code:
-    | 'timeout'
-    | 'llm_unavailable'
-    | 'insufficient_credits'
-    | 'no_results'
-    | 'unknown';
+  code: 'timeout' | 'llm_unavailable' | 'insufficient_credits' | 'no_results' | 'unknown';
   message: string;
   retryable: boolean;
 };
@@ -55,6 +50,10 @@ export type RecommendationSession = {
   answers: RecommendationAnswerMap;
   preferences: RecommendationPreferences;
   results: RecommendationResult[];
+  expectedCost?: number;
+  requestKey?: string;
+  requestHash?: string;
+  claimDay?: string;
   creditCost: number;
   status: 'running' | 'success' | 'failed' | 'timeout';
   error?: RecommendationSessionError;
@@ -62,6 +61,8 @@ export type RecommendationSession = {
 };
 
 export type CreateRecommendationSessionInput = {
+  expectedCost?: number;
+  requestKey?: string;
   selectedChildIds?: string[];
   selectedChildren?: Child[];
   answers?: RecommendationAnswerMap;

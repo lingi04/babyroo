@@ -62,6 +62,7 @@ import { CreditAccountService } from './application/services/credit-account.serv
     },
   ],
   exports: [
+    CREDIT_REPOSITORY_PORT,
     GET_CREDIT_BALANCE_USE_CASE,
     CHECK_RECOMMENDATION_CREDIT_USE_CASE,
     CONSUME_RECOMMENDATION_CREDIT_USE_CASE,

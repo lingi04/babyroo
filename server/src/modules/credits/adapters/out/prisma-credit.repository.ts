@@ -25,7 +25,7 @@ export class PrismaCreditRepository implements CreditRepositoryPort {
   );
 
   async getBalance(userId: string): Promise<CreditBalance> {
-    const account = await this.ensureAccount(userId);
+    const account = await this.prisma.$transaction(tx => this.ensureAccount(userId, tx));
 
     return {
       userId,
@@ -83,7 +83,7 @@ export class PrismaCreditRepository implements CreditRepositoryPort {
   }
 
   async listLedger(userId: string): Promise<CreditLedgerEntry[]> {
-    await this.ensureAccount(userId);
+    await this.prisma.$transaction(tx => this.ensureAccount(userId, tx));
     const entries = await this.prisma.creditLedgerEntry.findMany({
       where: { userId },
       orderBy: { createdAt: 'desc' },
@@ -187,7 +187,7 @@ export class PrismaCreditRepository implements CreditRepositoryPort {
 
   private async ensureAccount(
     userId: string,
-    tx: Prisma.TransactionClient = this.prisma,
+    tx: Prisma.TransactionClient,
   ) {
     const existingAccount = await tx.creditAccount.findUnique({
       where: { userId },
@@ -197,14 +197,15 @@ export class PrismaCreditRepository implements CreditRepositoryPort {
       return existingAccount;
     }
 
-    const account = await tx.creditAccount.create({
+    const { count } = await tx.creditAccount.createMany({
+      skipDuplicates: true,
       data: {
         userId,
         available: this.defaultStartingCredits,
       },
     });
 
-    if (this.defaultStartingCredits > 0) {
+    if (count && this.defaultStartingCredits > 0) {
       await tx.creditLedgerEntry.create({
         data: {
           id: createId('credit'),
@@ -215,7 +216,7 @@ export class PrismaCreditRepository implements CreditRepositoryPort {
       });
     }
 
-    return account;
+    return tx.creditAccount.findUniqueOrThrow({ where: { userId } });
   }
 
   private toDomainLedgerEntry(

@@ -83,7 +83,7 @@ test.each(['failed', 'timeout'])('foreground %s overrides old completion copy an
     expect.stringContaining('크레딧은 차감되지 않았어요'),
     [{text:'확인'}],
   );
-  expect(jest.mocked(Alert.alert).mock.calls[0][1]).toContain('추천이 완료되면 10 크레딧');
+  expect(jest.mocked(Alert.alert).mock.calls[0][1]).toContain('이용 조건을 확인');
   expect(onOpen).not.toHaveBeenCalled();
 });
 
