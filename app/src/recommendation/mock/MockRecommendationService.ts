@@ -66,7 +66,16 @@ export class MockRecommendationService implements RecommendationService {
       preferences: request.preferences,
       recommendationPolicy: this.recommendationPolicy,
     };
-    const shared = prepareCandidates(candidateInput);
+    const seenTypes = new Set<string>();
+    const shared = prepareCandidates(candidateInput, event => {
+      const name = event.title + ' ' + event.venueName;
+      const type = eventIsSeoulKidsCafe(event) ? 'seoul_kids_cafe' :
+        /아쿠아리움|수족관|aquarium/i.test(name) ? 'aquarium' :
+        /어린이\s*박물관|서울상상나라/.test(name) ? 'children_museum' : event.category;
+      if (seenTypes.has(type)) return false;
+      seenTypes.add(type);
+      return true;
+    });
     const individual = shared.length ? [] : children.flatMap(child => {
       const [first] = prepareCandidates({ ...candidateInput, children: [child] });
       return first ? [first] : [];
@@ -114,12 +123,12 @@ export class MockRecommendationService implements RecommendationService {
         grouped.set(next.eventId, next);
       }
     }
-    const mockResults = [...grouped.values()].slice(0, this.recommendationPolicy.maxInitialResults);
+    const mockResults = [...grouped.values()].slice(0, this.recommendationPolicy.maxResults);
     const rawResponse = JSON.stringify({ results: mockResults });
     const parsed = parseRecommendationResponse(
       rawResponse,
       new Set(candidates.map(candidate => candidate.id)),
-      { maxResults: this.recommendationPolicy.maxInitialResults },
+      { maxResults: this.recommendationPolicy.maxResults },
     );
 
     if (!parsed.ok) {
@@ -162,7 +171,7 @@ function prepareCandidates({
   filterPolicy: CandidateFilterPolicy;
   preferences: Preferences;
   recommendationPolicy: RecommendationPolicy;
-}) {
+}, distinctType: (event: BabyrooEvent) => boolean = () => true) {
   const today = seoulCalendarDate();
   const seoulToday = parseDate(today);
   const visitWindow = recommendationVisitRange(preferences.visitWindow, seoulToday);
@@ -170,10 +179,6 @@ function prepareCandidates({
 
   return events
     .filter(event => {
-      if (eventIsSeoulKidsCafe(event)) {
-        return false;
-      }
-
       if (filterPolicy.excludeEnded && event.endsAt < formatDate(new Date())) {
         return false;
       }
@@ -222,6 +227,7 @@ function prepareCandidates({
       (left, right) =>
         candidateScore(left, preferences) - candidateScore(right, preferences),
     )
+    .filter(distinctType)
     .slice(0, recommendationPolicy.maxPromptCandidates)
     .map(event => ({ ...eventToCandidate(event), ...availability.get(event.id) }));
 }
@@ -331,6 +337,10 @@ function eventFit(
 ): { unknownGrade: boolean; visitDay?: string } | undefined {
   const hasGrade = hasElementaryGradeRequirement(event);
   if (!children.length) return { unknownGrade: hasGrade };
+  if (!visitWindow && children.some(child => {
+    const age = child.birthDate ? calculateAgeMonths(child.birthDate, parseDate(today)) : child.ageMonths;
+    return !matchesEventAge(event, age, child.birthDate, today);
+  })) return undefined;
   const start = visitWindow ? formatDate(visitWindow.start) : today;
   const end = visitWindow ? formatDate(visitWindow.end) : event.endsAt;
   const visitStart = start > event.startsAt ? start : event.startsAt;
@@ -454,7 +464,7 @@ function childToContext(child: Child): RecommendationChildContext {
 }
 
 function eventIsSeoulKidsCafe(event: BabyrooEvent) {
-  return event.source === 'seoul_kids_cafe';
+  return event.source === 'seoul_kids_cafe' || /서울형\s*키즈카페/.test(event.title + ' ' + event.venueName);
 }
 
 function formatUserHomeAddress(

@@ -2,7 +2,7 @@ import type { CandidateFilterPolicy, RecommendationPolicy } from '../types';
 
 export const defaultRecommendationPolicy: RecommendationPolicy = {
   maxPromptCandidates: 20,
-  maxInitialResults: 3,
+  maxResults: 6,
 };
 
 export const defaultCandidateFilterPolicy: CandidateFilterPolicy = {

@@ -36,6 +36,8 @@ type RemoteRecommendationSession = {
   answers?: RecommendationRequest['answers'];
   preferences: RecommendationRequest['preferences'];
   results: RecommendationResult[];
+  eventSnapshots?: RecommendationSession['eventSnapshots'];
+  extraResults?: RecommendationSession['extraResults'];
   creditCost: number;
   status: 'running' | 'success' | 'failed' | 'timeout';
   error?: {
@@ -74,6 +76,19 @@ export class RemoteRecommendationService implements RecommendationService {
       path: recommendationSessionPath(this.options.endpointUrl, sessionId),
     });
 
+    return toRecommendationSession(session);
+  }
+
+  async unlockSession(sessionId: string): Promise<RecommendationSession> {
+    if (!this.options.accessToken) {
+      throw new Error('Babyroo API access token is not configured.');
+    }
+
+    const session = await postJson<RemoteRecommendationSession>({
+      accessToken: this.options.accessToken,
+      path: recommendationSessionPath(this.options.endpointUrl, sessionId) + '/unlock',
+      body: {},
+    });
     return toRecommendationSession(session);
   }
 
@@ -206,9 +221,13 @@ export class RemoteRecommendationService implements RecommendationService {
 async function toRecommendationSession(
   session: RemoteRecommendationSession,
 ): Promise<RecommendationSession> {
-  const eventSnapshots = await loadRecommendationEventSnapshots(
-    session.results,
-  );
+  const visibleIds = new Set(session.results.map(result => result.eventId));
+  const saved = (session.eventSnapshots ?? []).filter(event => visibleIds.has(event.id));
+  const savedIds = new Set(saved.map(event => event.id));
+  const eventSnapshots = [
+    ...saved,
+    ...await loadRecommendationEventSnapshots(session.results.filter(result => !savedIds.has(result.eventId))),
+  ];
 
   return {
     id: session.id,
@@ -226,6 +245,7 @@ async function toRecommendationSession(
           : session.status,
     results: session.results,
     eventSnapshots,
+    extraResults: session.extraResults,
     credit: {
       policy: 'on_success_with_results',
       cost: session.creditCost,

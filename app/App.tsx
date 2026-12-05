@@ -437,14 +437,16 @@ function BabyrooApp() {
     if (notificationAuthRef.current?.apiAccessToken !== accessToken) return;
     if (!session) throw new Error('Recommendation not found');
     refreshPricing();
-    setNotificationSession(session);
+    setNotificationSession(current => latestRecommendationState(current, session));
     setSelectedEvent(null);
     setSettingsOpen(false);
     setFilterOpen(false);
     setCreditStatusOpen(false);
     setTab('home');
-    setSelectedRecommendationSession(
-      status === 'success' && session.status === 'success' ? session : null,
+    setSelectedRecommendationSession(current =>
+      status === 'success' && session.status === 'success'
+        ? latestRecommendationState(current, session)
+        : null,
     );
   });
   const renderTabScreen = (
@@ -689,14 +691,50 @@ function BabyrooApp() {
     const timer = setInterval(() => {
       service.getSession(selectedRecommendationSession.id).then(session => {
         if (live && session.status !== 'loading') {
-          setSelectedRecommendationSession(session);
-          setNotificationSession(session);
+          setSelectedRecommendationSession(current => current?.id === session.id
+            ? latestRecommendationState(current, session) : current);
+          setNotificationSession(current => latestRecommendationState(current, session));
           refreshPricing();
         }
       }).catch(() => {});
     }, 10000);
     return () => { live = false; clearInterval(timer); };
   }, [authSession?.apiAccessToken, selectedRecommendationSession, refreshPricing]);
+
+  const openSessionId = selectedRecommendationSession?.id;
+  const openSessionLocked = selectedRecommendationSession?.extraResults?.unlocked === false;
+  useEffect(() => {
+    const accessToken = authSession?.apiAccessToken;
+    if (!openSessionId || !openSessionLocked || !accessToken || creditStatusOpen) return;
+
+    let active = true;
+    const service = new RemoteRecommendationService({ accessToken });
+    const refresh = () => {
+      service.getSession(openSessionId).then(session => {
+        if (!active || notificationAuthRef.current?.apiAccessToken !== accessToken) return;
+        setSelectedRecommendationSession(current => current?.id === session.id
+          ? latestRecommendationState(current, session) : current);
+        setNotificationSession(current => latestRecommendationState(current, session));
+      }).catch(() => {});
+    };
+    refresh();
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') refresh();
+    });
+    return () => { active = false; subscription.remove(); };
+  }, [authSession?.apiAccessToken, openSessionId, openSessionLocked, creditStatusOpen]);
+
+  const unlockRecommendation = async (sessionId: string) => {
+    const accessToken = authSession?.apiAccessToken;
+    if (!accessToken) return;
+    const session = await new RemoteRecommendationService({ accessToken }).unlockSession(sessionId);
+    if (notificationAuthRef.current?.apiAccessToken !== accessToken) return;
+    setSelectedRecommendationSession(current => current?.id === session.id
+      ? latestRecommendationState(current, session) : current);
+    setNotificationSession(current => latestRecommendationState(current, session));
+    refreshPricing();
+    AccessibilityInfo.announceForAccessibility('추가 추천을 열었어요.');
+  };
 
   const openDetail = (event: BabyrooEvent, previouslyLoaded = false) => {
     setSelectedEvent({ event, previouslyLoaded });
@@ -708,7 +746,7 @@ function BabyrooApp() {
 
   const openRecommendationDetail = (session: RecommendationSession) => {
     refreshPricing();
-    setSelectedRecommendationSession(session);
+    setSelectedRecommendationSession(current => latestRecommendationState(current, session));
     setFilterOpen(false);
     setSettingsOpen(false);
   };
@@ -1142,6 +1180,9 @@ function BabyrooApp() {
           ) : null}
           {selectedRecommendationSession ? (
             <RecommendationSessionDetail
+              key={selectedRecommendationSession.id}
+              onUnlock={() => unlockRecommendation(selectedRecommendationSession.id)}
+              onOpenCredits={() => setCreditStatusOpen(true)}
               covered={creditStatusOpen || Boolean(selectedEvent)}
               bottomInset={bottomInset}
               events={events}
@@ -1635,7 +1676,7 @@ function HomeScreen({
       );
       return exists
         ? previous.map(session =>
-            session.id === notificationSession.id ? notificationSession : session,
+            session.id === notificationSession.id ? latestRecommendationState(session, notificationSession) : session,
           )
         : [notificationSession, ...previous];
     });
@@ -1666,7 +1707,10 @@ function HomeScreen({
           ...previousSessions.filter(
             session => !sessions.some(item => item.id === session.id),
           ),
-          ...sessions,
+          ...sessions.map(session => latestRecommendationState(
+            previousSessions.find(previous => previous.id === session.id),
+            session,
+          )),
         ]);
         setSelectedRecommendationSessionId(
           previousId =>
@@ -1717,7 +1761,7 @@ function HomeScreen({
             candidate => candidate.id === session.id,
           );
 
-          return refreshedSession ?? session;
+          return refreshedSession ? latestRecommendationState(session, refreshedSession) : session;
         }),
       );
     };
@@ -3629,13 +3673,27 @@ export function EventDetail({
   );
 }
 
-function RecommendationSessionDetail({
+function latestRecommendationState(
+  current: RecommendationSession | null | undefined,
+  next: RecommendationSession,
+): RecommendationSession {
+  if (current?.id === next.id && current.userId === next.userId &&
+    (current.extraResults?.unlocked && !next.extraResults?.unlocked ||
+      current.status !== 'loading' && next.status === 'loading')) {
+    return current;
+  }
+  return next;
+}
+
+export function RecommendationSessionDetail({
   retryLabel, retryDisabled,
   bottomInset,
   covered,
   events,
   onBack,
   onOpenEvent,
+  onOpenCredits,
+  onUnlock,
   onRetry,
   session,
   topInset,
@@ -3647,11 +3705,36 @@ function RecommendationSessionDetail({
   events: BabyrooEvent[];
   onBack: () => void;
   onOpenEvent: (event: BabyrooEvent) => void;
+  onOpenCredits: () => void;
+  onUnlock: () => Promise<void>;
   onRetry: () => void;
   session: RecommendationSession;
   topInset: number;
 }) {
   const [conditionsExpanded, setConditionsExpanded] = useState(false);
+  const purchasePending = useRef(false);
+  const [unlockPending, setUnlockPending] = useState(false);
+  const [unlockError, setUnlockError] = useState<'insufficient' | 'retry'>();
+  const extra = session.extraResults;
+  const unlockLabel = extra ? `추천 ${extra.count}개 더 보기 · ${extra.cost}크레딧` : '';
+  const unlockActionLabel = unlockPending ? '추가 추천을 여는 중…' : unlockLabel;
+
+  async function unlock() {
+    if (purchasePending.current) return;
+    purchasePending.current = true;
+    setUnlockPending(true);
+    setUnlockError(undefined);
+    try {
+      await onUnlock();
+    } catch (error) {
+      setUnlockError(error instanceof BabyrooApiError && error.code === 'INSUFFICIENT_CREDITS'
+        ? 'insufficient' : 'retry');
+    } finally {
+      purchasePending.current = false;
+      setUnlockPending(false);
+    }
+  }
+
   const today = useLocalToday();
   const visitRange = recommendationSessionVisitRange(session);
   const answers = recommendationSessionAnswers(session);
@@ -3732,6 +3815,40 @@ function RecommendationSessionDetail({
             </Text>
           </View>
         )}
+
+        {session.status === 'success' && extra && !extra.unlocked ? (
+          <View style={styles.recommendationUnlock}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={unlockActionLabel}
+              accessibilityState={{ busy: unlockPending, disabled: unlockPending }}
+              disabled={unlockPending}
+              onPress={unlock}
+              style={[styles.primaryButton, styles.recommendationUnlockButton, unlockPending && styles.buttonDisabled]}
+            >
+              <Text style={[styles.primaryButtonText, styles.recommendationUnlockLabel]}>
+                {unlockActionLabel}
+              </Text>
+            </Pressable>
+            {unlockError ? (
+              <Text style={styles.recommendationHistoryMeta} accessibilityLiveRegion="polite">
+                {unlockError === 'insufficient'
+                  ? '크레딧이 부족해요. 충전한 뒤 다시 시도해 주세요.'
+                  : '추가 추천을 열지 못했어요. 다시 시도해 주세요.'}
+              </Text>
+            ) : null}
+            {unlockError === 'insufficient' ? (
+              <Pressable
+                accessibilityLabel="크레딧 충전"
+                accessibilityRole="button"
+                onPress={onOpenCredits}
+                style={styles.recommendationUnlockTopUp}
+              >
+                <Text style={styles.recommendationConditionsTitle}>크레딧 충전</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
 
         <View style={styles.recommendationConditions}>
           <Pressable
@@ -6213,6 +6330,10 @@ function formatCreditReason(reason: string) {
     return '크레딧 충전';
   }
 
+  if (reason === 'recommendation_unlock') {
+    return '추가 추천 열기';
+  }
+
   if (reason === 'recommendation_session') {
     return '나들이 추천 완료';
   }
@@ -8295,6 +8416,25 @@ const styles = StyleSheet.create({
     ...typography.title,
     color: colors.text,
     flex: 1,
+  },
+  recommendationUnlock: {
+    gap: spacing.sm,
+  },
+  recommendationUnlockButton: {
+    height: 'auto',
+    minHeight: 48,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  recommendationUnlockLabel: {
+    color: colors.text,
+    textAlign: 'center',
+  },
+  recommendationUnlockTopUp: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: 48,
+    paddingHorizontal: spacing.sm,
   },
   recommendationConditions: {
     backgroundColor: colors.surface,

@@ -506,3 +506,28 @@ test('waits for server acknowledgement before resolving the loading card', async
   await pending;
   expect(onCard).toHaveBeenCalledWith(expect.objectContaining({ status: 'loading' }));
 });
+
+test('unlocks with bearer auth and renders saved cards without querying the catalog', async () => {
+  const results = Array.from({length: 4}, (_, index) => ({
+    eventId: 'saved-' + index, reasons: ['Saved reason'],
+  }));
+  const eventSnapshots = results.map(({eventId}) => ({id: eventId, title: eventId}));
+  const fetchMock = jest.spyOn(globalThis, 'fetch').mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      id: 'rec-001', userId: 'user-001', selectedChildIds: ['child-001'],
+      preferences: {}, results, eventSnapshots,
+      creditCost: 0, status: 'success', createdAt: baseRequest.client.requestedAt,
+      extraResults: {count: 1, cost: 5, unlocked: true},
+    }),
+  } as Response);
+  const service = new RemoteRecommendationService({accessToken: 'dev.user-001'});
+  await expect(service.unlockSession('rec-001')).resolves.toMatchObject({
+    results, eventSnapshots, extraResults: {count: 1, cost: 5, unlocked: true},
+  });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(fetchMock).toHaveBeenCalledWith(
+    expect.stringContaining('/recommendation-sessions/rec-001/unlock'),
+    expect.objectContaining({method: 'POST', headers: expect.objectContaining({Authorization: 'Bearer dev.user-001'})}),
+  );
+});

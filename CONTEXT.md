@@ -31,6 +31,12 @@ Access to current crowding and the rolling seven-day hourly history for one cove
 Babyroo's shared unit for purchasing recommendations and area unlocks.
 _Avoid_: Token
 
+**Recommendation unlock**:
+Access to the one to three additional outings in a recommendation result beyond the first three. The unlock costs 5 credits regardless of how many additional outings it reveals.
+
+**Recommended venue type**:
+The kind of outing a venue offers, such as an aquarium, a children's museum, or a Seoul Kids Cafe. Branches of the same venue program share a type.
+
 **Discovery candidate**:
 A possible outing found through search or another lead. Discovery alone does not establish the facts needed for a catalog record.
 
@@ -42,6 +48,9 @@ An ongoing outing destination without a fixed event period. Missing dates alone 
 
 **Event age eligibility**:
 An organizer's stated age requirement for participants. The specified unit and age basis determine how the requirement applies.
+
+**Age suitability**:
+Whether the venue offers activities appropriate for a child's age on the proposed visit date. A child may meet the organizer's entry requirements while the activities are aimed at an older age group.
 
 **Elementary-grade eligibility**:
 An organizer's stated requirement that a participant be enrolled in a particular elementary-school grade or range of grades.

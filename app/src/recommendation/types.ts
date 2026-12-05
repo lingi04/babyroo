@@ -163,6 +163,11 @@ export type RecommendationSession = {
   status: 'loading' | 'success' | 'failed';
   results: RecommendationResult[];
   eventSnapshots?: BabyrooEvent[];
+  extraResults?: {
+    count: number;
+    cost: number;
+    unlocked: boolean;
+  };
   credit: RecommendationCredit;
   debug?: RecommendationDebugInfo;
   error?: {
@@ -174,7 +179,7 @@ export type RecommendationSession = {
 
 export type RecommendationPolicy = {
   maxPromptCandidates: number;
-  maxInitialResults: number;
+  maxResults: number;
 };
 
 export type CandidateFilterPolicy = {
