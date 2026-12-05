@@ -10,6 +10,7 @@ import { LIST_EVENTS_USE_CASE } from '../events/application/ports/in/list-events
 import { EventsModule } from '../events/events.module';
 import { GET_CURRENT_USER_USE_CASE } from '../users/application/ports/in/get-current-user.use-case';
 import { UsersModule } from '../users/users.module';
+import { SHARED_RESULT_LIMIT } from './domain/rule-based-recommender';
 import { RecommendationsController } from './adapters/in/recommendations.controller';
 import { InProcessRecommendationJobDispatcher } from './adapters/out/in-process-recommendation-job.dispatcher';
 import { InMemoryRecommendationSessionRepository } from './adapters/out/in-memory-recommendation-session.repository';
@@ -44,7 +45,7 @@ import { RecommendationSessionService } from './application/services/recommendat
             apiKey: process.env.OPENAI_API_KEY ?? 'replace-me-openai-api-key',
             model: process.env.OPENAI_RECOMMENDATION_MODEL ?? 'gpt-5-mini',
             maxCandidates: Number(process.env.OPENAI_RECOMMENDATION_MAX_CANDIDATES ?? 20),
-            maxResults: 3,
+            maxResults: SHARED_RESULT_LIMIT,
             timeoutMs: Number(process.env.OPENAI_RECOMMENDATION_TIMEOUT_MS ?? 120000),
           });
         }

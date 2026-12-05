@@ -123,15 +123,17 @@ test('missing child evidence prevents shared mode and salvages eligible children
   assert.doesNotMatch(results[0].reasons[0], /모두|invalid|missing/);
 });
 
-test('flexible date finds later birthdays and respects stated weekly closures', async t => {
+test('flexible dates require current-age fit and respect stated weekly closures', async t => {
   const request = input([
-    event('closed-sunday', { ageMinMonths: 24, endsAt: '2026-12-02', tags: ['매주 일요일 휴관'] }),
+    event('closed-sunday', { ageMinMonths: 24, startsAt: nextDay, endsAt: '2026-12-02', tags: ['매주 일요일 휴관'] }),
   ], [junior], { visitWindow: 'flexible' });
-  const expected = await ruleBased.recommend(request);
+  assert.deepEqual(await ruleBased.recommend(request), []);
+  const alreadyEligible = { ...request, children: [senior] };
+  const expected = await ruleBased.recommend(alreadyEligible);
   assert.match(expected[0].reasons[0], /11월 30일.*24개월/);
   assert.match(expected[0].caution, /일요일/);
   const provider = mockProvider(t, [{ eventId: 'closed-sunday', assignment: 'all', fact: 'transit' }]);
-  assert.deepEqual(await provider.engine.recommend(request), expected);
+  assert.deepEqual(await provider.engine.recommend(alreadyEligible), expected);
   assert.equal(completedMonths('2024-01-31', '2024-02-29'), 0);
   assert.equal(completedMonths('2024-01-31', '2024-03-01'), 1);
 });
@@ -285,14 +287,14 @@ test('stores date, departure and answer snapshots and sanitizes stored provider 
   assert.doesNotMatch(JSON.stringify(sessions.saved.error), /missing/);
 });
 
-function mockProvider(t, choices, maxCandidates = 20) {
+function mockProvider(t, choices, maxCandidates = 20, maxResults = 3) {
   const requests = [];
   t.mock.method(globalThis, 'fetch', async (_url, request) => {
     requests.push(JSON.parse(request.body));
     return new Response(JSON.stringify({ output_text: JSON.stringify({ results: choices }) }));
   });
   return { requests, engine: new OpenAiRecommendationEngineAdapter({
-    apiKey: 'test', model: 'test', maxCandidates, maxResults: 3,
+    apiKey: 'test', model: 'test', maxCandidates, maxResults,
   }) };
 }
 
@@ -308,7 +310,7 @@ test('explicit year bounds include the full year and respect birthday transition
 
 test('grade-only events are browseable and recommended with a caution when grade is unconfirmed', async () => {
   const gradeOnly = event('grade-only', { elemGradeMin: 1, elemGradeMax: 3 });
-  const combined = event('combined', { elemGradeMin: 1, elemGradeMax: 3, ageYearMin: 2, ageYearBasis: 'international' });
+  const combined = event('combined', { title: '어린이박물관 전시', elemGradeMin: 1, elemGradeMax: 3, ageYearMin: 2, ageYearBasis: 'international' });
   const index = new EventsQueryService({ list: async () => [gradeOnly, combined] });
   const { events: listed } = await index.list({ childAgeMonths: '24' });
   assert.deepEqual(listed.map(row => row.id), ['grade-only', 'combined']);
@@ -323,8 +325,8 @@ test('counting and calendar-year recommendations change on January 1 in Seoul', 
   const range = { startsAt: '2026-12-31', endsAt: '2027-01-02', ageYearMin: 8, ageYearMax: 8 };
   const output = await ruleBased.recommend({
     ...input([
-      event('counting', { ...range, ageYearBasis: 'korean_counting' }),
-      event('calendar', { ...range, ageYearBasis: 'calendar_year' }),
+      event('counting', { ...range, title: '아쿠아리움', ageYearBasis: 'korean_counting' }),
+      event('calendar', { ...range, title: '어린이박물관', ageYearBasis: 'calendar_year' }),
       event('uncertain', { ...range, ageYearBasis: 'unspecified' }),
       event('excluded', { ...range, ageYearBasis: 'unspecified', ageMinMonths: 120 }),
     ], [bornInDecember], { resolvedVisitRange: { start: range.startsAt, end: range.endsAt } }),
@@ -332,7 +334,7 @@ test('counting and calendar-year recommendations change on January 1 in Seoul', 
   });
   const byId = Object.fromEntries(output.map(result => [result.eventId, result]));
   assert.match(byId.counting.reasons.join(' '), /가능한 날짜는 12월 31일/);
-  assert.match(byId.calendar.reasons.join(' '), /가능한 날짜는 1월 1일~1월 2일/);
+  assert.match(byId.calendar.reasons.join(' '), /가능한 날짜는 2027년 1월 1일~2027년 1월 2일/);
   assert.match(byId.uncertain.caution, /나이 기준 확인 필요/);
   assert.doesNotMatch(byId.uncertain.reasons.join(' '), /연령 조건을 충족/);
   assert.equal(byId.excluded, undefined);
@@ -354,4 +356,82 @@ test('an elementary grade confirms a match only in its saved school year', async
   const [afterMismatch] = await rec({ ...firstGrader, elemGrade: 2 }, '2027-02-28');
   assert.match(afterMismatch.caution, /참여 학년/);
   assert.doesNotMatch(afterMismatch.reasons.join(' '), /학년 조건을 충족/);
+});
+
+
+test('formal admission does not override explicit activity ages', async () => {
+  const olderActivity = event('older-activities', { ageMinMonths: 0, visitNotes: ['24개월 이상 어린이에게 관람을 권장합니다.'] });
+  const labeled = event('older-labeled', { ageMinMonths: 0, summary: '권장 연령은 36개월 이상입니다.' });
+  const ambiguousBasis = event('older-year', { title: '유니버설발레단 호두까기인형', ageYearMin: 4, ageYearBasis: 'unspecified' });
+  const olderAdmission = event('older-admission', { ageMinMonths: 48, startsAt: '2028-12-01', endsAt: '2029-01-01' });
+  const infant = child('infant', '2025-05-28');
+  const flexible = input([olderActivity, labeled, ambiguousBasis, olderAdmission], [infant], { visitWindow: 'flexible' });
+  assert.deepEqual(await ruleBased.recommend(flexible), []);
+  const [birthday] = await ruleBased.recommend(input([olderActivity], [junior]));
+  assert.match(birthday.reasons.join(' '), /11월 29일.*24개월/);
+});
+
+test('shared engines keep four distinct types and fill a partial model response', async t => {
+  const events = [
+    event('aquarium-a', { title: '아쿠아리움 A' }),
+    event('aquarium-b', { title: '아쿠아리움 B' }),
+    event('cafe-a', { title: '서울형 키즈카페 A' }),
+    event('cafe-b', { title: '서울형 키즈카페 B' }),
+    event('museum', { title: '어린이박물관' }),
+    event('zoo', { title: '동물원' }),
+  ].map(item => ({...item, ageMinMonths: 0}));
+  const request = input(events, [junior]);
+  const resultIds = results => results.map(result => result.eventId);
+  assert.deepEqual(resultIds(await ruleBased.recommend(request)), ['aquarium-a', 'cafe-a', 'museum', 'zoo']);
+  const provider = mockProvider(t, [
+    { eventId: 'aquarium-a', assignment: 'all', fact: 'published' },
+    { eventId: 'aquarium-b', assignment: 'all', fact: 'published' },
+  ], 6, 6);
+  assert.deepEqual(resultIds(await provider.engine.recommend(request)), ['aquarium-a', 'cafe-a', 'museum', 'zoo']);
+  const balanced = mockProvider(t, [
+    { eventId: 'aquarium-a', assignment: 'all', fact: 'published' },
+  ], 4, 6);
+  assert.equal((await balanced.engine.recommend(request)).length, 4);
+  const prompt = balanced.requests[0].input[0].content[0].text;
+  assert.match(prompt, /"eventId":"zoo"/);
+  assert.doesNotMatch(prompt, /"eventId":"aquarium-b"/);
+});
+
+
+test('sibling fallback assigns distinct types when a child has another suitable choice', async () => {
+  const children = [12, 24, 36, 48].map(age => child(String(age), (2026 - age / 12) + '-11-28'));
+  const events = [
+    event('cafe-little', { title: '서울형 키즈카페 A', ageMinMonths: 12, ageMaxMonths: 24 }),
+    event('cafe-older', { title: '서울형 키즈카페 B', ageMinMonths: 36, ageMaxMonths: 48 }),
+    event('museum', { title: '어린이박물관', ageMinMonths: 36, ageMaxMonths: 36 }),
+    event('zoo', { title: '동물원', ageMinMonths: 48, ageMaxMonths: 48 }),
+  ];
+  const results = await ruleBased.recommend(input(events, children));
+  assert.deepEqual(results.map(result => result.eventId), ['cafe-little', 'museum', 'zoo']);
+  assert.match(results[0].reasons.join(' '), /별명-12.*별명-24/);
+  const needed = await ruleBased.recommend(input(events.slice(0, 2), children));
+  assert.deepEqual(needed.map(result => result.eventId), ['cafe-little', 'cafe-older']);
+});
+
+test('the sibling fallback can replace a redundant card to fit more children under the cap', () => {
+  const { deterministicPicks } = require('../dist/modules/recommendations/domain/rule-based-recommender');
+  const coverage = [
+    ['r1', ['a', 'b', 'c', 'd']],
+    ['r2', ['a', 'b', 'e']],
+    ['r3', ['c', 'd', 'f']],
+    ['r4', ['g']], ['r5', ['h']], ['r6', ['i']], ['r7', ['j']],
+  ];
+  const groups = new Map();
+  for (const [id, labels] of coverage) {
+    for (const label of labels) {
+      const options = groups.get(label) ?? [];
+      options.push({ ranked: { event: { id }, outingType: id } });
+      groups.set(label, options);
+    }
+  }
+  const picks = deterministicPicks({ mode: 'individual', groups, today: day });
+  assert.equal(picks.length, 10);
+  assert.deepEqual([...new Set(picks.map(pick => pick.option.ranked.event.id))], [
+    'r2', 'r3', 'r4', 'r5', 'r6', 'r7',
+  ]);
 });

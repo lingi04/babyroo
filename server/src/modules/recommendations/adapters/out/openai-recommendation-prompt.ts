@@ -24,6 +24,8 @@ export function buildRecommendationPrompt(
     eventId: string;
     title: string;
     category: string;
+    outingType: string;
+    activityAge: RecommendationOption['ranked']['activityAge'];
     area: ReturnType<typeof departureArea>;
     practicalFit: number;
     facts: Record<string, string>;
@@ -38,6 +40,8 @@ export function buildRecommendationPrompt(
           eventId: event.id,
           title: event.title.slice(0, 120),
           category: event.category,
+          outingType: option.ranked.outingType,
+          activityAge: option.ranked.activityAge,
           area: departureArea(event.region, event.locality),
           practicalFit: facts.practical,
           facts: facts.facts,
@@ -68,8 +72,8 @@ export function buildRecommendationPrompt(
     'For the fact key, prefer a concrete match to a stated family preference or a useful difference between venues, such as free admission or a listed duration.',
     'Use a generic place or publication fact only when no more useful supplied fact is available. Put only the selected fact key in the fact field. The server writes the reason and handles age eligibility and booking cautions.',
     mode === 'shared'
-      ? 'Return up to ' + limit + ' distinct event IDs with assignment all.'
-      : 'Return at most one event per child assignment. An event may serve more than one child.',
+      ? 'Return up to ' + limit + ' event IDs with assignment all and at most one candidate per outingType.'
+      : 'Return at most one event per child assignment. Prefer distinct outing types when they cover the same children. An event may serve more than one child.',
     JSON.stringify({
       preferences: Object.fromEntries(normalizedPreferences),
       departure: departureArea(preferences.departureArea?.region, preferences.departureArea?.locality),

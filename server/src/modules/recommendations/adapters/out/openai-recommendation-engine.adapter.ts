@@ -6,6 +6,8 @@ import type {
 import type { RecommendationResult } from '../../domain/recommendation.entity';
 import {
   rankRecommendations,
+  deterministicPicks,
+  diversityOrder,
   type RecommendationOption,
   renderRecommendationResults,
   SHARED_RESULT_LIMIT,
@@ -37,7 +39,8 @@ export class OpenAiRecommendationEngineAdapter implements RecommendationEnginePo
   }
 
   async recommend(input: RecommendationEngineInput): Promise<RecommendationResult[]> {
-    const { mode, groups } = rankRecommendations(input);
+    const plan = rankRecommendations(input);
+    const { mode, groups } = plan;
     const budget = positiveLimit(this.options.maxCandidates, 20);
     const shortlist = shortlistGroups(groups, budget);
     if (shortlist.size === 0) return [];
@@ -53,12 +56,10 @@ export class OpenAiRecommendationEngineAdapter implements RecommendationEnginePo
     if (picks.size === 0) throw new Error('Recommendation provider returned no usable choices.');
 
     debugLog('recommendations.openai.success', { acceptedChoices: picks.size });
-    if (mode === 'shared') return renderRecommendationResults(Array.from(picks.values()));
-
-    // Every covered child retains a deterministic pick if the model omits them.
-    return renderRecommendationResults(Array.from(groups, ([label, options]) =>
-      picks.get(label) ?? { option: options[0] },
-    ));
+    return renderRecommendationResults(
+      deterministicPicks(plan, picks, mode === 'shared' ? maxResults : SHARED_RESULT_LIMIT),
+      plan.today,
+    );
   }
 
   private async createResponse(prompt: string, maxResults: number): Promise<string> {
@@ -125,7 +126,7 @@ function positiveLimit(value: number, fallback: number): number {
 
 function shortlistGroups(groups: Map<string, RecommendationOption[]>, budget: number) {
   const eventIds = new Set<string>();
-  const groupOptions = [...groups.values()];
+  const groupOptions = [...groups.values()].map(diversityOrder);
   // Spend the shortlist budget on first choices across groups before adding alternatives.
   for (let rank = 0; eventIds.size < budget && groupOptions.some(options => rank < options.length); rank++) {
     for (const options of groupOptions) {
