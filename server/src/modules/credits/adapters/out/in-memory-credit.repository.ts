@@ -77,6 +77,10 @@ export class InMemoryCreditRepository implements CreditRepositoryPort {
   }
 
   async consume(userId: string, amount: number, reason: string): Promise<CreditBalance> {
+    return this.debit(userId, amount, reason);
+  }
+
+  debit(userId: string, amount: number, reason: string, metadata?: Record<string, unknown>): CreditBalance {
     const balance = this.ensureBalance(userId);
     if (balance.available < amount) {
       throw new ApplicationError(
@@ -92,6 +96,7 @@ export class InMemoryCreditRepository implements CreditRepositoryPort {
       userId,
       amount: -amount,
       reason,
+      metadata,
       createdAt: new Date().toISOString(),
     });
     return { userId, available: next };

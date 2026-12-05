@@ -1,3 +1,4 @@
+import type { BabyrooEvent } from '../../events/domain/event.entity';
 import { Child } from '../../users/domain/user.entity';
 
 export const RECOMMENDATION_INTERESTS = [
@@ -34,6 +35,7 @@ export type RecommendationResult = {
   eventId: string;
   reasons: string[];
   caution?: string;
+  eventSnapshot?: BabyrooEvent;
 };
 
 export type RecommendationSessionError = {
@@ -50,6 +52,8 @@ export type RecommendationSession = {
   answers: RecommendationAnswerMap;
   preferences: RecommendationPreferences;
   results: RecommendationResult[];
+  offersExtraResults?: boolean;
+  extraResultsUnlockedAt?: string;
   expectedCost?: number;
   requestKey?: string;
   requestHash?: string;

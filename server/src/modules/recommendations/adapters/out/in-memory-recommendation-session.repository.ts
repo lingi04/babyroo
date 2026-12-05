@@ -1,6 +1,7 @@
-import { ApplicationError } from '../../../../common/application-error';
+import { ApplicationError, NotFoundError } from '../../../../common/application-error';
 import { InMemoryCreditRepository } from '../../../credits/adapters/out/in-memory-credit.repository';
-import { RECOMMENDATION_CREDIT_COST } from '../../../credits/domain/credit-pricing';
+import { RECOMMENDATION_UNLOCK_CREDIT_COST, RECOMMENDATION_CREDIT_COST } from '../../../credits/domain/credit-pricing';
+import { RECOMMENDATION_UNLOCK_REASON, requireUnlockableResults } from '../../domain/recommendation-unlock';
 import { seoulDate } from '../../domain/recommendation-dates';
 import { CREDIT_REPOSITORY_PORT } from '../../../credits/application/ports/out/credit-repository.port';
 import { Inject, Injectable } from '@nestjs/common';
@@ -115,6 +116,19 @@ export class InMemoryRecommendationSessionRepository
     } finally {
       this.completing.delete(session.id);
     }
+  }
+
+  async unlock(userId: string, sessionId: string): Promise<RecommendationSession> {
+    const session = this.sessions.get(sessionId);
+    if (!session || session.userId !== userId) throw new NotFoundError('Recommendation session not found');
+    requireUnlockableResults(session);
+    if (session.extraResultsUnlockedAt) return session;
+    this.credits.debit(userId, RECOMMENDATION_UNLOCK_CREDIT_COST, RECOMMENDATION_UNLOCK_REASON, {
+      recommendationSessionId: sessionId,
+    });
+    const unlocked = { ...session, extraResultsUnlockedAt: new Date().toISOString() };
+    this.sessions.set(sessionId, unlocked);
+    return unlocked;
   }
 
   async listByUser(userId: string): Promise<RecommendationSession[]> {

@@ -132,9 +132,12 @@ export class RecommendationJobProcessor {
       requestedAt: session.createdAt,
     });
 
+    const byId = new Map(events.map(event => [event.id, event]));
     return {
       ...session,
-      results,
+      results: session.offersExtraResults
+        ? results.map(result => ({ ...result, eventSnapshot: byId.get(result.eventId) }))
+        : results,
       creditCost: results.length > 0 ? session.expectedCost ?? RECOMMENDATION_CREDIT_COST : 0,
       status: results.length > 0 ? 'success' : 'failed',
       error:

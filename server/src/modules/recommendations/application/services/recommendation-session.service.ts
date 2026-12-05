@@ -1,3 +1,4 @@
+import { requireUnlockableResults } from '../../domain/recommendation-unlock';
 import { GetCreditBalanceUseCase } from '../../../credits/application/ports/in/get-credit-balance.use-case';
 import { createHash } from 'node:crypto';
 import { ApplicationError } from '../../../../common/application-error';
@@ -189,6 +190,7 @@ export class RecommendationSessionService
         ...(interest && RECOMMENDATION_INTERESTS.includes(interest) ? { interest } : {}),
       },
       results: [],
+      offersExtraResults: true,
       creditCost: 0,
       status: 'running',
       createdAt,
@@ -207,6 +209,14 @@ export class RecommendationSessionService
       resultCount: createdSession.results.length,
     });
     return createdSession;
+  }
+
+  async unlock(userId: string, sessionId: string): Promise<RecommendationSession> {
+    const session = await this.getSession(userId, sessionId);
+    requireUnlockableResults(session);
+    if (session.extraResultsUnlockedAt) return session;
+    await this.balances.getBalance(userId);
+    return this.sessions.unlock(userId, sessionId);
   }
 
   async listSessions(userId: string): Promise<RecommendationSession[]> {

@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Header,
   HttpCode,
   Inject,
   Param,
@@ -23,6 +24,8 @@ import {
   LIST_RECOMMENDATION_SESSIONS_USE_CASE,
   ListRecommendationSessionsUseCase,
 } from '../../application/ports/in/list-recommendation-sessions.use-case';
+import { RecommendationSessionService } from '../../application/services/recommendation-session.service';
+import { publicRecommendationSession } from '../../domain/recommendation-unlock';
 import { CreateRecommendationSessionInput } from '../../domain/recommendation.entity';
 
 @Controller('recommendation-sessions')
@@ -35,6 +38,7 @@ export class RecommendationsController {
     private readonly listRecommendationSessionsUseCase: ListRecommendationSessionsUseCase,
     @Inject(GET_RECOMMENDATION_SESSION_USE_CASE)
     private readonly getRecommendationSessionUseCase: GetRecommendationSessionUseCase,
+    private readonly sessions: RecommendationSessionService,
   ) {}
 
   @Post()
@@ -50,8 +54,10 @@ export class RecommendationsController {
   }
 
   @Get()
-  listSessions(@CurrentUser() user: RequestUser) {
-    return this.listRecommendationSessionsUseCase.listSessions(user.id);
+  @Header('Cache-Control', 'private, no-store')
+  async listSessions(@CurrentUser() user: RequestUser) {
+    const sessions = await this.listRecommendationSessionsUseCase.listSessions(user.id);
+    return sessions.map(publicRecommendationSession);
   }
 
   @Get('pricing')
@@ -60,7 +66,15 @@ export class RecommendationsController {
   }
 
   @Get(':sessionId')
-  getSession(@CurrentUser() user: RequestUser, @Param('sessionId') sessionId: string) {
-    return this.getRecommendationSessionUseCase.getSession(user.id, sessionId);
+  @Header('Cache-Control', 'private, no-store')
+  async getSession(@CurrentUser() user: RequestUser, @Param('sessionId') sessionId: string) {
+    return publicRecommendationSession(await this.getRecommendationSessionUseCase.getSession(user.id, sessionId));
+  }
+
+  @Post(':sessionId/unlock')
+  @HttpCode(200)
+  @Header('Cache-Control', 'private, no-store')
+  async unlock(@CurrentUser() user: RequestUser, @Param('sessionId') sessionId: string) {
+    return publicRecommendationSession(await this.sessions.unlock(user.id, sessionId));
   }
 }

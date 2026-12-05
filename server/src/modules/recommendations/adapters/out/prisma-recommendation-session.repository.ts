@@ -1,6 +1,6 @@
-import { ApplicationError } from '../../../../common/application-error';
+import { ApplicationError, NotFoundError } from '../../../../common/application-error';
 import { createId } from '../../../../common/id';
-import { RECOMMENDATION_CREDIT_COST } from '../../../credits/domain/credit-pricing';
+import { RECOMMENDATION_UNLOCK_CREDIT_COST, RECOMMENDATION_CREDIT_COST } from '../../../credits/domain/credit-pricing';
 import { seoulDate } from '../../domain/recommendation-dates';
 import { debitCreditAccount } from '../../../credits/adapters/out/prisma-credit.repository';
 import { Injectable } from '@nestjs/common';
@@ -17,6 +17,7 @@ import {
   RecommendationSessionError,
   RecommendationSession,
 } from '../../domain/recommendation.entity';
+import { RECOMMENDATION_UNLOCK_REASON, requireUnlockableResults } from '../../domain/recommendation-unlock';
 import { Child } from '../../../users/domain/user.entity';
 
 @Injectable()
@@ -116,6 +117,7 @@ export class PrismaRecommendationSessionRepository implements RecommendationSess
       }
       const createdSession = await tx.recommendationSession.create({
         data: {
+          offersExtraResults: session.offersExtraResults,
           expectedCost: session.expectedCost,
           claimDay: session.claimDay,
           requestKey: session.requestKey,
@@ -171,6 +173,30 @@ export class PrismaRecommendationSessionRepository implements RecommendationSess
     });
   }
 
+  async unlock(userId: string, sessionId: string): Promise<RecommendationSession> {
+    return this.prisma.$transaction(async tx => {
+      const where = { id: sessionId, userId };
+      const current = await tx.recommendationSession.findFirst({ where });
+      if (!current) throw new NotFoundError('Recommendation session not found');
+      requireUnlockableResults(this.toDomainSession(current));
+      if (current.extraResultsUnlockedAt) return this.toDomainSession(current);
+
+      const [unlocked] = await tx.recommendationSession.updateManyAndReturn({
+        where: { ...where, extraResultsUnlockedAt: null },
+        data: { extraResultsUnlockedAt: new Date() },
+      });
+      if (!unlocked) {
+        const committed = await tx.recommendationSession.findFirst({ where });
+        if (!committed) throw new NotFoundError('Recommendation session not found');
+        return this.toDomainSession(committed);
+      }
+      await debitCreditAccount(tx, userId, RECOMMENDATION_UNLOCK_CREDIT_COST, RECOMMENDATION_UNLOCK_REASON, {
+        recommendationSessionId: sessionId,
+      });
+      return this.toDomainSession(unlocked);
+    });
+  }
+
   async listByUser(userId: string): Promise<RecommendationSession[]> {
     const sessions = await this.prisma.recommendationSession.findMany({
       where: { userId },
@@ -195,6 +221,8 @@ export class PrismaRecommendationSessionRepository implements RecommendationSess
     return {
       id: session.id,
       userId: session.userId,
+      offersExtraResults: session.offersExtraResults,
+      extraResultsUnlockedAt: session.extraResultsUnlockedAt?.toISOString(),
       expectedCost: session.expectedCost ?? undefined,
       requestKey: session.requestKey ?? undefined,
       claimDay: session.claimDay ?? undefined,

@@ -14,6 +14,7 @@ export interface RecommendationSessionRepositoryPort {
     session: RecommendationSession,
     debitInMemory: () => Promise<void>,
   ): Promise<RecommendationSession | null>;
+  unlock(userId: string, sessionId: string): Promise<RecommendationSession>;
   listByUser(userId: string): Promise<RecommendationSession[]>;
   findById(userId: string, sessionId: string): Promise<RecommendationSession | null>;
 }

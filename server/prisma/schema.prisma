@@ -282,6 +282,8 @@ model RecommendationSession {
   answers                  Json
   preferences              Json
   results                  Json
+  offersExtraResults       Boolean  @default(false) @map("offers_extra_results")
+  extraResultsUnlockedAt   DateTime? @map("extra_results_unlocked_at")
   startedAt                DateTime? @map("started_at")
   expectedCost             Int?     @map("expected_cost")
   requestKey               String?  @map("request_key")

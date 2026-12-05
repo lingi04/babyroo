@@ -50,3 +50,42 @@ test('concurrent admission, terminal replay, mixed-version spending and midnight
     if (!previous) await db.$disconnect();
   }
 });
+
+test('PostgreSQL applies a concurrent recommendation unlock and its ledger entry once', {skip: !url}, async () => {
+  const { PrismaClient } = require('../dist/generated/prisma/client');
+  const { PrismaNeon } = require('@prisma/adapter-neon');
+  const { PrismaRecommendationSessionRepository } = require('../dist/modules/recommendations/adapters/out/prisma-recommendation-session.repository');
+  const { PrismaCreditRepository } = require('../dist/modules/credits/adapters/out/prisma-credit.repository');
+  const { RecommendationSessionService } = require('../dist/modules/recommendations/application/services/recommendation-session.service');
+  const previous = globalThis.babyrooPrismaClient;
+  const db = previous ?? new PrismaClient({adapter: new PrismaNeon({connectionString: url})});
+  globalThis.babyrooPrismaClient = db;
+  const userId = randomUUID();
+  const repository = new PrismaRecommendationSessionRepository();
+  const credits = new PrismaCreditRepository();
+  const service = new RecommendationSessionService(repository, {}, {}, {}, credits);
+  try {
+    await db.user.create({ data: {id: userId, displayName: 'Unlock concurrency test'} });
+    const row = await repository.create({
+      userId, id: randomUUID(), offersExtraResults: true, createdAt: new Date().toISOString(),
+      status: 'running', selectedChildIds: [], selectedChildrenSnapshot: [], answers: {}, preferences: {},
+      results: [], creditCost: 0,
+    });
+    await repository.update({
+      ...row, status: 'success', results: [1, 2, 3, 4].map(n => ({ eventId: 'event-' + n, reasons: [] })),
+    });
+    assert.equal(await db.creditAccount.findUnique({where: {userId}}), null);
+    const outcomes = await Promise.all([service.unlock(userId, row.id), service.unlock(userId, row.id)]);
+    assert.ok(outcomes.every(outcome => outcome.extraResultsUnlockedAt === outcomes[0].extraResultsUnlockedAt));
+    const ledger = await credits.listLedger(userId);
+    const unlocks = ledger.filter(entry => entry.reason === 'recommendation_unlock');
+    assert.deepEqual(unlocks.map(({amount, metadata}) => ({amount, metadata})), [
+      {amount: -5, metadata: {recommendationSessionId: row.id}},
+    ]);
+    assert.equal((await credits.getBalance(userId)).available, ledger.reduce((total, entry) => total + entry.amount, 0));
+  } finally {
+    await db.user.deleteMany({where: {id: userId}});
+    globalThis.babyrooPrismaClient = previous;
+    if (!previous) await db.$disconnect();
+  }
+});
