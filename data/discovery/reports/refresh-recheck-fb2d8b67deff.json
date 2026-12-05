@@ -1,0 +1,287 @@
+{
+  "baseline": "fb2d8b67deffc11b2a91ddb89784b5765214b7b6",
+  "changes": [
+    {
+      "id": "discovery-0a10016b02f715da5917c5ed",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
+            "https://mediahub.seoul.go.kr/archives/2020125",
+            "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200008",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0102000000",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0103000000",
+            "https://korean.visitseoul.net/area/SeoulBaekjeChildrensMuseum/KOPeenv2i",
+            "https://mediahub.seoul.go.kr/archives/2018417",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23594&pg=1&cpage=1"
+          ],
+          "after": [
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
+            "https://mediahub.seoul.go.kr/archives/2020125",
+            "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200008",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0102000000",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0103000000",
+            "https://korean.visitseoul.net/area/SeoulBaekjeChildrensMuseum/KOPeenv2i",
+            "https://mediahub.seoul.go.kr/archives/2018417",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23594&pg=1&cpage=1",
+            "https://baekjemuseum.seoul.go.kr/dreamvillage/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "discovery-1368581bd84639764ed13139",
+      "fields": {
+        "evidence_urls": {
+          "before": [
+            "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+            "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+            "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+            "https://mediahub.seoul.go.kr/archives/2019942",
+            "https://craftmuseum.seoul.go.kr/preview/facilities"
+          ],
+          "after": [
+            "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/204",
+            "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+            "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+            "https://mediahub.seoul.go.kr/archives/2019942",
+            "https://craftmuseum.seoul.go.kr/preview/facilities",
+            "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=407036"
+          ]
+        }
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "discovery-05fc74a3d5c243dbc0718be7",
+      "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "\"송년 가족 음악회\" \"2026\" \"2019년\" 세종문화회관 예매 현장 판매 사전 예매 필수 관람 연령",
+          "\"송년 가족 음악회\" \"12월 5일\" \"2026\" 세종대극장 현장구매 예매 36794 관람연령 만 7세",
+          "\"송년 가족 음악회\" \"2026.12.05\" \"현장 구매\" \"세종\" 당일 잔여석"
+        ],
+        "reviewed_urls": [
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+          "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377",
+          "https://www.sejongpac.or.kr/eng/performance/engperformance/performTicket.do?performIdx=36794&menuNo=700007",
+          "https://ticket.yes24.com/Perf/56626"
+        ],
+        "outcome": "verified_evidence",
+        "notes": "The Culture Portal result verifies the theater and street address for this edition. The organizer's Korean and English pages agree on the 2019-or-earlier birth cohort and do not explicitly name a structured age basis; retain unspecified. The primary page advertises conditional day tickets and on-site pickup, not event-specific walk-in sales. The published box-office terms are general. YES24's indexed wording was not used as evidence because the actual seller page returned an access restriction. Whether advance reservation is required remains unverified."
+      },
+      "identity_quote": "＜송년 가족 음악회＞ 추가 오픈 안내",
+      "completion": {
+        "age": "7세 이상 관람 가능\n(2019년 포함 이전 출생자)",
+        "price": "R석\n50,000원\nS석\n40,000원\nA석\n30,000원",
+        "venue": {
+          "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377",
+          "quote": "공연장명\n세종문화회관 세종대극장\n주소\n서울특별시 종로구 세종대로 175 세종문화회관"
+        },
+        "schedule": "2026.12.05(토)\t세종대극장\n위치보기\n\t\n17:00",
+        "description": {
+          "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76652",
+          "quote": "클래식 명곡과 크리스마스 캐럴, 친숙한 동요까지 온 가족이 함께 즐기는 연말 합창 콘서트"
+        }
+      },
+      "supporting_pages": {
+        "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=402377": "송년 가족 음악회\n\n기간\n2026-12-05~2026-12-05 (진행중)\n공연시간\n오후 5:00\n가격\nR석 50,000원 / S석 40,000원 / A석 30,000원\n장소\n서울 | 세종문화회관 세종대극장",
+        "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76652": "송년 가족 음악회\n분야\n음악\n기간\n2026.12.05.~2026.12.05.\n시간\n오후 5:00\n장소\n서울 | 세종문화회관 세종대극장"
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-0a10016b02f715da5917c5ed",
+      "source_url": "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "\"아기 매머드 디마와 함께하는 빙하기 탐험\" \"관람\" 연령 보호자 서울백제어린이박물관 DIMA 2027",
+          "서울백제어린이박물관 DIMA 디마 누구나 보호자 입장 연령 특별전 2027 상설전시 12세 서울시 공공서비스예약",
+          "site:yeyak.seoul.go.kr 서울백제어린이박물관 상설전시 관람 2027 1월 2월 3월 DIMA",
+          "\"서울백제어린이박물관\" \"상설전시\" \"2027년 1월\" 디마 관람 보호자"
+        ],
+        "reviewed_urls": [
+          "https://baekjemuseum.seoul.go.kr/dreamvillage/",
+          "https://active-log.tistory.com/87",
+          "https://koreagenda.com/ko/events/dima-2026-140686",
+          "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240429112658694635&locale=ko",
+          "https://baekjemuseum.seoul.go.kr/module/index.jsp?boardid=a&code=DP&cpage=1&d_s_que=&mmode=content&mpid=SBM0203000000&pid=23675&strsearch=",
+          "https://mediahub.seoul.go.kr/archives/2020125",
+          "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200008",
+          "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240429112658694635"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험\n\n \n\n📍2026년 11월 17일(화) - 2027년 3월 7일(일)",
+      "completion": {
+        "booking": "- 특별전 《DIMA》는 별도 예약 없이 상설전시 입장과 함께 관람하실 수 있습니다.\n\n \n\n  • 평일: 자율관람\n\n  • 주말 및 공휴일: 회차별 관람(사전예약 및 현장접수)\n\n  ※주말 및 공휴일은 상설전시 사전예약을 권장합니다.",
+        "venue": "서울특별시 송파구 올림픽로 424 서울백제어린이박물관",
+        "price": {
+          "url": "https://mediahub.seoul.go.kr/archives/2020125",
+          "quote": "○ 관람료 : 무료"
+        },
+        "schedule": {
+          "url": "https://baekjemuseum.seoul.go.kr/dreamvillage/",
+          "quote": "관람시간\n[평일] 9:00 ~ 18:00(17:30 입장마감)\n[주말 및 공휴일] 9:30 ~ 17:30(사전예약)\n관람료\n무료\n휴관일\n매주 월요일 휴관, 1월 1일\n*월요일이 휴일인 경우 정상개관"
+        },
+        "description": "땅속에 남겨진 매머드의 흔적을 따라가며 당시의 환경과 생태를 살펴보고, 매머드가 들려주는 이야기를 만나봅니다."
+      },
+      "supporting_pages": {
+        "https://mediahub.seoul.go.kr/archives/2020125": "서울백제어린이박물관 특별전 ‘DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험’\n○ 기간 : 2026. 11. 17. ~ 2027. 3. 7.",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/": "DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험   📍2026년 11월 17일(화) - 2027년 3월 7일(일)"
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-74eb611ab04986b6f376f9cc",
+      "source_url": "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "2026 유니버설발레단 호두까기인형 12월 17일 30일 세종문화회관 2022년생 만 4세 현장 구매 예매 필수 세종대극장 주소",
+          "2026 호두까기인형 유니버설발레단 세종문화회관 37726 2022년생 현장판매 예매 2026 12월",
+          "\"호두까기인형\" \"현장 구매\" \"2026\" \"세종\" \"1시간 30분\" 유니버설발레단 12.17 15:00",
+          "2026 세종문화회관 유니버설발레단 호두까기인형 \"12.17\" \"15:00\" 오픈 리허설 공연 만4세 2022"
+        ],
+        "reviewed_urls": [
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726",
+          "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200004&performIdx=37726",
+          "https://www.universalballet.com/kr/bbs/board.php?bo_table=perf&wr_id=906&sfl=wr_1&stx=2026-12",
+          "https://nol.yanolja.com/ticket/products/P0004869",
+          "https://www.sejongpac.or.kr/eng/performance/engperformance/performTicket.do?performIdx=37806&menuNo=700007",
+          "https://sejongpac.or.kr/portal/main/contents.do?menuNo=200352",
+          "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "공연명 : 유니버설발레단 <호두까기인형>\n공연일시 : 2026.12.17(목)~12.30(수)\n공연장소 : 세종문화회관 대극장",
+      "completion": {
+        "age": {
+          "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726",
+          "quote": "* 본 공연은 4세 이상(2022년 12월 31일 이전 출생자) 관람가입니다.\n\n- 아동 관객 동반 시 생년월일이 기재된 연령 확인 증빙서류(건강보험증, 주민등록등본, 여권 등)를 반드시 지참하시기를 바랍니다. (육안으로 나이 확인 불가)\n\n- 위 관람 등급에 부합되지 않는 미취학 아동은 티켓 유무, 보호자의 동반 여부와 관계없이 공연장 입장이 절대 불가합니다."
+        },
+        "price": "티켓가격 : VIP석 14만원ㅣ R석 12만원ㅣ S석 9만원ㅣA석 6만원ㅣB석 3만원",
+        "venue": {
+          "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726",
+          "quote": "재단법인 세종문화회관 서울특별시 종로구 세종대로 175 (세종로) (우)03172"
+        },
+        "description": "[1막] 크리스마스 파티\n하얀 눈이 내리는 크리스마스이브, 클라라의 집에서 크리스마스 파티가 열린다. 대부 드로셀마이어는 클라라에게 호두까기인형을 선물한다.\n모두가 잠든 밤, 갑자기 나타난 생쥐 대왕과 그의 군단이 크리스마스 트리를 망가뜨리자, 호두까기 인형과 병정들이 이들과 맞서 싸운다.\n클라라는 위기에 처한 호두까기인형을 구하고, 함께 힘을 합쳐 생쥐 대왕과 그 군단을 물리친다. 왕자가 된 호두까기인형과 클라라는 눈송이 요정들의 축복 속에 사슴 썰매를 타고 환상의 나라로 여행을 떠난다.\n\n[2막] 신비한 환상의 나라\n환상의 나라에서 클라라와 호두까기왕자를 위한 축제가 열린다.\n초콜릿, 사탕 등 과자를 의인화한 세계 각국의 개성있는 민속춤이 펼쳐진다. 이윽고 사탕요정으로 변한 클라라는 호두까기왕자와 아름다운 그랑 파드되를 선보인다.\n다음날 아침, 아름답고 환상적인 여행에서 돌아온 클라라는 옆에 놓인 호두까기인형을 끌어안으며 행복한 크리스마스를 맞는다."
+      },
+      "supporting_pages": {
+        "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=37726": "2026 유니버설발레단 ＜호두까기인형＞"
+      },
+      "missing": [
+        "booking",
+        "schedule"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "seoul-culture-bdb26fa2d83e",
+      "source_url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160290&menuNo=200110",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "\"고래바위에서 기다려\" \"2026\" \"중랑구립정보도서관\" 예매 사전예약 12월 2일",
+          "\"고래바위에서 기다려\" \"2026\" \"중랑문화재단\" \"5reXrzG4\" 관람 신청 12월 2일",
+          "\"고래바위에서 기다려\" \"2026\" \"중랑구립정보도서관\" \"신내로15길\" 12월 2일",
+          "\"고래바위에서 기다려\" \"중랑문화재단\" \"현장\" 2026 12월 2일 사전예매",
+          "\"고래바위에서 기다려\" \"현장\" (site:jnfac.or.kr OR site:jungnang.go.kr OR site:jungnanglib.seoul.kr) 2026"
+        ],
+        "reviewed_urls": [
+          "https://artgram.kr/art-event/jnfac_20261202/",
+          "https://www.dongneevent.com/events/61958",
+          "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=409160",
+          "https://seoulzine.com/14832",
+          "https://jnehakdang.jungnang.go.kr/",
+          "https://www.jnfac.or.kr/app/show/view/17556",
+          "https://naver.me/5reXrzG4",
+          "https://url.kr/tkk9ke"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "[중랑문화재단] 2026 찾아가는 유랑극단 [고래바위에서 기다려]\n장소\n중랑구립정보도서관 4층 강당\n기간\n2026-12-02 ~ 2026-12-02\n시간\n16:00~17:00",
+      "completion": {
+        "age": "관람연령 : 36개월 이상",
+        "price": "관 람 료 : 전석 무료",
+        "venue": {
+          "url": "https://artgram.kr/art-event/jnfac_20261202/",
+          "quote": "02041, 서울 중랑구 신내로15길 197. 중랑구립정보도서관 4층 강당"
+        },
+        "schedule": "일 시 : 2026. 12. 2.(수) 16:00 (60분)",
+        "description": "배우들이 무대에 누워 펼치는 색다른 넌버벌 연극 <고래바위에서 기다려>! 구불구불한 골판지와 종이 오브제, 블랙라이트가 만나 하얀 스크린 위에 바다와 고래 뱃속, 상상의 세계가 펼쳐집니다."
+      },
+      "supporting_pages": {
+        "https://artgram.kr/art-event/jnfac_20261202/": "◎ 일시 : 2026. 12. 2.(수) 16:00 (60분)\n◎ 장소 : 중랑구립정보도서관 4층 강당\n◎ 공연단체 : 햇살놀이터",
+        "https://www.jnfac.or.kr/app/show/view/17556": "● 일 시 : 2026. 12. 2.(수) 16:00 (60분)\n\n● 장 소 : 중랑구립정보도서관 4층 강당\n\n● 공연단체 : 햇살놀이터"
+      },
+      "missing": [
+        "booking"
+      ],
+      "rejected": [],
+      "fields": {}
+    },
+    {
+      "id": "discovery-1368581bd84639764ed13139",
+      "source_url": "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+      "status": "matched",
+      "search": {
+        "queries": [
+          "서울공예박물관 \"나무의 비밀\" 2027 어린이박물관 관람예약 출생 연나이 2027 관람",
+          "site:craftmuseum.seoul.go.kr 어린이박물관 2027년 이용기준 나무의 비밀 사전예약 연나이",
+          "서울공예박물관 나무의 비밀 소목장세미 2026 서울시 보도자료 무료 율곡로3길 4"
+        ],
+        "reviewed_urls": [
+          "https://seoulwithkids.com/experience/craft-museum-wood-secret-kids/",
+          "https://popga.co.kr/popup/17571",
+          "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+          "https://craftmuseum.seoul.go.kr/preview/visit",
+          "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=407036",
+          "https://mediahub.seoul.go.kr/archives/2019942",
+          "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+          "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/list/1",
+          "https://craftmuseum.seoul.go.kr/chimsm/exhibit/plan/view/205"
+        ],
+        "outcome": "verified_evidence"
+      },
+      "identity_quote": "《나무의 비밀》 - 소목장세미와 만나는 나무공예\n11월 3일, 소목장세미 작가와 함께 하는 《나무의 비밀》이 찾아옵니다! 🪵✨",
+      "completion": {
+        "booking": "※ 전시는 어린이박물관 관람예약을 통해 관람 및 체험이 가능합니다.",
+        "description": "이번 전시에서는 작가의 작품을 가족·친구들과 함께\n👀 보고, 👐 만지고, 🏃 움직이며 온몸으로 경험할 수 있어요.",
+        "price": {
+          "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+          "quote": "요금\n무료"
+        },
+        "schedule": {
+          "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+          "quote": "매주 화-일요일, 일일 4회차 (10:00 / 13:10 / 14:50 / 16:30부터 80분간 이용)"
+        },
+        "venue": {
+          "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=407036",
+          "quote": "서울특별시 종로구 율곡로3길 4 서울공예박물관"
+        }
+      },
+      "supporting_pages": {
+        "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=407036": "《나무의 비밀》 소목장세미와 만나는 나무공예",
+        "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110": "[서울공예박물관 어린이박물관] 《나무의 비밀》 - 소목장세미와 만나는 나무공예\n장소\n교육동, 기타장소 3층 어린이박물관\n기간\n2026-11-03 ~ 2027-09-19"
+      },
+      "missing": [
+        "age"
+      ],
+      "rejected": [],
+      "fields": {}
+    }
+  ]
+}
