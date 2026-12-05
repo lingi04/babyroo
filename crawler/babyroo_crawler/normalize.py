@@ -63,9 +63,9 @@ def normalize_raw_event(raw: dict[str, Any]) -> NormalizedEvent:
         reservation_required=parse_bool_from_text(text, ["예약", "사전예약", "접수"]),
         reservation_status=normalize_reservation_status(payload.get("reservation_status"), text),
         indoor=parse_bool_from_text(text, ["실내", "실내놀이", "공연장"]),
-        stroller_friendly=parse_bool_from_text(text, ["유모차"]),
-        nursing_room=parse_bool_from_text(text, ["수유실"]),
-        parking=parse_bool_from_text(text, ["주차"]),
+        stroller_friendly=parse_stroller_access(text),
+        nursing_room=parse_amenity_availability(text, "수유실"),
+        parking=parse_amenity_availability(text, "주차"),
         tags=make_parent_tags(payload, text, age_min_months),
         summary=summary,
         source=source,
@@ -295,6 +295,23 @@ def normalize_reservation_status(value: Any, text: str) -> str | None:
     if any(token in combined for token in ["마감", "매진", "접수종료", "예약종료"]):
         return "closed"
     return "unknown"
+
+
+def parse_stroller_access(text: str) -> bool | None:
+    access = r"(?:유모차|유아차)\s*(?:로|는|를)?\s*(?:반입|동반|이용)\s*"
+    if re.search(access + r"(?:불가|금지|가능하지 않)", text):
+        return False
+    if re.search(access + r"(?:가능|허용)", text):
+        return True
+    return None
+
+
+def parse_amenity_availability(text: str, label: str) -> bool | None:
+    denial = (rf"{label}\s*(?:장|시설|공간)?\s*(?:은|는|이|가)?\s*"
+              r"(?:이용\s*)?(?:불가|금지|없|미운영|미제공|미설치)")
+    if re.search(denial, text):
+        return False
+    return parse_bool_from_text(text, [label])
 
 
 def parse_bool_from_text(text: str, positive_tokens: list[str]) -> bool | None:

@@ -15,6 +15,7 @@ from babyroo_crawler.normalize import normalize_raw_event
 from babyroo_crawler.collection import CollectedEvents
 from babyroo_crawler.dates import seoul_today
 from babyroo_crawler.timing import timed_step
+from babyroo_crawler.venue_profiles import AMENITY_FIELDS, PROVENANCE, VenueProfiles, blank
 
 REMOVED_FIELDS = {"image_url", "admin_updated_at"}
 # Preserve an explicit reviewed draft in JSON fallback; collectors cannot change it.
@@ -88,7 +89,8 @@ def validate_events(events: list[dict], *, require_source_url: bool = True) -> N
             seen_sequences.add(seq)
 
 
-def merge_events(baseline: list[dict], incoming: list[dict], checked_sources: set[str]):
+def merge_events(baseline: list[dict], incoming: list[dict], checked_sources: set[str],
+                 profiles=None, profile_reports=None):
     validate_events(baseline)
     by_id = {e["id"]: e for e in baseline}
     by_pair = {identity(e): e for e in baseline if identity(e)}
@@ -114,18 +116,28 @@ def merge_events(baseline: list[dict], incoming: list[dict], checked_sources: se
             seen_pairs.add(pair)
         current = dict(old or {})
         for key, value in event.items():
-            if key not in IGNORED_FIELDS | {"id", "csv_sequence"} and (value is not None or old is None):
+            if key not in IGNORED_FIELDS | {"id", "csv_sequence", PROVENANCE} and (
+                    old is None or (value is not None and (key not in AMENITY_FIELDS or not blank(value)))):
                 current[key] = value
         current["id"] = eid
         for key in REMOVED_FIELDS:
             current.pop(key, None)
+        profile_effect = None
+        if profiles:
+            observed = {key for key in AMENITY_FIELDS if not blank(event.get(key))}
+            profile_effect = profiles.enrich(old or {}, current, observed)
+            if profile_effect and profile_reports is not None:
+                profile_reports.append({"id": eid, **profile_effect})
         if old:
             fields = {key: {"before": old.get(key), "after": current.get(key)}
                       for key in sorted(comparable(old).keys() | comparable(current).keys())
                       if old.get(key) != current.get(key)}
             if fields:
                 current["last_checked_at"] = event.get("last_checked_at")
-                changed.append({"id": eid, "title": current["title"], "fields": fields})
+                change = {"id": eid, "title": current["title"], "fields": fields}
+                if profile_effect and profile_effect["guard_fields"]:
+                    change["venue_profile_guard_fields"] = profile_effect["guard_fields"]
+                changed.append(change)
             merged[positions[eid]] = current
         else:
             current.update(csv_sequence=next_sequence, created_at=None, updated_at=None,
@@ -164,13 +176,15 @@ def collect_native(staging: Path) -> tuple[list[dict], set[str]]:
     return events, checked
 
 
-def report_text(added, changed, review, acquisition_date) -> str:
+def report_text(added, changed, review, acquisition_date, profile_reports=()) -> str:
     # Use JSON blocks for values so source-provided Markdown cannot impersonate headings.
     parts = ["# Event refresh review", "", "Review before merge; DB import is manual.",
              f"External feeder acquisition date: {acquisition_date or 'native sources only'}", ""]
     sections = [("New catalog events", added), ("Changed fields", changed),
                         ("Missing from checked sources (retained)", review["missing"]),
                         ("Discovery suggestions (not app events)", review["candidates"])]
+    if profile_reports:
+        sections.append(("Venue profile inheritance and review", profile_reports))
     if "extractions" in review:
         sections.append(("Extraction outcomes (official evidence still requires PR review)", review["extractions"]))
     if review.get("expired"):
@@ -190,6 +204,8 @@ def refresh(root: Path, feeder=None, max_age_days=8, native_collector=None, toda
     date.fromisoformat(today)
     state_path = root / "data/discovery/review.json"
     identity_path = root / "data/discovery/identities.json"
+    profiles = VenueProfiles.load(root)
+    profile_reports = []
     baseline = read_json(catalog_path)
     validate_events(baseline.get("events"))
     if baseline.get("count") != len(baseline["events"]):
@@ -228,7 +244,7 @@ def refresh(root: Path, feeder=None, max_age_days=8, native_collector=None, toda
                     [*old_review.get("extractions", []), *old_review.get("candidates", [])])
             incoming = [*incoming, *extracted]
         with timed_step("catalog.merge"):
-            merged, added, changed, missing = merge_events(merge_baseline, incoming, checked)
+            merged, added, changed, missing = merge_events(merge_baseline, incoming, checked, profiles, profile_reports)
         expired = [e for e in merged if e["ends_at"] < today]
         expired_ids = {e["id"] for e in expired}
         merged = [e for e in merged if e["id"] not in expired_ids]
@@ -280,6 +296,20 @@ def refresh(root: Path, feeder=None, max_age_days=8, native_collector=None, toda
             if outcome.get("event_id") in expired_ids and outcome.get("status") == "ready_for_pr":
                 review["extractions"][index] = {**outcome, "status": "excluded",
                     "reasons": sorted(set([*outcome.get("reasons", []), "event_ended"]))}
+    profile_reports = [row for row in profile_reports if row["id"] not in expired_ids]
+    # Track unresolved matches across runs without producing another identical report.
+    refreshed_pairs = {identity(row) for row in incoming if identity(row)}
+    refreshed_ids = {row["id"] for row in incoming}
+    touched = {row["id"] for row in merged if row["id"] in refreshed_ids or identity(row) in refreshed_pairs}
+    issues = {row["id"]: row for row in old_review.get("venue_profile_issues", [])
+              if row["id"] not in touched and row["id"] not in expired_ids}
+    issues.update({
+        row["id"]: {"id": row["id"], "reason": row.get("reason", "venue_amenities_require_review"),
+                    "review_carried_fields": row["review_carried_fields"]}
+        for row in profile_reports if row.get("reason") or row["review_carried_fields"]
+    })
+    if issues or "venue_profile_issues" in review:
+        review["venue_profile_issues"] = [issues[key] for key in sorted(issues)]
     catalog_changed = merged != baseline["events"]
     if not catalog_changed and review == old_review and identities == old_identities:
         return {"changed": False, "added": 0, "updated": 0, "incomplete_native": len(incomplete)}
@@ -288,7 +318,7 @@ def refresh(root: Path, feeder=None, max_age_days=8, native_collector=None, toda
         payload["generated_at"] = today
     report_path = root / "data/discovery/reports" / f"refresh-{uuid.uuid4().hex}.md"
     writes = {state_path: json.dumps(review, ensure_ascii=False, indent=2) + "\n",
-              report_path: report_text(added, changed, review, discovery.get("fetched_at"))}
+              report_path: report_text(added, changed, review, discovery.get("fetched_at"), profile_reports)}
     sql_paths = {}
     if catalog_changed:
         from babyroo_crawler.db_sql import generate_sql

@@ -7,7 +7,8 @@ import { QuestionnaireCard } from './src/recommendation/QuestionnaireCard';
 import { RECOMMENDATION_CREDIT_COST } from './src/recommendation/recommendationPricing';
 import { RecommendationWelcome } from './src/recommendation/RecommendationWelcome';
 import { CurrentCrowdingCard } from './src/crowding/CurrentCrowdingCard';
-import { useFreshCrowdingArea } from './src/crowding/useFreshCrowdingArea';
+import { useFreshEvent } from './src/data/useFreshEvent';
+import { eventAmenities, visitInformation } from './src/data/visitorGuide';
 import { AppUpdateGate } from './src/appUpdate/AppUpdateGate';
 import {
   type RecommendationCtaScrollState,
@@ -3380,7 +3381,7 @@ function ExploreLoadRecovery({
 }
 
 export function EventDetail({
-  event,
+  event: initialEvent,
   previouslyLoaded = false,
   bottomInset,
   topInset,
@@ -3397,7 +3398,8 @@ export function EventDetail({
   onBack: () => void;
 }) {
   const [failedImageUrl, setFailedImageUrl] = useState<string>();
-  const crowdingArea = useFreshCrowdingArea(event);
+  const event = useFreshEvent(initialEvent);
+  const crowdingArea = event.crowdingArea;
   const { width, fontScale } = useWindowDimensions();
   const [detailWidth, setDetailWidth] = useState(width);
   const heroWidth = Math.max(0, detailWidth - spacing.xl * 2);
@@ -3408,14 +3410,27 @@ export function EventDetail({
   const dates = isPermanent ? '' : [event.startsAt, event.endsAt].filter(Boolean).join(' – ');
   const hasAge = hasElementaryGradeRequirement(event) || event.ageYearMin != null ||
     event.ageYearMax != null || event.ageMinMonths != null || event.ageMaxMonths != null;
-  const reservation =
-    event.reservationStatus === 'closed'
-      ? '예약 마감'
-      : event.reservationStatus === 'limited'
-      ? '예약 필요 · 제한'
-      : event.reservationRequired == null
-      ? ''
-      : formatReservation(event);
+  const visit = visitInformation(event);
+  const reservation = event.reservationStatus === 'closed' ? '예약 마감'
+    : event.reservationStatus === 'limited' ? '예약 필요 · 제한'
+    : visit.booking ?? (event.reservationRequired == null ? '' :
+      event.reservationRequired ? '예약 필요' : '예약 불필요');
+  const age = hasAge ? formatAge(event) : '';
+  const admission = [age === '월령제한 없음' && visit.admission ? '' : age, visit.admission]
+    .filter(Boolean).join(' · ');
+  const detailedPrice = event.priceText?.trim();
+  const guideRows = [
+    { icon: 'clock', label: '운영 시간', value: event.operatingHoursText?.trim() },
+    { icon: 'price', label: '상세 요금',
+      value: event.priceType === 'paid' && detailedPrice !== '유료' ? detailedPrice : undefined },
+    { icon: 'people', label: '보호자 동반', value: visit.guardian ? '필수' : undefined },
+    { icon: 'venue', label: '주소', value: event.address?.trim() },
+    { icon: 'venue', label: '상세위치', value: event.venueDetail?.trim() },
+    ...eventAmenities(event).map(({ icon, label, available, detail, yes, no }) => ({
+      icon, label, value: [available === true ? yes : available === false ? no : '', detail?.trim()]
+        .filter(Boolean).join(' · '),
+    })),
+  ] as const;
   const openSourceUrl = () => {
     Linking.openURL(event.sourceUrl).catch(() => {
       Alert.alert('페이지를 열 수 없어요', '잠시 후 다시 시도해 주세요.');
@@ -3491,14 +3506,14 @@ export function EventDetail({
 
           <View style={styles.factGrid}>
             <Fact
-              label={hasElementaryGradeRequirement(event) || event.ageYearMin != null || event.ageYearMax != null ? '참여 대상' : '월령'}
-              value={hasAge ? formatAge(event) : ''}
+              label={visit.admission || hasElementaryGradeRequirement(event) || event.ageYearMin != null || event.ageYearMax != null ? '참여 대상' : '월령'}
+              value={admission}
               icon="age"
               fullWidth={singleColumn}
             />
             <Fact
               label="가격"
-              value={event.priceText || formatPriceType(event.priceType)}
+              value={eventPriceSummary(event) ?? formatPriceType(event.priceType)}
               icon="price"
               fullWidth={singleColumn}
             />
@@ -3516,6 +3531,10 @@ export function EventDetail({
             />
           </View>
 
+          {visit.recommendedAge ? (
+            <GuideRow icon="age" label="권장 연령" value={visit.recommendedAge} />
+          ) : null}
+
           {crowdingArea ? (
             <CurrentCrowdingCard
               eventId={event.id}
@@ -3532,43 +3551,22 @@ export function EventDetail({
             <Text style={styles.detailDescription}>{event.summary}</Text>
           </View>
 
-          <View style={styles.detailSection}>
-            <Text style={styles.sectionTitle} accessibilityRole="header">
-              이용 안내
-            </Text>
-            <View style={styles.detailInfoRow}>
-              <View style={styles.detailInfoHeading}>
-                <Image
-                  source={detailIcons.clock}
-                  style={styles.detailInfoIcon}
-                  accessible={false}
-                  importantForAccessibility="no"
-                />
-                <Text style={styles.detailInfoLabel}>운영 시간</Text>
-              </View>
-              <Text style={styles.detailInfoValue} />
-            </View>
-            {event.guardianRequired === true ? (
-              <View style={styles.detailInfoRow}>
-                <View style={styles.detailInfoHeading}>
-                  <Image
-                    source={detailIcons.people}
-                    style={styles.detailInfoIcon}
-                    accessible={false}
-                    importantForAccessibility="no"
-                  />
-                  <Text style={styles.detailInfoLabel}>보호자 동반</Text>
+          {guideRows.some(row => row.value) || visit.reminders.length ? (
+            <View style={styles.detailSection}>
+              <Text style={styles.sectionTitle} accessibilityRole="header">이용 안내</Text>
+              {guideRows.map(({ icon, label, value }) => value ? (
+                <GuideRow key={label} icon={icon} label={label} value={value} />
+              ) : null)}
+              {visit.reminders.length ? (
+                <View style={styles.detailSection}>
+                  <Text style={styles.detailInfoLabel} accessibilityRole="header">방문 전 확인</Text>
+                  {visit.reminders.map(note => (
+                    <Text key={note} style={styles.detailDescription}>• {note}</Text>
+                  ))}
                 </View>
-                <Text style={styles.detailInfoValue}>필수</Text>
-              </View>
-            ) : null}
-            {event.venueDetail ? (
-              <View style={styles.detailInfoRow}>
-                <Text style={styles.detailInfoLabel}>상세위치</Text>
-                <Text style={styles.detailInfoValue}>{event.venueDetail}</Text>
-              </View>
-            ) : null}
-          </View>
+              ) : null}
+            </View>
+          ) : null}
 
           {event.tags.length > 0 ? (
             <View style={styles.detailSection}>
@@ -4876,10 +4874,8 @@ function EventCard({
   ];
   const tabSwipePress = useTabSwipePressGuard(onPress);
   const venue = result ? event.venueName?.trim() : undefined;
-  const price = event.priceText?.trim() ||
-    (event.priceType === 'free' || event.priceType === 'paid'
-      ? formatPriceType(event.priceType)
-      : undefined);
+  const price = eventPriceSummary(event);
+  const amenities = eventAmenities(event).filter(item => item.available === true);
   const facts = [
     venue && !event.title.includes(venue) ? venue : undefined,
     [event.region, event.locality].filter(Boolean).join(' '),
@@ -4921,7 +4917,7 @@ function EventCard({
       accessibilityRole={result ? 'button' : undefined}
       accessibilityLabel={result
         ? [event.title, facts, ...result.reasons, caution, '상세 보기'].filter(Boolean).join('. ')
-        : `Open ${event.title}`}
+        : [`Open ${event.title}`, ...amenities.map(item => item.label)].filter(Boolean).join('. ')}
     >
       {result ? (
         <>
@@ -4949,14 +4945,17 @@ function EventCard({
       ) : (
         <>
           {thumbnail}
-          <ExploreListingText event={event} />
+          <ExploreListingText event={event} amenities={amenities} />
         </>
       )}
     </Pressable>
   );
 }
 
-function ExploreListingText({ event }: { event: BabyrooEvent }) {
+function ExploreListingText({ event, amenities }: {
+  event: BabyrooEvent;
+  amenities: ReadonlyArray<ReturnType<typeof eventAmenities>[number]>;
+}) {
   const normalize = (value: string) => value.trim().replace(/\s+/g, ' ');
   const venue = normalize(event.venueName);
   const guardian =
@@ -4966,7 +4965,7 @@ function ExploreListingText({ event }: { event: BabyrooEvent }) {
     event.reservationRequired ??
     event.tags.some(tag => tag.replace(/\s/g, '') === '예약필요');
   const facts = [
-    event.priceText?.trim() || formatPriceType(event.priceType),
+    eventPriceSummary(event) ?? formatPriceType(event.priceType),
     event.indoor == null ? undefined : event.indoor ? '실내' : '야외',
   ]
     .filter(Boolean)
@@ -4993,6 +4992,16 @@ function ExploreListingText({ event }: { event: BabyrooEvent }) {
           .join(' · ')}
       </Text>
       <Text style={styles.listingMeta}>{facts}</Text>
+      {amenities.length > 0 ? (
+        <View style={styles.listingAmenities}>
+          {amenities.map(({ icon, label }) => (
+            <View key={icon} style={styles.listingAmenity}>
+              <Image source={detailIcons[icon]} style={styles.listingAmenityIcon} accessible={false} />
+              <Text style={styles.listingKicker}>{label}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
       {event.crowdingArea && (
         <Text style={styles.detailCrowdingTeaser}>주변 혼잡도 확인 ›</Text>
       )}
@@ -5107,8 +5116,28 @@ const detailIcons = {
   venue: require('./assets/icons/detail/venue.png'),
   back: require('./assets/icons/detail/back.png'),
   clock: require('./assets/icons/detail/clock.png'),
+  stroller: require('./assets/icons/detail/stroller.png'),
+  nursing: require('./assets/icons/detail/nursing.png'),
+  parking: require('./assets/icons/detail/parking.png'),
   people: require('./assets/icons/detail/people.png'),
 };
+
+function GuideRow({ icon, label, value }: {
+  icon: keyof typeof detailIcons;
+  label: string;
+  value: string;
+}) {
+  return (
+    <View style={styles.detailInfoRow}>
+      <View style={styles.detailInfoHeading}>
+        <Image source={detailIcons[icon]} style={styles.detailInfoIcon} accessible={false}
+          importantForAccessibility="no" />
+        <Text style={styles.detailInfoLabel}>{label}</Text>
+      </View>
+      <Text style={styles.detailInfoValue}>{value}</Text>
+    </View>
+  );
+}
 
 function Fact({
   label,
@@ -6484,17 +6513,9 @@ function formatPriceType(priceType: BabyrooEvent['priceType']) {
   return '가격 확인필요';
 }
 
-function formatReservation(event: BabyrooEvent) {
-  if (!event.reservationRequired) {
-    return '예약 불필요';
-  }
-  if (event.reservationStatus === 'limited') {
-    return '예약 필요 · 제한';
-  }
-  if (event.reservationStatus === 'closed') {
-    return '예약 마감';
-  }
-  return '예약 필요';
+function eventPriceSummary(event: BabyrooEvent) {
+  if (event.priceType === 'paid') return '유료';
+  return event.priceText?.trim() || (event.priceType === 'free' ? '무료' : undefined);
 }
 
 const styles = StyleSheet.create({
@@ -6643,6 +6664,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginRight: 12,
   },
+  listingAmenities: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 4 },
+  listingAmenity: {
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 6, paddingVertical: 3, borderRadius: 8, backgroundColor: '#F3EDE8',
+  },
+  listingAmenityIcon: { width: 14, height: 14 },
   listingText: { flex: 1, minWidth: 0, gap: 2 },
   listingHeadingRow: {
     flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center',

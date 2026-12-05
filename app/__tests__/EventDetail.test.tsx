@@ -227,8 +227,8 @@ test('detail overlay respects the top safe area and hero fills its frame', async
 });
 
 test('usage information has decorative icons alongside its text labels', async () => {
-  const { renderer } = await renderEvent({ guardianRequired: true });
-  for (const label of ['운영 시간', '보호자 동반']) {
+  const { renderer } = await renderEvent({ guardianRequired: true, operatingHoursText: '09:30~17:20' });
+  for (const label of ['운영 시간', '보호자 동반', '상세위치']) {
     const heading = renderer.root.findByProps({ children: label }).parent!;
     expect(heading.findAllByType(Image)).toHaveLength(1);
     expect(heading.findByType(Image).props.accessible).toBe(false);
@@ -260,4 +260,55 @@ test('retains back navigation, source navigation and its failure alert', async (
   await ReactTestRenderer.act(() => renderer.unmount());
   openURL.mockRestore();
   alert.mockRestore();
+});
+
+test('renders fresh visitor guide data from the existing detail request', async () => {
+  const museum = {
+    ...event,
+    ageMinMonths: 0,
+    venueDetail: undefined,
+    address: '서울특별시 용산구 서빙고로 137',
+    operatingHoursText: '09:30~17:20 · 하루 5회 · 회차당 80분',
+    nursingRoom: true,
+    nursingRoomDetails: '상설전시실 1층 기념품점 맞은편',
+    parking: true,
+    parkingDetails: '국립중앙박물관 유료 주차장',
+    strollerDetails: '어린이박물관에 유아차 보관소 있음',
+    priceType: 'free' as const,
+    visitPolicy: {
+      version: 1, booking: 'required', guardianRequired: true,
+      targetAgeYears: { min: 5, max: 9 },
+    },
+  };
+  jest.mocked(getEventFromBabyrooApi).mockResolvedValue(museum);
+  const { renderer } = await renderEvent();
+  try {
+    expect(getEventFromBabyrooApi).toHaveBeenCalledTimes(1);
+    for (const label of ['무료', '사전 예약 필수', '월령제한 없음', '5~9세',
+      museum.address, museum.operatingHoursText, museum.strollerDetails,
+      `있음 · ${museum.nursingRoomDetails}`, `가능 · ${museum.parkingDetails}`]) {
+      expect(renderer.root.findByProps({ children: label })).toBeTruthy();
+    }
+    expect(renderer.root.findAllByProps({ children: '상세 요금' })).toHaveLength(0);
+  } finally {
+    await ReactTestRenderer.act(() => renderer.unmount());
+  }
+});
+
+test('renders paid amount in the guide and an inclusive admission cut-off in the facts', async () => {
+  const { renderer } = await renderEvent({
+    priceType: 'paid',
+    priceText: '어린이 4,000원',
+    ageMinMonths: 0,
+    parking: false,
+    visitPolicy: { version: 1, admission: { birthYearMax: 2021 } },
+  });
+  try {
+    for (const label of ['유료', '상세 요금', '어린이 4,000원', '불가', '2021년생 또는 그 이전 출생']) {
+      expect(renderer.root.findByProps({ children: label })).toBeTruthy();
+    }
+    expect(renderer.root.findAllByProps({ children: '월령제한 없음' })).toHaveLength(0);
+  } finally {
+    await ReactTestRenderer.act(() => renderer.unmount());
+  }
 });

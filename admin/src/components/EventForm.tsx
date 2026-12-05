@@ -108,6 +108,10 @@ export function EventForm({
           <NumberField label="최대 초등 학년" value={event.elemGradeMax ?? null} error={errors.elemGradeMax} onChange={value => setField('elemGradeMax', value)} />
           <TriStateField label="실내" value={event.indoor} onChange={value => setField('indoor', value)} />
           <TriStateField label="보호자 동반" value={event.guardianRequired} onChange={value => setField('guardianRequired', value)} />
+          <TextField label="운영 시간" value={event.operatingHoursText} onChange={value => setField('operatingHoursText', value)} />
+          <TextField label="유모차 상세 안내" value={event.strollerDetails} onChange={value => setField('strollerDetails', value)} />
+          <TextField label="수유실 상세 안내" value={event.nursingRoomDetails} onChange={value => setField('nursingRoomDetails', value)} />
+          <TextField label="주차 상세 안내" value={event.parkingDetails} onChange={value => setField('parkingDetails', value)} />
           <TriStateField label="유모차" value={event.strollerFriendly} onChange={value => setField('strollerFriendly', value)} />
           <TriStateField label="수유실" value={event.nursingRoom} onChange={value => setField('nursingRoom', value)} />
           <TriStateField label="주차" value={event.parking} onChange={value => setField('parking', value)} />

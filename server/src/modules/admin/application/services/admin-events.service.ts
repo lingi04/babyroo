@@ -27,6 +27,10 @@ export type AdminEventMutationInput = Partial<{
   title: string | null;
   venueName: string | null;
   venueDetail: string | null;
+  operatingHoursText: string | null;
+  strollerDetails: string | null;
+  nursingRoomDetails: string | null;
+  parkingDetails: string | null;
   address: string | null;
   imageUrl: string | null;
   locality: string | null;
@@ -65,6 +69,10 @@ type NormalizedAdminEventInput = Partial<{
   title: string;
   venueName: string | null;
   venueDetail: string | null;
+  operatingHoursText: string | null;
+  strollerDetails: string | null;
+  nursingRoomDetails: string | null;
+  parkingDetails: string | null;
   address: string | null;
   imageUrl: string | null;
   locality: string | null;
@@ -285,6 +293,10 @@ export class AdminEventsService {
       title: this.requiredTextValue(input.title),
       venueName: this.optionalTextValue(input.venueName),
       venueDetail: this.optionalTextValue(input.venueDetail),
+      operatingHoursText: this.optionalTextValue(input.operatingHoursText),
+      strollerDetails: this.optionalTextValue(input.strollerDetails),
+      nursingRoomDetails: this.optionalTextValue(input.nursingRoomDetails),
+      parkingDetails: this.optionalTextValue(input.parkingDetails),
       address: this.optionalTextValue(input.address),
       imageUrl: this.optionalTextValue(input.imageUrl),
       locality: this.optionalTextValue(input.locality),
@@ -333,6 +345,10 @@ export class AdminEventsService {
       title: input.title,
       venueName: input.venueName,
       venueDetail: input.venueDetail,
+      operatingHoursText: input.operatingHoursText,
+      strollerDetails: input.strollerDetails,
+      nursingRoomDetails: input.nursingRoomDetails,
+      parkingDetails: input.parkingDetails,
       address: input.address,
       imageUrl: input.imageUrl,
       locality: input.locality,
@@ -372,6 +388,10 @@ export class AdminEventsService {
       title: input.title,
       venueName: input.venueName,
       venueDetail: input.venueDetail,
+      operatingHoursText: input.operatingHoursText,
+      strollerDetails: input.strollerDetails,
+      nursingRoomDetails: input.nursingRoomDetails,
+      parkingDetails: input.parkingDetails,
       address: input.address,
       imageUrl: input.imageUrl,
       locality: input.locality,
@@ -551,6 +571,10 @@ export class AdminEventsService {
       title: event.title,
       venueName: event.venueName,
       venueDetail: event.venueDetail,
+      operatingHoursText: event.operatingHoursText,
+      strollerDetails: event.strollerDetails,
+      nursingRoomDetails: event.nursingRoomDetails,
+      parkingDetails: event.parkingDetails,
       address: event.address,
       imageUrl: event.imageUrl,
       locality: event.locality,

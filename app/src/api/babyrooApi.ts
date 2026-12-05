@@ -26,41 +26,9 @@ export type BabyrooApiAuthResponse = {
   };
 };
 
-type BabyrooApiEvent = {
-  id: string;
-  csvSequence: number;
-  title: string;
-  venueName: string;
-  venueDetail?: string;
-  imageUrl?: string;
-  locality: string;
-  region: string;
-  category: string;
-  source: string;
-  startsAt: string;
-  endsAt: string;
-  ageMinMonths?: number;
-  ageMaxMonths?: number;
-  ageYearMin?: number;
-  ageYearMax?: number;
-  ageYearBasis?: 'international' | 'korean_counting' | 'calendar_year' | 'unspecified' | null;
-  elemGradeMin?: number;
-  elemGradeMax?: number;
-  indoor?: boolean;
-  priceText?: string;
-  priceType: 'free' | 'paid' | 'unknown';
-  reservationRequired?: boolean;
-  reservationStatus: ReservationStatus;
-  guardianRequired?: boolean;
-  tags: string[];
-  summary: string;
-  sourceUrl: string;
-  crowdingArea?: { id: string; name: string; revision: string };
-};
-
 type BabyrooApiEventListResponse = {
   count: number;
-  events: BabyrooApiEvent[];
+  events: BabyrooEvent[];
 };
 
 type BabyrooApiEventCountResponse = {
@@ -181,7 +149,7 @@ export async function countEventsFromBabyrooApi(
 export async function getEventFromBabyrooApi(
   id: string,
 ): Promise<BabyrooEvent> {
-  const event = await getJson<BabyrooApiEvent>({
+  const event = await getJson<BabyrooEvent>({
     path: `/events/${encodeURIComponent(id)}?eligibilityVersion=2`,
   });
 

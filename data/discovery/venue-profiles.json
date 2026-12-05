@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "folk-museum-children",
+      "aliases": [
+        {
+          "venue_name": "국립민속박물관 어린이박물관",
+          "address": "서울특별시 종로구 삼청로 37"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000003",
+        "https://www.nfm.go.kr/kids/main.do",
+        "https://www.nfm.go.kr/home/subIndex/1196.do"
+      ],
+      "amenities": {
+        "parking": false,
+        "nursing_room": true
+      }
+    },
+    {
+      "id": "seodaemun-natural-history",
+      "aliases": [
+        {
+          "venue_name": "서대문자연사박물관",
+          "address": "서울시 서대문구 연희로32길 51"
+        }
+      ],
+      "evidence_urls": [
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_fee",
+        "https://namu.sdm.go.kr/web/main/contents/guide_info_time",
+        "https://namu.sdm.go.kr/web/main/contents/museum_introduction_2",
+        "https://namu.sdm.go.kr/web/main/bbs/participation_faq/list"
+      ],
+      "amenities": {
+        "parking": true,
+        "stroller_friendly": true,
+        "nursing_room": true
+      }
+    },
+    {
+      "id": "seoul-baekje-museum-kids-cafe",
+      "aliases": [
+        {
+          "venue_name": "서울형키즈카페 시립 한성백제박물관점 (서울백제어린이박물관)",
+          "address": "서울특별시 송파구 올림픽로 424 서울백제어린이박물관 (방이동, 올림픽공원내 북2문 인근)"
+        },
+        {
+          "venue_name": "서울백제어린이박물관",
+          "address": "서울특별시 송파구 올림픽로 424"
+        }
+      ],
+      "evidence_urls": [
+        "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeView.do?q_fcltyId=SP260101&q_fcltyStle=2001",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0103000000",
+        "https://korean.visitseoul.net/area/SeoulBaekjeChildrensMuseum/KOPeenv2i",
+        "https://mediahub.seoul.go.kr/archives/2018417",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23594&pg=1&cpage=1",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/board/notice/index.jsp?boardid=SDM0401000000&mmode=content&mpid=SDM0401000000&skin=notice&pid=23671&pg=1&cpage=1",
+        "https://baekjemuseum.seoul.go.kr/dreamvillage/contents.jsp?mpid=SDM0102000000"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "올림픽공원 북2문 쪽 P4 주차장",
+        "stroller_details": "박물관에서 유모차 대여 가능",
+        "nursing_room": true,
+        "nursing_room_details": "박물관 내 수유실"
+      }
+    },
+    {
+      "id": "national-police-museum",
+      "aliases": [
+        {
+          "venue_name": "국립경찰박물관",
+          "address": "서울특별시 종로구 송월길 162"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.policemuseum.go.kr/",
+        "https://www.policemuseum.go.kr/pm_reservation_new/tourguide.asp"
+      ],
+      "amenities": {
+        "stroller_details": "36개월 이하 유아는 4층 안내데스크에서 유모차를 무료로 빌릴 수 있습니다.",
+        "nursing_room": true,
+        "nursing_room_details": "수유실은 3층 장애인 화장실 옆에 있으며, 기저귀 교환대와 수유의자가 있습니다."
+      }
+    },
+    {
+      "id": "national-museum-korea-children",
+      "aliases": [
+        {
+          "venue_name": "국립중앙박물관 어린이박물관",
+          "address": "서울특별시 용산구 서빙고로 137"
+        },
+        {
+          "venue_name": "어린이박물관",
+          "address": "서울특별시 용산구 서빙고로 137"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.museum.go.kr/CHILD/main/index.do",
+        "https://www.museum.go.kr/CHILD/contents/C0102000000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0202000000.do?schM=view&exT=&schExiId=23",
+        "https://www.museum.go.kr/MUSEUM/contents/M0104010000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0103000000.do",
+        "https://www.museum.go.kr/CHILD/contents/C0104040000.do",
+        "https://www.museum.go.kr/MUSEUM/contents/M0105000000.do?menuId=accessibility&tab=2",
+        "https://mvcm.museum.go.kr/CHILD/contents/C0104010000.do",
+        "https://www.museum.go.kr/CHILDENG/contents/CE102000000.do"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "국립중앙박물관 유료 주차장",
+        "stroller_details": "어린이박물관에 유아차 보관소 있음",
+        "nursing_room": true,
+        "nursing_room_details": "상설전시실 1층 기념품점 맞은편"
+      }
+    },
+    {
+      "id": "lotte-world-aquarium",
+      "aliases": [
+        {
+          "venue_name": "롯데월드 아쿠아리움",
+          "address": "서울특별시 송파구 올림픽로 300 롯데월드몰 B1"
+        }
+      ],
+      "evidence_urls": [
+        "https://aquarium.lotteworld.com/",
+        "https://aquarium.lotteworld.com/facilities/floor-info/list?selectedTab=HQ00301&selectedFloor=HQ00101&selectedFloorName=B1F&selectedTabName=Exhibition+Facilities&viewMode=list",
+        "https://aquarium.lotteworld.com/usage-guide/service/operation-information/list",
+        "https://aquarium.lotteworld.com/price/ticket/price",
+        "https://aquarium.lotteworld.com/usage-guide/service/convenient-facilities/information/detail?convnSeq=2&convnDtlOrd=1"
+      ],
+      "amenities": {
+        "stroller_friendly": true,
+        "stroller_details": "엘리베이터로 유모차 동반 층간 이동 가능",
+        "nursing_room": true
+      }
+    },
+    {
+      "id": "seoul-water-recycling-experience",
+      "aliases": [
+        {
+          "venue_name": "서울물재생체험관",
+          "address": "서울특별시 강서구 양천로 201 서남물재생센터 내"
+        }
+      ],
+      "evidence_urls": [
+        "https://swr.or.kr/museum/cpage.do",
+        "https://www.swr.or.kr/museum/cpage/contents/C0002.do?menu_cd=C0002",
+        "https://swr.or.kr/museum/cpage/contents/C0003.do?menu_cd=C0003",
+        "https://swr.or.kr/museum/cpage/contents/C0004.do?menu_cd=C0004"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "무료 주차장",
+        "nursing_room": true
+      }
+    },
+    {
+      "id": "war-memorial-children",
+      "aliases": [
+        {
+          "venue_name": "전쟁기념관 어린이박물관",
+          "address": "서울특별시 용산구 이태원로 29"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.warmemo.or.kr:8443/Kids/index",
+        "https://www.warmemo.or.kr:8443/Kids/K20000/K20100/html",
+        "https://www.warmemo.or.kr:8443/Kids/K50000/K50300/html"
+      ],
+      "amenities": {
+        "stroller_friendly": false,
+        "stroller_details": "어린이박물관 전시실에는 유모차를 반입할 수 없습니다.",
+        "nursing_room": true
+      }
+    },
+    {
+      "id": "sejong-center",
+      "aliases": [
+        {
+          "venue_name": "세종문화회관",
+          "address": "서울특별시 종로구 세종대로 175"
+        },
+        {
+          "venue_name": "세종문화회관",
+          "address": "서울특별시 종로구 세종대로 175 (세종로)"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36794&menuNo=200320",
+        "https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50200&menuNo=200440&pageIndex=1",
+        "https://sejongpac.or.kr/portal/main/contents.do?menuNo=200352"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "세종로 공영주차장 이용 가능",
+        "stroller_details": "건물 출입구에 단차 없는 동선이 있으며 엘리베이터와 유아차 대여를 이용할 수 있습니다.",
+        "nursing_room": true,
+        "nursing_room_details": "중앙계단 2층 아이들세상 인근"
+      }
+    },
+    {
+      "id": "jfac-childrens-theater",
+      "aliases": [
+        {
+          "venue_name": "아이들극장",
+          "address": "서울시 종로구 성균관로 91"
+        }
+      ],
+      "evidence_urls": [
+        "https://www.jfac.or.kr/site/child/childProgram/view?pgIdx=372"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "국민생활관 지하 1층 주차장 이용 가능 · 공간 협소",
+        "stroller_details": "1층 경사로로 진입하여 지하 1층 로비 티켓부스 주변에 유아차를 보관할 수 있습니다.",
+        "nursing_room": true,
+        "nursing_room_details": "지하 1층 어린이 화장실 옆 · 기저귀 교환대 있음"
+      }
+    },
+    {
+      "id": "jungnang-library-auditorium",
+      "aliases": [
+        {
+          "venue_name": "중랑구립정보도서관 4층 강당",
+          "address": "서울특별시 중랑구 신내로15길 197"
+        }
+      ],
+      "evidence_urls": [
+        "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160290&menuNo=200110",
+        "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240318163200931852"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "도서관 휴관일을 제외하고 무료 주차 가능",
+        "stroller_friendly": true,
+        "stroller_details": "단차 없는 출입구와 엘리베이터로 이동할 수 있습니다.",
+        "nursing_room": true,
+        "nursing_room_details": "1층 유아자료실"
+      }
+    },
+    {
+      "id": "yeongdeungpo-art-square",
+      "aliases": [
+        {
+          "venue_name": "영등포아트스퀘어",
+          "address": "서울특별시 영등포구 영중로 15"
+        }
+      ],
+      "evidence_urls": [
+        "https://facility.ticketlink.co.kr/help/notice/66238",
+        "https://www.timessquare.co.kr/web/www/amenities"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "자체 주차장은 없으며 타임스퀘어 또는 인근 공영주차장 이용 가능",
+        "stroller_friendly": true,
+        "stroller_details": "시설 내 유아차 반입 가능 · 행사 동선 안 반입 여부는 행사별 안내 확인",
+        "nursing_room": true,
+        "nursing_room_details": "타임스퀘어 지하 1층 유아휴게실"
+      }
+    },
+    {
+      "id": "seoul-museum-of-craft-art-children",
+      "aliases": [
+        {
+          "venue_name": "서울공예박물관 어린이박물관",
+          "address": "서울특별시 종로구 율곡로3길 4"
+        }
+      ],
+      "evidence_urls": [
+        "https://craftmuseum.seoul.go.kr/exhibit/plan/view/199",
+        "https://craftmuseum.seoul.go.kr/chimsm/introduce",
+        "https://craftmuseum.seoul.go.kr/preview/facilities"
+      ],
+      "amenities": {
+        "parking": false,
+        "parking_details": "박물관은 장애인 주차 공간만 운영하며 일반 차량은 외부 주차장 이용",
+        "nursing_room": true,
+        "nursing_room_details": "교육동 4층 및 전시3동 1층"
+      }
+    },
+    {
+      "id": "hanseong-baekje-museum-main",
+      "aliases": [
+        {
+          "venue_name": "한성백제박물관",
+          "address": "서울특별시 송파구 위례성대로 71"
+        }
+      ],
+      "evidence_urls": [
+        "https://baekjemuseum.seoul.go.kr/m/module/index.jsp?boardid=a&code=ED&mmode=content&mpid=SMM0401000000&pid=23713&strsearch=&d_s_que=&cpage=1",
+        "https://baekjemuseum.seoul.go.kr/m/contents.jsp?mpid=SMM0101000000",
+        "https://baekjemuseum.seoul.go.kr/contents.jsp?mpid=SBM0109000000"
+      ],
+      "amenities": {
+        "parking": true,
+        "parking_details": "본관 지하 2·3층 유료 주차장",
+        "stroller_details": "한성백제박물관 본관에서 유모차 무료 대여",
+        "nursing_room": true,
+        "nursing_room_details": "본관 지하 1층 아기쉼터(수유실)"
+      }
+    }
+  ]
+}

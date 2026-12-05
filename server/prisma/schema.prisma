@@ -167,6 +167,10 @@ model Event {
   parking             Boolean?
   tags                String[]  @default([])
   summary             String?
+  operatingHoursText  String?   @map("operating_hours_text")
+  strollerDetails     String?   @map("stroller_details")
+  nursingRoomDetails  String?   @map("nursing_room_details")
+  parkingDetails      String?   @map("parking_details")
   visitNotes          String[]  @default([]) @map("visit_notes")
   visitPolicy         Json?     @map("visit_policy")
   sourceUrl           String    @map("source_url")

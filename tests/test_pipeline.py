@@ -7,6 +7,15 @@ from babyroo_crawler.pipeline import normalize_all, publish
 
 
 class PublishTest(unittest.TestCase):
+    def test_normalize_refuses_to_overwrite_a_record_with_only_guide_details(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reviewed = {"events": [make_event(stroller_details="유아차 보관소")]}
+            write_json(root / "normalized" / "events.json", reviewed)
+            with self.assertRaisesRegex(ValueError, "reviewed.*discovery"):
+                normalize_all(root / "raw", root / "normalized")
+            self.assertEqual(read_json(root / "normalized" / "events.json"), reviewed)
+
     def test_normalize_refuses_to_overwrite_reviewed_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -12,12 +12,14 @@ from crawler.babyroo_crawler.age_eligibility import AGE_FIELDS, age_value_valid,
 from crawler.babyroo_crawler.dates import PERMANENT_END, PERMANENT_START
 from crawler.babyroo_crawler.db_sql import generate_sql
 from crawler.discovery.extraction_schema import (
-    BOOLEAN_FIELDS, CATEGORIES, FACT_FIELDS, INTEGER_FIELDS, TEXT_FIELDS,
+    BOOLEAN_FIELDS, CATEGORIES, FACT_FIELDS, INTEGER_FIELDS, TEXT_FIELDS, VISITOR_GUIDE_FIELDS,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawler"))
 from babyroo_crawler.discovery_workflow import validate_events
 from babyroo_crawler.normalize import parse_age_min_months, parse_age_max_months
+from babyroo_crawler.venue_profiles import AMENITY_FIELDS, PROVENANCE, VenueProfiles, inherited
+from crawler.discovery.extracted_events import supported_boolean
 
 DATE_FIELDS = {"starts_at", "ends_at"}
 COMPLETION = {"age", "price", "booking", "venue", "schedule", "description"}
@@ -110,7 +112,7 @@ def check_search(result, required):
     return search
 
 
-def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence_root=None):
+def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence_root=None, profiles=None):
     rows = catalog["events"]
     targets = {row["id"]: row for row in selected(rows)}
     results = manifest["results"]
@@ -186,6 +188,7 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
         if search and search["outcome"] == "verified_evidence" and not set(result.get("supporting_pages", {})) & set(search["reviewed_urls"]):
             raise ValueError(f"{event_id}: verified search evidence requires a captured reviewed URL")
         updates = {}
+        observed_amenities = set()
         for field, observation in evidence.items():
             value = observation["value"]
             evidence_url = observation.get("url", url)
@@ -207,9 +210,18 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                                                   or (field in AGE_FIELDS and derived.get(field) != value)):
                 rejected.append(field)
                 continue
+            if field in VISITOR_GUIDE_FIELDS and value is not None and (
+                    not value.strip() or value.strip() not in observation["quote"]):
+                rejected.append(field)
+                continue
+            if field == "stroller_friendly" and not supported_boolean(
+                    field, value, observation["quote"]):
+                rejected.append(field)
+                continue
             previous = old.get(field)
             replaces_unspecified_basis = field == "age_year_basis" and previous == "unspecified"
-            if evidence_url != url and previous not in (None, "", [], "unknown") and not replaces_unspecified_basis:
+            if (evidence_url != url and previous not in (None, "", [], "unknown")
+                    and not replaces_unspecified_basis and not inherited(old, field)):
                 rejected.append(field)
                 continue
             if (field in DATE_FIELDS
@@ -217,6 +229,8 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                     and value != previous):
                 rejected.append(field)
                 continue
+            if field in AMENITY_FIELDS:
+                observed_amenities.add(field)
             if not (isinstance(previous, str) and isinstance(value, str)
                     and previous.split() == value.split()):
                 updates[field] = value
@@ -268,16 +282,23 @@ def build_recheck(catalog, baseline, manifest, *, require_search=False, evidence
                 rejected.append(field)
         if COMPLETION == set(verified) and not rejected:
             updates["needs_recheck"] = False
-        fields = {field: {"before": old.get(field), "after": value}
-                  for field, value in updates.items() if old.get(field) != value}
+        current = {**old, **updates}
+        profile_effect = profiles.enrich(old, current, observed_amenities) if profiles else None
+        fields = {field: {"before": old.get(field), "after": current.get(field)}
+                  for field in sorted(set(updates) | (AMENITY_FIELDS | {PROVENANCE} if profiles else set()))
+                  if old.get(field) != current.get(field)}
         if fields:
-            replacements[event_id] = {**old, **updates}
-            changed.append({"id": event_id, "fields": fields})
+            replacements[event_id] = current
+            change = {"id": event_id, "fields": fields}
+            if profile_effect and profile_effect["guard_fields"]:
+                change["venue_profile_guard_fields"] = profile_effect["guard_fields"]
+            changed.append(change)
         outcomes.append({"id": event_id, "source_url": url, "status": status, "search": search,
                          "identity_quote": result.get("identity_quote"), "completion": verified,
                          "supporting_pages": {page_url: capture["identity_quote"]
                                               for page_url, capture in result.get("supporting_pages", {}).items()},
                          "missing": sorted(COMPLETION - set(verified)), "rejected": rejected,
+                         **({"venue_profile": profile_effect} if profile_effect else {}),
                          "fields": {field: observation for field, observation in evidence.items()
                                     if field not in rejected}})
     updated = [replacements.get(row["id"], row) for row in rows]
@@ -303,6 +324,7 @@ def main():
     updated, changed, outcomes = build_recheck(
         catalog, baseline, json.loads(args.manifest.read_text(encoding="utf-8")),
         require_search=args.require_search, evidence_root=args.manifest.parent / "evidence",
+        profiles=VenueProfiles.load(Path.cwd()),
     )
     if changed:
         directory = Path("data/discovery/reports")
